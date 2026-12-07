@@ -1,0 +1,15 @@
+{
+ "id": "obs_8ecfd403e1",
+ "subject": "asset:portal-cert",
+ "predicate": "declared-by",
+ "value": "payments-team",
+ "state": "inferred",
+ "provenance": {
+  "source_type": "model-generated",
+  "source_ref": "agent:ownership-classifier",
+  "method": "naming-heuristic",
+  "captured_at": "2026-12-07T00:00:00Z",
+  "confidence": 0.4
+ },
+ "notes": "Example of the no-silent-promotion rule: a model guess stays inferred until human validation."
+}

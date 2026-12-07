@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/dependency-1.0.0.json",
+  "title": "TSF Dependency Edge",
+  "description": "Chantier 73 core contract: a relationship between two assets or an asset and an algorithm. Wraps the frozen engine graph contract harch-crypto-dependency-graph/1.0 edge vocabulary (uses_algorithm, serves, key_match, chains) and adds mandatory provenance + state — the engine's 'evidence: inventory' field becomes a full TSF provenance record.",
+  "type": "object",
+  "required": ["from", "to", "type", "state", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "from": {
+      "type": "string",
+      "pattern": "^(asset|algo):[a-zA-Z0-9._:/-]{1,200}$",
+      "description": "Node the relationship starts from. Engine id vocabulary preserved: asset:*, algo:*."
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^(asset|algo):[a-zA-Z0-9._:/-]{1,200}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "uses_algorithm", "serves", "key_match", "chains",
+        "depends-on", "protects", "migrates-to"
+      ],
+      "description": "First four are the frozen engine graph vocabulary verbatim. 'depends-on', 'protects', 'migrates-to' are TSF extensions (assessment and migration layers)."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "confirmed", "declared", "inferred", "unknown", "invalidated",
+        "requires-human-validation", "simulated", "illustrative"
+      ],
+      "description": "Engine edges are implicitly confirmed-by-inventory; TSF makes the state explicit and adds the ladder for inferred relationships (e.g. ownership guesses)."
+    },
+    "provenance": {
+      "$ref": "https://harchsecurity.tech/schemas/tsf/provenance-1.0.0.json"
+    },
+    "notes": { "type": "string", "maxLength": 1024 }
+  }
+}

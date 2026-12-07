@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/asset-1.0.0.json",
+  "title": "TSF Cryptographic Asset",
+  "description": "Chantier 73 core contract: a cryptographic thing in a client environment — certificate, key, algorithm usage, endpoint, library, repository. Wraps the engine inventory asset format (frozen) with mandatory lifecycle and ownership fields the engine leaves open.",
+  "type": "object",
+  "required": ["id", "kind", "environment"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^asset:[a-zA-Z0-9._:/-]{2,200}$",
+      "description": "Stable asset id. Engine compatibility: 'asset:<host>:<port>' for endpoints, 'asset:<n>' in engine datasets — both accepted."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "certificate", "private-key", "public-key", "ssh-host-key",
+        "algorithm", "protocol", "endpoint", "library", "repository",
+        "service", "token", "infrastructure-component"
+      ],
+      "description": "Engine v0.2.3 kinds are accepted verbatim (certificate, private-key, public-key, ssh-host-key, algorithm, endpoint...)."
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["production", "staging", "lab", "declared-unknown"],
+      "description": "Where the asset lives. 'lab' is required for engine demo fixtures — they are real analysis output, but of a controlled environment."
+    },
+    "location": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Engine-compatible location URI (lab://..., https://host, file path, repo path)."
+    },
+    "algorithm": { "type": "string", "maxLength": 64 },
+    "key_size": { "type": "integer", "minimum": 64, "maximum": 16384 },
+    "curve": { "type": "string", "maxLength": 32 },
+    "spki_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SPKI fingerprint (engine v0.2.3) — the join key for key_match edges."
+    },
+    "owner": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Responsible team or system (client-side owner)."
+    },
+    "business_criticality": {
+      "type": "integer", "minimum": 1, "maximum": 5,
+      "description": "Register-compatible criticality (register.json sensitivity scale 1–5)."
+    },
+    "confidentiality_horizon": {
+      "type": "integer",
+      "description": "Year until which the protected data must stay secret (register 'horizon')."
+    },
+    "first_seen": { "type": "string", "format": "date-time" },
+    "last_seen": { "type": "string", "format": "date-time" },
+    "lifecycle": {
+      "type": "string",
+      "enum": ["active", "planned", "deprecated", "retired", "unknown"]
+    },
+    "observations": {
+      "type": "array",
+      "items": { "$ref": "https://harchsecurity.tech/schemas/tsf/observation-1.0.0.json" },
+      "description": "Verifiable statements about this asset. Empty array allowed — the asset exists, its details may still be unknown."
+    }
+  }
+}

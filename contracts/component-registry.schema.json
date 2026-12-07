@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/component-registry-1.0.0.json",
+  "title": "TSF Transformation Registry entry",
+  "description": "Chantier 73 core contract: one entry of the machine-readable transformation record — the program's single source of truth about what exists, at what maturity, where. Replaces prose status claims across repos.",
+  "type": "object",
+  "required": ["id", "name", "layer", "repo", "maturity", "evidence"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{2,48}$"
+    },
+    "name": { "type": "string", "minLength": 2, "maxLength": 96 },
+    "layer": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "Program layer: 1 discovery, 2 evidence/inventory, 3 intelligence, 4 assessment, 5 migration architecture, 6 orchestration, 7 governance, 8 client workspace."
+    },
+    "repo": {
+      "type": "string",
+      "enum": [
+        "harch-security", "harch-crypto-engine", "harch-cryptomap",
+        "harch-crypto-lab", "harch-crypto-docs", "harch-sentinel",
+        "harch-recovery-vault", "harch-tsf"
+      ]
+    },
+    "maturity": {
+      "type": "string",
+      "enum": [
+        "designed", "implemented", "locally-tested", "integration-tested",
+        "end-to-end-tested", "ci-verified", "deployed", "production-verified",
+        "independently-validated"
+      ],
+      "description": "The evidence ladder. The highest justified level only — a component is not 'deployed' because its repo is public."
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["claim", "where"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "type": "string", "maxLength": 256 },
+          "where": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "Pointer to verifiable evidence: test file + result, CI run, URL, QA artifact."
+          }
+        }
+      }
+    },
+    "public_site_claim": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "What the public site says about this component (for the truthfulness audit — every claim must map to this registry)."
+    },
+    "limits": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 512 },
+      "description": "Known current limitations, stated honestly."
+    },
+    "owner_chantier": {
+      "type": "integer",
+      "description": "Chantier (73–84) responsible for bringing this component to the next maturity level."
+    }
+  }
+}

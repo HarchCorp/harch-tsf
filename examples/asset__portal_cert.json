@@ -1,0 +1,32 @@
+{
+ "id": "asset:portal-cert",
+ "kind": "certificate",
+ "environment": "lab",
+ "location": "lab://certs/portal_rsa2048.pem",
+ "algorithm": "rsaEncryption",
+ "key_size": 2048,
+ "business_criticality": 3,
+ "confidentiality_horizon": 2032,
+ "owner": "lab-demo",
+ "first_seen": "2026-12-07T00:00:00Z",
+ "last_seen": "2026-12-07T00:00:00Z",
+ "lifecycle": "active",
+ "observations": [
+  {
+   "id": "obs_d55a459a6c",
+   "subject": "asset:portal-cert",
+   "predicate": "uses-algorithm",
+   "value": "rsa",
+   "state": "confirmed",
+   "provenance": {
+    "source_type": "engine-scan",
+    "source_ref": "harch-crypto-engine",
+    "method": "certfile-x509-parse",
+    "captured_at": "2026-12-07T00:00:00Z",
+    "source_version": "engine-v0.2.3",
+    "evidence_ref": "spki:ed1408aa930ff993552ac3457d8e4c12b6316cdb18d5ef918c460655ad089f7c"
+   },
+   "validated_by": "engine-selftest-34/34"
+  }
+ ]
+}

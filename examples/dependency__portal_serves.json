@@ -1,0 +1,15 @@
+{
+ "from": "asset:127.0.0.1:18443",
+ "to": "asset:lab://certs/portal_rsa2048.pem",
+ "type": "serves",
+ "state": "confirmed",
+ "provenance": {
+  "source_type": "engine-scan",
+  "source_ref": "harch-crypto-engine",
+  "method": "dependency-graph-1.0",
+  "captured_at": "2026-12-07T00:00:00Z",
+  "source_version": "engine-v0.2.3",
+  "evidence_ref": "graph.json:edges/1"
+ },
+ "notes": "Real edge from the engine v0.2.3 frozen-contract dataset (19 assets / 10 chains)."
+}

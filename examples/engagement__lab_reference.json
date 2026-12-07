@@ -1,0 +1,41 @@
+{
+ "id": "eng_labref001",
+ "client": {
+  "name": "Harch Reference Estate (lab)",
+  "sector": "technology",
+  "country": "MA",
+  "contacts": [
+   {
+    "name": "Lab Reference Owner",
+    "role": "estate-owner"
+   }
+  ]
+ },
+ "offering": "pq-exposure-discovery",
+ "status": "discovery",
+ "authorization": {
+  "scope": [
+   "lab://certs/*",
+   "lab://pubkeys/*",
+   "lab://tokens/*"
+  ],
+  "granted": true,
+  "granted_by": "lab-reference-owner",
+  "granted_at": "2026-12-07T00:00:00Z",
+  "document_ref": "lab://authorizations/reference-estate.txt"
+ },
+ "timeline": {
+  "started_at": "2026-12-07T00:00:00Z"
+ },
+ "deliverables": [
+  {
+   "kind": "inventory",
+   "ref": "harch-cryptomap:data/lab/inventory.json (engine v0.2.3 dataset)"
+  },
+  {
+   "kind": "evidence-register",
+   "ref": "harch-cryptomap:data/lab/register.json"
+  }
+ ],
+ "notes": "The controlled reference engagement used by chantiers 73-84 for end-to-end validation. Real engine output, lab environment, no client data."
+}

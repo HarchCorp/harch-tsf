@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/observation-1.0.0.json",
+  "title": "TSF Observation",
+  "description": "Chantier 73 core contract: a single verifiable statement about a cryptographic asset. The unit of truth in the system. State ladder (see T-series ADR): confirmed / declared / inferred / unknown / invalidated / requires-human-validation / simulated / illustrative.",
+  "type": "object",
+  "required": ["id", "subject", "predicate", "state", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^obs_[a-z0-9]{8,32}$",
+      "description": "Opaque unique id, prefix obs_."
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Asset id this observation is about (asset:* ids)."
+    },
+    "predicate": {
+      "type": "string",
+      "enum": [
+        "uses-algorithm", "has-key-size", "has-protocol", "serves-endpoint",
+        "chains-to", "matches-key", "uses-library", "declared-by",
+        "expires-at", "quantum-vulnerable", "has-curve", "protects",
+        "located-in"
+      ],
+      "description": "What is asserted about the subject. Aligned with the frozen graph edge vocabulary (uses_algorithm, serves, key_match, chains) plus assessment-side predicates."
+    },
+    "value": {
+      "description": "The asserted value (algorithm name, key size, date...). Free-form but must be JSON-serializable and under 512 bytes."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "confirmed", "declared", "inferred", "unknown", "invalidated",
+        "requires-human-validation", "simulated", "illustrative"
+      ]
+    },
+    "provenance": {
+      "$ref": "https://harchsecurity.tech/schemas/tsf/provenance-1.0.0.json"
+    },
+    "supersedes": {
+      "type": "string",
+      "description": "id of the observation this one replaces (history is preserved, never overwritten)."
+    },
+    "validated_by": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Validation rule or human operator that promoted the state (required context for state=confirmed)."
+    },
+    "notes": { "type": "string", "maxLength": 1024 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "state": { "const": "confirmed" } } },
+      "then": { "properties": { "provenance": { "required": ["evidence_ref"] } } }
+    }
+  ]
+}

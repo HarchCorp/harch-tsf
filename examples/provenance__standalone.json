@@ -1,0 +1,10 @@
+{
+ "source_type": "tls-handshake",
+ "source_ref": "api/scan.py",
+ "method": "tls-handshake-properties",
+ "captured_at": "2026-12-07T00:00:00Z",
+ "source_version": "api-scan-engine-v0.2.0",
+ "evidence_ref": "api/scan.py:KB_VERSION",
+ "confidence": 0.98,
+ "notes": "Example: the public site scanner (v0.2.0 vendored KB \u2014 drift vs engine v0.2.3 tracked in registry)."
+}
