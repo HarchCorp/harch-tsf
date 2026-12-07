@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/evidence-1.0.0.json",
+  "title": "TSF Evidence Artifact",
+  "description": "Chantier 74: a preserved artifact backing observations — raw scan output, certificate bytes, handshake record, report. Integrity is verified by sha256; the artifact lives in the evidence store, not inline. A filename alone is NOT sufficient provenance (mandate §4.D).",
+  "type": "object",
+  "required": ["id", "sha256", "acquired_at", "source_type"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ev_[a-z0-9]{8,32}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Content hash of the preserved artifact bytes."
+    },
+    "acquired_at": { "type": "string", "format": "date-time" },
+    "source_type": {
+      "type": "string",
+      "enum": ["engine-output", "scan-result", "tls-handshake", "file-content",
+               "client-document", "imported-inventory", "screenshot",
+               "testimony", "generated-report"]
+    },
+    "content_type": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "e.g. application/json, application/x-pem-file."
+    },
+    "size_bytes": { "type": "integer", "minimum": 0, "maximum": 5368709120 },
+    "storage_ref": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Where the bytes are preserved (relative path in the evidence store, or external vault reference)."
+    },
+    "description": { "type": "string", "maxLength": 1024 },
+    "retention_class": {
+      "type": "string",
+      "enum": ["engagement-lifetime", "standard", "long-term", "ephemeral"],
+      "description": "Retention control class; deletion happens only through the retention policy, never silently."
+    }
+  }
+}

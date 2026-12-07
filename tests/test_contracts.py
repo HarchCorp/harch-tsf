@@ -21,7 +21,7 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "validator"))
-from tsf import validate  # noqa: E402
+from validator.tsfvalidate import validate  # noqa: E402
 
 
 def _load(path):

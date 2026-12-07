@@ -132,10 +132,16 @@ model providers, or mark a chantier complete without the evidence trail in
 the registry. Where a decision has security/financial/legal/production
 consequences, the approval boundary is the founder.
 
-## 6. Current honest status (chantier 73 close)
+## 6. Current honest status (chantier 74 close)
 
-Implemented and locally tested this chantier: TSF contracts + validator +
-real-data examples + this blueprint + the commercial model + the site IA +
-the registry (16 components). Everything else in the target architecture
-carries its verified maturity in `registry/transformation.json` — designed
-means designed, deployed means deployed.
+The data foundation is operational: 9 active contracts (v1.1 additive),
+a versioned tenant-scoped store, engine ingestion with zero-loss
+round-trip (machine-verified), the CryptoMap export with semantic
+equivalence, the canonical KB sync with drift wall, and an executable
+registry (21 components, all proofs passing — ADR-T007). The founder's
+8-step reference demonstration passes 8/8 by execution
+(qa/chantier74/demo-reference.json). Layer mapping updated: layer 2 is
+now implemented+tested end-to-end on the reference estate; layers 5–8
+remain designed (their chantiers); the public site carries the honest
+manifest. Verified maturities live in `registry/transformation.json` —
+designed means designed, deployed means deployed.

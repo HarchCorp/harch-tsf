@@ -1,0 +1,34 @@
+{
+ "id": "run_4438d90148",
+ "engagement_id": "eng_labref001",
+ "source": {
+  "kind": "engine-scan",
+  "version": "engine-v0.2.3",
+  "fingerprint": "db0df997823f354d41fee3b8046592fe61915b88a4ae2fa4a55cd6ea923dba67",
+  "engine_commit": "af60123"
+ },
+ "scope": [
+  "lab://certs/*",
+  "lab://pubkeys/*",
+  "lab://tokens/*"
+ ],
+ "config": {
+  "collectors": [
+   "certfile",
+   "ssh",
+   "jose"
+  ],
+  "tls": false
+ },
+ "started_at": "2026-12-07T19:30:00Z",
+ "finished_at": "2026-12-07T19:30:00Z",
+ "status": "completed",
+ "outputs": [
+  {
+   "kind": "inventory",
+   "evidence_id": "ev_6f31087f8236",
+   "result_sha256": "66de575d2fc50fdecf272ec7135b70f3462b8232fedc4506887675642bea03c7"
+  }
+ ],
+ "notes": "Reference run 001 \u2014 reproduced from engine af60123 on the lab fixtures."
+}

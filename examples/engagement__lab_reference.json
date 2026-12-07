@@ -22,7 +22,8 @@
   "granted": true,
   "granted_by": "lab-reference-owner",
   "granted_at": "2026-12-07T00:00:00Z",
-  "document_ref": "lab://authorizations/reference-estate.txt"
+  "document_ref": "lab://authorizations/reference-estate.txt",
+  "scope_version": 1
  },
  "timeline": {
   "started_at": "2026-12-07T00:00:00Z"
@@ -37,5 +38,28 @@
    "ref": "harch-cryptomap:data/lab/register.json"
   }
  ],
- "notes": "The controlled reference engagement used by chantiers 73-84 for end-to-end validation. Real engine output, lab environment, no client data."
+ "notes": "The controlled reference engagement used by chantiers 73-84 for end-to-end validation. Real engine output, lab environment, no client data.",
+ "org_id": "org_harchlab",
+ "operators": [
+  {
+   "name": "Platform Operator",
+   "role": "delivery-lead"
+  }
+ ],
+ "environments": [
+  {
+   "name": "reference-estate",
+   "kind": "lab"
+  }
+ ],
+ "approvals": [
+  {
+   "kind": "engagement",
+   "decision": "approved",
+   "by": "founder",
+   "at": "2026-12-07T19:30:00Z",
+   "subject_ref": "eng_labref001",
+   "notes": "Reference engagement approved for chantiers 73-84 validation."
+  }
+ ]
 }

@@ -1,0 +1,11 @@
+{
+ "id": "ev_6f31087f8236",
+ "sha256": "66de575d2fc50fdecf272ec7135b70f3462b8232fedc4506887675642bea03c7",
+ "acquired_at": "2026-12-07T19:30:00Z",
+ "source_type": "engine-output",
+ "content_type": "application/json",
+ "size_bytes": 5020,
+ "storage_ref": "evidence/labref/run-001/inventory.json",
+ "description": "Engine v0.2.3 scan inventory of the reference estate (19 assets).",
+ "retention_class": "engagement-lifetime"
+}

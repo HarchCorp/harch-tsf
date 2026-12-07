@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/organization-1.0.0.json",
+  "title": "TSF Organization",
+  "description": "Chantier 74: a tenant in the platform — a client organization or Harch internal. Root of the isolation boundary: every persisted record belongs to exactly one organization.",
+  "type": "object",
+  "required": ["id", "name", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^org_[a-z0-9]{4,16}$"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "kind": {
+      "type": "string",
+      "enum": ["client", "internal", "reference-lab"]
+    },
+    "sector": { "type": "string", "maxLength": 64 },
+    "country": { "type": "string", "maxLength": 2 },
+    "contacts": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["name", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "maxLength": 128 },
+          "role": { "type": "string", "maxLength": 64 }
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string", "maxLength": 2048 }
+  }
+}

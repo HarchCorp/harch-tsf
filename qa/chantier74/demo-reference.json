@@ -1,0 +1,56 @@
+{
+ "chantier": 74,
+ "generated_at": "2026-12-07T21:00:00Z",
+ "title": "Démonstration de référence — le parcours du fondateur",
+ "steps": [
+  {
+   "n": 1,
+   "step": "Le moteur produit un résultat réel (dataset contrôlé)",
+   "ok": true,
+   "detail": "18 assets, engine harch-crypto-engine/0.2.3"
+  },
+  {
+   "n": 2,
+   "step": "TSF ingère sans perte sémantique non documentée",
+   "ok": true,
+   "detail": "19 assets / 77 obs / 43 edges ; pertes: aucune"
+  },
+  {
+   "n": 3,
+   "step": "Preuves et provenance conservées (hachage vérifié)",
+   "ok": true,
+   "detail": "sha256 evidence ✓ ; observations avec provenance: ✓"
+  },
+  {
+   "n": 4,
+   "step": "Persisté, versionné, associé à l'engagement",
+   "ok": true,
+   "detail": "engagement eng_labref001 ← run run_f0f09513e5 (statut completed)"
+  },
+  {
+   "n": 5,
+   "step": "CryptoMap peut consommer (export contrat engine, équivalence)",
+   "ok": true,
+   "detail": "ÉQUIVALENCE SÉMANTIQUE OK — export TSF ≡ dataset engine"
+  },
+  {
+   "n": 6,
+   "step": "Une deuxième organisation ne peut pas accéder",
+   "ok": true,
+   "detail": "lecture directe: refusée, listing: 0, export: propre"
+  },
+  {
+   "n": 7,
+   "step": "Une version incompatible est détectée",
+   "ok": true,
+   "detail": "engine version 'v9.9.9' not in supported set ['v0.2.0', 'v0.2.1', 'v0.2.2', 'v0.2.3'] — refusing (version gate, ADR-T003)"
+  },
+  {
+   "n": 8,
+   "step": "Historique reconstructible, origine expliquée",
+   "ok": true,
+   "detail": "asset algo:ec-256 : 1 version(s) ; observation → engine v0.2.3, commit af60123, run run_f0f09513"
+  }
+ ],
+ "all_ok": true
+}

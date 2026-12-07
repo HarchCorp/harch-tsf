@@ -1,0 +1,148 @@
+{
+ "engine": "harch-crypto-engine/0.2.3",
+ "scope": [
+  "lab://"
+ ],
+ "assets": [
+  {
+   "kind": "private-key",
+   "location": "lab://certs/api_ecdsa_p256.key",
+   "algorithm": "ec",
+   "key_size": 256,
+   "curve": "prime256v1",
+   "spki_sha256": "a7cb4177484d6485c8aa68cf5df03c1d1e07a8e7542bf70745949c68f1d54fcb",
+   "source": "certfile"
+  },
+  {
+   "kind": "certificate",
+   "location": "lab://certs/api_ecdsa_p256.pem",
+   "algorithm": "id-ecPublicKey",
+   "key_size": 256,
+   "spki_sha256": "a7cb4177484d6485c8aa68cf5df03c1d1e07a8e7542bf70745949c68f1d54fcb",
+   "source": "certfile"
+  },
+  {
+   "kind": "private-key",
+   "location": "lab://certs/ca_root_rsa3072.key",
+   "algorithm": "rsa",
+   "key_size": 3072,
+   "spki_sha256": "9612a9f84e0f53c2515479d9a536cd020540bcf9425d3ec42282b0bf781c6e49",
+   "source": "certfile"
+  },
+  {
+   "kind": "certificate",
+   "location": "lab://certs/ca_root_rsa3072.pem",
+   "algorithm": "rsaEncryption",
+   "key_size": 3072,
+   "spki_sha256": "9612a9f84e0f53c2515479d9a536cd020540bcf9425d3ec42282b0bf781c6e49",
+   "source": "certfile"
+  },
+  {
+   "kind": "private-key",
+   "location": "lab://certs/legacy_payment_rsa1024.key",
+   "algorithm": "rsa",
+   "key_size": 1024,
+   "spki_sha256": "4a241be23769ee92a28b99e2799393f93718d3eba62ec55985e7f9e7d5d2ef90",
+   "source": "certfile"
+  },
+  {
+   "kind": "certificate",
+   "location": "lab://certs/legacy_payment_rsa1024.pem",
+   "algorithm": "rsaEncryption",
+   "key_size": 1024,
+   "spki_sha256": "4a241be23769ee92a28b99e2799393f93718d3eba62ec55985e7f9e7d5d2ef90",
+   "source": "certfile"
+  },
+  {
+   "kind": "private-key",
+   "location": "lab://certs/portal_rsa2048.key",
+   "algorithm": "rsa",
+   "key_size": 2048,
+   "spki_sha256": "ed1408aa930ff993552ac3457d8e4c12b6316cdb18d5ef918c460655ad089f7c",
+   "source": "certfile"
+  },
+  {
+   "kind": "certificate",
+   "location": "lab://certs/portal_rsa2048.pem",
+   "algorithm": "rsaEncryption",
+   "key_size": 2048,
+   "spki_sha256": "ed1408aa930ff993552ac3457d8e4c12b6316cdb18d5ef918c460655ad089f7c",
+   "source": "certfile"
+  },
+  {
+   "kind": "public-key",
+   "location": "lab://pubkeys/api_ecdsa_p256.pub.pem",
+   "algorithm": "id-ecPublicKey",
+   "key_size": 256,
+   "curve": "prime256v1",
+   "spki_sha256": "a7cb4177484d6485c8aa68cf5df03c1d1e07a8e7542bf70745949c68f1d54fcb",
+   "source": "certfile"
+  },
+  {
+   "kind": "public-key",
+   "location": "lab://pubkeys/deploy_ed25519.pub",
+   "algorithm": "ssh-ed25519",
+   "key_size": 256,
+   "spki_sha256": "db59e5610e3509b3128ee0321c15f4ff2446421de1d4cc8407ed32e610410db0",
+   "source": "certfile"
+  },
+  {
+   "kind": "public-key",
+   "location": "lab://pubkeys/portal_rsa2048.pub",
+   "algorithm": "ssh-rsa",
+   "key_size": 2048,
+   "spki_sha256": "ed1408aa930ff993552ac3457d8e4c12b6316cdb18d5ef918c460655ad089f7c",
+   "source": "certfile"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/legacy_gateway.js",
+   "algorithm": "rsa",
+   "source": "source"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/legacy_gateway.js",
+   "algorithm": "sha1",
+   "source": "source"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/payments_service.py",
+   "algorithm": "rsa",
+   "source": "source"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/pqc_pilot.go",
+   "algorithm": "ml-kem",
+   "source": "source"
+  },
+  {
+   "kind": "jwk",
+   "location": "lab://tokens/keys_jwk.json",
+   "algorithm": "ES256",
+   "source": "jose"
+  },
+  {
+   "kind": "jwt",
+   "location": "lab://tokens/legacy_hs256.json",
+   "algorithm": "HS256",
+   "source": "jose"
+  },
+  {
+   "kind": "jwt",
+   "location": "lab://tokens/session_rs256.json",
+   "algorithm": "RS256",
+   "source": "jose"
+  },
+  {
+   "kind": "tls-endpoint",
+   "location": "127.0.0.1:18443",
+   "algorithm": "rsaEncryption",
+   "key_size": 2048,
+   "spki_sha256": "ed1408aa930ff993552ac3457d8e4c12b6316cdb18d5ef918c460655ad089f7c",
+   "source": "tls"
+  }
+ ]
+}

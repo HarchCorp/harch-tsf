@@ -29,15 +29,23 @@ program across repositories.
 
 | Path | Role |
 |---|---|
-| `contracts/` | JSON Schema (draft 2020-12) — one file per core entity |
-| `validator/` | `tsf.py` — validating loader used by every consumer |
-| `tests/` | pytest suite: schema conformance + real-data validation |
+| `contracts/` | JSON Schema (draft 2020-12) — 9 active contracts + v1.0 archives |
+| `validator/` | `tsfvalidate.py` — validating loader (offline $ref resolution) |
+| `src/tsf/` | The operational package: `states` (8-state ladder + transitions), `ids` (deterministic), `store` (versioned SQLite, tenant-scoped), `ingest` (engine → TSF), `roundtrip` (semantic-equivalence checks) |
+| `tests/` | 49 pytest cases: contracts, state machine, persistence, adversarial tenancy, real-data round-trip, reproducibility |
 | `examples/` | Contract-valid documents derived from engine v0.2.3 dataset |
-| `registry/` | `transformation.json` — the program's machine-readable record |
-| `docs/` | Blueprint, ADRs (T-series), commercial model, site IA |
+| `registry/` | `transformation.json` (21 components) + `verify.py` — EXECUTES every proof |
+| `scripts/` | `sync_kb.py` (canonical KB → public scanner, ADR-T006), `build_reference.py`, `export_cryptomap.py` |
+| `qa/chantier74/` | Reference store, exports, the 8-step founder demonstration, registry verification |
+| `docs/` | Blueprint, ADRs T001–T007, commercial model, site IA, security, integration model |
 
-## Status (chantier 73)
+## Status (chantier 74 — data foundation delivered)
 
-Designed + implemented + locally tested (see `tests/`). This repository is
-a foundation: the deep capabilities it describes are delivered by chantiers
-74–84, each with its own evidence.
+Implemented + locally tested, with the full downstream path proven by
+execution: engine v0.2.3 outputs → TSF ingestion (zero semantic loss,
+machine-verified) → versioned tenant-scoped persistence → export in the
+frozen engine formats → harch-cryptomap passes 44/44 vitest on the TSF
+export. The public scanner KB is regenerated from the canonical engine
+KB (drift impossible to reintroduce silently). The transformation
+registry carries executable proofs — 21/21 pass. Deep capabilities
+(assessment, migration, governance, workspace) are chantiers 77–81.

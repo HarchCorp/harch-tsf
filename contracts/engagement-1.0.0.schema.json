@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/engagement-1.0.0.json",
+  "title": "TSF Engagement",
+  "description": "Chantier 73 core contract: a client engagement — the commercial frame in which discovery, assessment, migration and governance happen. Layer 8 (Client Operating Workspace) and Layer 6 (Orchestration) both key on this entity. Authorization is a first-class field: no discovery outside an authorized scope, ever.",
+  "type": "object",
+  "required": ["id", "client", "offering", "status", "authorization"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^eng_[a-z0-9]{4,16}$"
+    },
+    "client": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sector": { "type": "string", "maxLength": 64 },
+        "country": { "type": "string", "maxLength": 2, "description": "ISO 3166-1 alpha-2." },
+        "contacts": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["name", "role"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "maxLength": 128 },
+              "role": { "type": "string", "maxLength": 64 }
+            }
+          }
+        }
+      }
+    },
+    "offering": {
+      "type": "string",
+      "enum": [
+        "pq-exposure-discovery", "pq-readiness-assessment",
+        "pq-migration-architecture", "pq-migration-program",
+        "cryptographic-posture-management"
+      ],
+      "description": "The five commercial offerings of the Harch model (see docs/commercial-model.md)."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scoped", "authorized", "discovery", "assessment", "planning",
+        "execution", "governance", "closed", "cancelled"
+      ]
+    },
+    "authorization": {
+      "type": "object",
+      "required": ["scope", "granted"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "maxLength": 512 },
+          "description": "Explicitly authorized scope entries: hostnames, file paths, repo URLs, environments. Discovery outside this list is prohibited."
+        },
+        "granted": { "type": "boolean" },
+        "granted_by": { "type": "string", "maxLength": 128 },
+        "granted_at": { "type": "string", "format": "date-time" },
+        "expires_at": { "type": "string", "format": "date-time" },
+        "document_ref": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Reference to the signed authorization document."
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "target_end": { "type": "string", "format": "date-time" },
+        "closed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "description": "References to produced deliverables (report ids, inventory versions).",
+      "items": {
+        "type": "object",
+        "required": ["kind", "ref"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["discovery-report", "inventory", "evidence-register",
+                     "coverage-statement", "exposure-summary", "risk-assessment",
+                     "readiness-assessment", "target-architecture", "roadmap",
+                     "compatibility-assessment", "decision-record", "test-plan",
+                     "work-packages", "migration-validation", "program-report",
+                     "governance-report"]
+          },
+          "ref": { "type": "string", "maxLength": 512 }
+        }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 2048 }
+  }
+}

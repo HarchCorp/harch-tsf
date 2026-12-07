@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://harchsecurity.tech/schemas/tsf/engagement-1.0.0.json",
+  "$id": "https://harchsecurity.tech/schemas/tsf/engagement-1.1.0.json",
   "title": "TSF Engagement",
-  "description": "Chantier 73 core contract: a client engagement — the commercial frame in which discovery, assessment, migration and governance happen. Layer 8 (Client Operating Workspace) and Layer 6 (Orchestration) both key on this entity. Authorization is a first-class field: no discovery outside an authorized scope, ever.",
+  "description": "Chantier 73 v1.0.0 (archived as engagement-1.0.0.schema.json), extended additively in chantier 74: organization binding (tenant isolation), versioned scope, operators, environments and approval records. A technical discovery must be attributable to an authorized engagement (or an explicitly declared internal test context).",
   "type": "object",
   "required": ["id", "client", "offering", "status", "authorization"],
   "additionalProperties": false,
@@ -10,6 +10,11 @@
     "id": {
       "type": "string",
       "pattern": "^eng_[a-z0-9]{4,16}$"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_[a-z0-9]{4,16}$",
+      "description": "v1.1: the tenant this engagement belongs to. Required for persisted engagements (reference-lab included)."
     },
     "client": {
       "type": "object",
@@ -61,6 +66,11 @@
           "items": { "type": "string", "maxLength": 512 },
           "description": "Explicitly authorized scope entries: hostnames, file paths, repo URLs, environments. Discovery outside this list is prohibited."
         },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "v1.1: version of the scope list — each change increments it; runs record the version they ran under."
+        },
         "granted": { "type": "boolean" },
         "granted_by": { "type": "string", "maxLength": 128 },
         "granted_at": { "type": "string", "format": "date-time" },
@@ -69,6 +79,58 @@
           "type": "string",
           "maxLength": 512,
           "description": "Reference to the signed authorization document."
+        }
+      }
+    },
+    "operators": {
+      "type": "array",
+      "maxItems": 20,
+      "description": "v1.1: Harch operators responsible for delivery.",
+      "items": {
+        "type": "object",
+        "required": ["name", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "maxLength": 128 },
+          "role": { "type": "string", "maxLength": 64 }
+        }
+      }
+    },
+    "environments": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "v1.1: the client environments in play.",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "maxLength": 64 },
+          "kind": {
+            "type": "string",
+            "enum": ["production", "staging", "lab", "declared-unknown"]
+          },
+          "notes": { "type": "string", "maxLength": 512 }
+        }
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "description": "v1.1: approval records — who approved what, when, on which subject.",
+      "items": {
+        "type": "object",
+        "required": ["decision", "by", "at"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["engagement", "scope-change", "deliverable", "production-change", "exception"]
+          },
+          "decision": { "type": "string", "enum": ["approved", "rejected", "pending"] },
+          "by": { "type": "string", "maxLength": 128 },
+          "at": { "type": "string", "format": "date-time" },
+          "subject_ref": { "type": "string", "maxLength": 512 },
+          "notes": { "type": "string", "maxLength": 1024 }
         }
       }
     },

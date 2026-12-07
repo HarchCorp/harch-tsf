@@ -10,8 +10,8 @@ with NO network access (schemas are $ref-resolved locally) and refuses
 silent promotion: documents violating a MUST are rejected, not warned.
 
 Usage:
-    python3 validator/tsf.py check <doc.json> <schema-name>
-    python3 validator/tsf.py check-all examples/
+    python3 validator/tsfvalidate.py check <doc.json> <schema-name>
+    python3 validator/tsfvalidate.py check-all examples/
 
 Schemas: asset, observation, dependency, provenance, engagement,
          component-registry.
@@ -29,6 +29,10 @@ SCHEMAS = {
     "dependency": "dependency.schema.json",
     "provenance": "provenance.schema.json",
     "engagement": "engagement.schema.json",
+    "engagement-1.0": "engagement-1.0.0.schema.json",
+    "organization": "organization.schema.json",
+    "evidence": "evidence.schema.json",
+    "discovery-run": "discovery-run.schema.json",
     "component-registry": "component-registry.schema.json",
 }
 
@@ -46,6 +50,16 @@ REMOTE_MAP = {
         "engagement.schema.json",
     "https://harchsecurity.tech/schemas/tsf/component-registry-1.0.0.json":
         "component-registry.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/engagement-1.1.0.json":
+        "engagement.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/engagement-1.0.0.json":
+        "engagement-1.0.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/organization-1.0.0.json":
+        "organization.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/evidence-1.0.0.json":
+        "evidence.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/discovery-run-1.0.0.json":
+        "discovery-run.schema.json",
 }
 
 

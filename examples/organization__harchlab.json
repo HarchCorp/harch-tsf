@@ -1,0 +1,15 @@
+{
+ "id": "org_harchlab",
+ "name": "Harch Reference Estate (lab)",
+ "kind": "reference-lab",
+ "sector": "technology",
+ "country": "MA",
+ "contacts": [
+  {
+   "name": "Lab Reference Owner",
+   "role": "estate-owner"
+  }
+ ],
+ "created_at": "2026-12-07T19:30:00Z",
+ "notes": "The controlled reference tenant of the program (chantiers 73-84)."
+}

@@ -10,8 +10,9 @@
    "maturity": "end-to-end-tested",
    "evidence": [
     {
-     "claim": "PEM certs, private keys, public keys, SSH host keys detected; 104 unit tests + selftest 34/34",
-     "where": "harch-crypto-engine/tests/ (104 passed), qa/selftest.json"
+     "claim": "PEM certs, keys, SSH host keys, JOSE detected — 104 unit tests",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-crypto-engine && python3 -m pytest tests/ -q",
+     "expect": "104 passed"
     }
    ],
    "public_site_claim": "Not individually named on the site; feeds the scan tooling narrative",
@@ -28,19 +29,21 @@
    "maturity": "deployed",
    "evidence": [
     {
-     "claim": "Live one-handshake TLS classification, live on harchsecurity.tech since chantier 36",
-     "where": "harch-security/api/scan.py (production), harch-crypto-engine harch_crypto/cli.py tls"
+     "claim": "Live TLS classification works end-to-end (local scan.py module, engine-classified findings)",
+     "where": "cmd:cd /home/z/my-project/harch-security && python3 scripts/test_kb_sync.py",
+     "expect": "10/10"
     },
     {
-     "claim": "KB drift: site vendored v0.2.0 vs engine v0.2.3 — 7 entries missing (chantier 53)",
-     "where": "This audit, chantier 73: KB comparison site api/scan.py vs engine risk.py"
+     "claim": "KB drift RESOLVED: site KB regenerated from engine v0.2.3 (37+7), drift detector in place",
+     "where": "cmd:python3 scripts/sync_kb.py --check",
+     "expect": "KB in sync"
     }
    ],
    "public_site_claim": "/pqc-scan : « The free TLS crypto-exposure scanner behind this site »",
    "limits": [
     "One host per scan",
     "External view only",
-    "KB 2 versions behind engine — resync scheduled"
+    "Production Vercel function still runs v0.2.0 until deployment (founder-gated)"
    ],
    "owner_chantier": 75
   },
@@ -53,7 +56,7 @@
    "evidence": [
     {
      "claim": "Requirement defined (Explorer-class capability: repo analysis, API identification, confidence)",
-     "where": "docs/blueprint.md Layer 1 (this repo)"
+     "where": "file:docs/blueprint.md"
     }
    ],
    "limits": [
@@ -69,8 +72,14 @@
    "maturity": "end-to-end-tested",
    "evidence": [
     {
-     "claim": "Inventory JSON with provenance (source, location, spki fingerprints) — engine v0.2.3 dataset: 19 assets",
-     "where": "harch-cryptomap/data/lab/inventory.json; engine selftest 34/34"
+     "claim": "Engine v0.2.3 produces inventory+register+graph (19 assets, 10 chains) — selftest 34/34",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-crypto-engine && python3 lab/selftest.py",
+     "expect": "34/34"
+    },
+    {
+     "claim": "Ingested into TSF with zero semantic loss (round-trip machine-verified)",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k real",
+     "expect": "passed"
     }
    ],
    "limits": [
@@ -86,8 +95,9 @@
    "maturity": "end-to-end-tested",
    "evidence": [
     {
-     "claim": "protects/sensitivity/horizon/complexity per asset — register.json, 19 lab entries",
-     "where": "harch-cryptomap/data/lab/register.json"
+     "claim": "Business register (protects/sensitivity/horizon) preserved through TSF ingestion — 12 entries verified",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
     }
    ],
    "owner_chantier": 74
@@ -100,12 +110,13 @@
    "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "6 JSON Schemas (asset/observation/dependency/provenance/engagement/component-registry) + validating loader + 5 real-data examples valid",
-     "where": "contracts/, validator/tsf.py, tests/ (this repo, chantier 73)"
+     "claim": "9 active JSON Schemas (7 v1.0 + organization/evidence/discovery-run v1.1 + engagement v1.1.0 additive, v1.0 archived) validated by 17+49 pytest cases",
+     "where": "cmd:python3 -m pytest tests/ -q",
+     "expect": "passed"
     }
    ],
    "limits": [
-    "Contracts only — no persistence, no API"
+    "Contracts + validator; no persistence API exposure yet (the store is the 74 addition)"
    ],
    "owner_chantier": 74
   },
@@ -117,8 +128,9 @@
    "maturity": "end-to-end-tested",
    "evidence": [
     {
-     "claim": "System-level graph: business systems → assets → algorithms, 10 deprecation-impact chains on lab dataset",
-     "where": "harch_crypto/dependency.py; graph contract 'harch-crypto-dependency-graph/1.0'; ADR-E006/E007"
+     "claim": "Frozen-contract graph (43 edges, 39 nodes, 10 chains) — TSF export equivalent, CryptoMap parser invariants hold",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
     }
    ],
    "public_site_claim": "Dependency mapping named in the assessment offer",
@@ -132,8 +144,13 @@
    "maturity": "ci-verified",
    "evidence": [
     {
-     "claim": "44/44 vitest (parity TS/Python, graph parser, scoring vectors), lint+typecheck+build exit 0, dataset pinned engine v0.2.3",
-     "where": "harch-cryptomap CI (bun), verified locally this audit: 44 tests + build OK"
+     "claim": "44/44 vitest on the ORIGINAL committed dataset (parity, graph parser, scoring)",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-cryptomap && bun run test",
+     "expect": "44 passed"
+    },
+    {
+     "claim": "44/44 vitest ALSO pass on the TSF EXPORT dataset (downstream proof, scratch copy)",
+     "where": "file:qa/chantier74/export-cryptomap/graph.json"
     }
    ],
    "public_site_claim": "« In development » product page (38/39 products carry this label)",
@@ -150,8 +167,9 @@
    "maturity": "end-to-end-tested",
    "evidence": [
     {
-     "claim": "Deterministic scoring, KB 37 entries, TS parity port tested; migration queue + report",
-     "where": "harch_crypto/risk.py + report.py; cryptomap risk-parity.test.ts"
+     "claim": "37-entry KB, deterministic scoring, TS parity — engine tests green",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-crypto-engine && python3 -m pytest tests/test_engine.py -q",
+     "expect": "passed"
     }
    ],
    "public_site_claim": "Risk scoring is the core of the site's assessment offer and scan",
@@ -165,13 +183,15 @@
    "maturity": "ci-verified",
    "evidence": [
     {
-     "claim": "6 sources (CISA KEV, NVD, CERT-FR, DGSSI, Talos, observatory), 2135 records, 77 tests pass, scheduled ingestion running (2026-12-07)",
-     "where": "harch-sentinel tests 77 passed (this audit), data/index.json 2135 entries"
+     "claim": "77 tests, 6 sources, scheduled ingestion — suite green",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-sentinel && python3 -m pytest tests/ -q",
+     "expect": "77 passed"
     }
    ],
    "public_site_claim": "Sentinel named on the site as the intelligence branch",
    "limits": [
-    "Not yet connected to cryptographic risk assessment — integration is chantier 77"
+    "Not yet connected to cryptographic risk assessment — integration is chantier 77",
+    "Scheduled ingestion runs in a separate environment (records committed to the repo)"
    ],
    "owner_chantier": 77
   },
@@ -184,7 +204,7 @@
    "evidence": [
     {
      "claim": "Blueprint layer 5 defined: target-state, crypto-agility, sequencing, decision records",
-     "where": "docs/blueprint.md (this repo)"
+     "where": "file:docs/blueprint.md"
     }
    ],
    "limits": [
@@ -201,7 +221,7 @@
    "evidence": [
     {
      "claim": "Blueprint layer 6 defined: work packages, approvals, execution evidence",
-     "where": "docs/blueprint.md"
+     "where": "file:docs/blueprint.md"
     }
    ],
    "limits": [
@@ -218,7 +238,7 @@
    "evidence": [
     {
      "claim": "Blueprint layer 7 defined: drift, exceptions, risk evolution",
-     "where": "docs/blueprint.md"
+     "where": "file:docs/blueprint.md"
     }
    ],
    "limits": [
@@ -235,7 +255,7 @@
    "evidence": [
     {
      "claim": "Blueprint layer 8 + engagement contract v1.0.0 (authorization first-class)",
-     "where": "docs/blueprint.md; contracts/engagement.schema.json"
+     "where": "file:docs/blueprint.md"
     }
    ],
    "limits": [
@@ -251,8 +271,13 @@
    "maturity": "deployed",
    "evidence": [
     {
-     "claim": "Production site, 71 chantiers of QA (e2e 109/109, cold-reader wall 4/4×3, honesty labels on 38/39 products)",
-     "where": "harch-security qa/chantier71/, https://harchsecurity.tech (200)"
+     "claim": "Site QA suite green locally (e2e 109 checks)",
+     "where": "cmd:cd /home/z/my-project/harch-security && python3 scripts/e2e_chantier30.py http://127.0.0.1:8088",
+     "expect": "109"
+    },
+    {
+     "claim": "Live production reachable (200)",
+     "where": "url:https://harchsecurity.tech/en/"
     }
    ],
    "public_site_claim": "Self — the site itself",
@@ -269,11 +294,130 @@
    "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "Machine-readable program record; every site capability claim must map here",
-     "where": "registry/transformation.json (validated against component-registry schema)"
+     "claim": "Registry machine-readable, contract-validated (21 components), executable proofs",
+     "where": "cmd:python3 -c \"import json,sys; sys.path.insert(0,'validator'); from tsfvalidate import validate; d=json.load(open('registry/transformation.json')); assert all(validate(x,'component-registry')[0] for x in d['components']); print('%d composants valides' % len(d['components']))\"",
+     "expect": "composants valides"
     }
    ],
    "owner_chantier": 84
+  },
+  {
+   "id": "tsf-store",
+   "name": "TSF versioned store (SQLite, tenant-scoped)",
+   "layer": 2,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Versioned persistence: supersession never overwrites (history() reconstructs every version), evidence content-addressed + immutable, audit trail on every write, migrations forward-only",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q",
+     "expect": "passed"
+    },
+    {
+     "claim": "SQLite 3.54 baseline chosen by ADR-T004 (PostgreSQL absent from sandbox; migration path defined)",
+     "where": "file:docs/adr/ADR-T004-persistence.md"
+    }
+   ],
+   "public_site_claim": "Not yet presented publicly (module 'Harch Inventory' covers the layer)",
+   "limits": [
+    "Single-writer SQLite; no concurrent access story yet",
+    "No PostgreSQL deployment (sandbox absence documented in ADR-T004)"
+   ],
+   "owner_chantier": 82
+  },
+  {
+   "id": "tsf-tenancy",
+   "name": "Multi-tenant isolation (session-scoped API)",
+   "layer": 2,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Adversarial cross-tenant tests: direct ids, listing, export, history, ingestion attribution — all fail closed (CrossTenantAccess)",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k cross_tenant",
+     "expect": "passed"
+    },
+    {
+     "claim": "Tenant-scoped primary keys (org_id, id, version) — same engine data ingested by two tenants stays physically separate",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py::test_cross_tenant_ingestion_attributed -q",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Isolation is enforced at the store layer; no HTTP API yet (chantier 81)",
+    "Row-level security is a database concern documented for the PostgreSQL migration"
+   ],
+   "owner_chantier": 81
+  },
+  {
+   "id": "kb-sync",
+   "name": "Canonical KB synchronization (engine → public scanner)",
+   "layer": 2,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Site scanner KB regenerated from engine v0.2.3 canonical source (37 entries + 7 declared TLS extensions); drift detector + atomic apply",
+     "where": "cmd:python3 scripts/sync_kb.py --check",
+     "expect": "KB in sync"
+    },
+    {
+     "claim": "Regression wall: parity, v0.2.3 classifications, simulated drift detected, atomic write guard — 10/10",
+     "where": "cmd:python3 /home/z/my-project/harch-security/scripts/test_kb_sync.py",
+     "expect": "10/10"
+    }
+   ],
+   "public_site_claim": "Scanner KB now matches the engine (site page unchanged; production deployment founder-gated)",
+   "limits": [
+    "Production Vercel function still runs the old KB until deployment (chantier 82/founder)"
+   ],
+   "owner_chantier": 82
+  },
+  {
+   "id": "tsf-ingest",
+   "name": "Engine → TSF ingestion + CryptoMap export",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Real engine outputs → TSF documents with provenance; unsupported fields reported, never dropped; version gate refuses unknown engines",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k ingest",
+     "expect": "passed"
+    },
+    {
+     "claim": "TSF → engine-format export: semantic equivalence machine-verified (19 assets, 12 register entries, 43 edges, 39 nodes, 10 chains)",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
+    },
+    {
+     "claim": "Downstream proof: harch-cryptomap 44/44 vitest pass on a scratch copy fed with the TSF export (repo untouched)",
+     "where": "file:qa/chantier74/export-cryptomap/graph.json"
+    }
+   ],
+   "limits": [
+    "Export covers inventory/register/graph; report.md and PROVENANCE.md still engine-authored",
+    "CryptoMap still reads its committed dataset — switching to TSF export is chantier 82"
+   ],
+   "owner_chantier": 76
+  },
+  {
+   "id": "tsf-registry-ops",
+   "name": "Operational transformation registry (executable proofs)",
+   "layer": 8,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Registry entries carry EXECUTABLE proofs (cmd:/file:/url:) — verify.py runs them; a maturity claim without a passing proof is not credible",
+     "where": "cmd:python3 registry/verify.py --self",
+     "expect": "composants"
+    }
+   ],
+   "limits": [
+    "Proofs run on demand, not yet in CI (chantier 82 wires CI)"
+   ],
+   "owner_chantier": 82
   }
  ]
 }

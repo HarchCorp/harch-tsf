@@ -1,0 +1,62 @@
+{
+ "lab://certs/api_ecdsa_p256.pem": {
+  "sensitivity": 2,
+  "horizon": 2029,
+  "protects": "internal API authentication"
+ },
+ "lab://certs/ca_root_rsa3072.pem": {
+  "sensitivity": 5,
+  "horizon": 2036,
+  "protects": "lab root of trust"
+ },
+ "lab://certs/legacy_payment_rsa1024.pem": {
+  "sensitivity": 5,
+  "horizon": 2036,
+  "protects": "legacy cardholder data flows"
+ },
+ "lab://certs/portal_rsa2048.pem": {
+  "sensitivity": 3,
+  "horizon": 2032,
+  "protects": "customer portal sessions"
+ },
+ "lab://pubkeys/api_ecdsa_p256.pub.pem": {
+  "sensitivity": 2,
+  "horizon": 2029,
+  "protects": "internal API authentication"
+ },
+ "lab://pubkeys/deploy_ed25519.pub": {
+  "sensitivity": 4,
+  "horizon": 2033,
+  "protects": "deploy pipeline access"
+ },
+ "lab://pubkeys/portal_rsa2048.pub": {
+  "sensitivity": 3,
+  "horizon": 2032,
+  "protects": "customer portal sessions"
+ },
+ "lab://src/legacy_gateway.js": {
+  "sensitivity": 4,
+  "horizon": 2033,
+  "protects": "legacy gateway sessions"
+ },
+ "lab://src/payments_service.py": {
+  "sensitivity": 5,
+  "horizon": 2036,
+  "protects": "payment service key material"
+ },
+ "lab://src/pqc_pilot.go": {
+  "sensitivity": 5,
+  "horizon": 2040,
+  "protects": "pqc pilot channel"
+ },
+ "lab://tokens/legacy_hs256.json": {
+  "sensitivity": 2,
+  "horizon": 2028,
+  "protects": "legacy mobile sessions"
+ },
+ "lab://tokens/session_rs256.json": {
+  "sensitivity": 3,
+  "horizon": 2031,
+  "protects": "portal session tokens"
+ }
+}

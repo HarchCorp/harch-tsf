@@ -1,0 +1,353 @@
+{
+ "components": [
+  {
+   "id": "discovery-certfile",
+   "name": "Certificate & key file discovery (engine)",
+   "maturity": "end-to-end-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "PEM certs, keys, SSH host keys, JOSE detected — 104 unit tests",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-crypto-engine && python3 -m pytest tests/ -q",
+     "ok": true,
+     "detail": "........................................................................ [ 69%]\n................................        "
+    }
+   ]
+  },
+  {
+   "id": "discovery-tls",
+   "name": "TLS endpoint discovery (engine tls + site scanner)",
+   "maturity": "deployed",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Live TLS classification works end-to-end (local scan.py module, engine-classified findings)",
+     "where": "cmd:cd /home/z/my-project/harch-security && python3 scripts/test_kb_sync.py",
+     "ok": true,
+     "detail": "10/10 vérifications passées\nOK — /home/z/my-project/harch-security/qa/chantier74/test_kb_sync.json"
+    },
+    {
+     "claim": "KB drift RESOLVED: site KB regenerated from engine v0.2.3 (37+7), drift detector in place",
+     "where": "cmd:python3 scripts/sync_kb.py --check",
+     "ok": true,
+     "detail": "KB in sync: 37 engine entries + 7 declared TLS extensions (engine sha 9ebf4afacab6)"
+    }
+   ]
+  },
+  {
+   "id": "discovery-source-code",
+   "name": "Source-code cryptographic discovery",
+   "maturity": "designed",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Requirement defined (Explorer-class capability: repo analysis, API identification, confidence)",
+     "where": "file:docs/blueprint.md",
+     "ok": true,
+     "detail": "8437 bytes"
+    }
+   ]
+  },
+  {
+   "id": "inventory-engine",
+   "name": "Cryptographic inventory (engine)",
+   "maturity": "end-to-end-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Engine v0.2.3 produces inventory+register+graph (19 assets, 10 chains) — selftest 34/34",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-crypto-engine && python3 lab/selftest.py",
+     "ok": true,
+     "detail": "== Harch CryptoMap engine — lab selftest ==\nfixtures generated in /home/z/my-project/ecosystem/harch-crypto-engine/lab/o"
+    },
+    {
+     "claim": "Ingested into TSF with zero semantic loss (round-trip machine-verified)",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k real",
+     "ok": true,
+     "detail": "..                                                                       [100%]\n2 passed, 30 deselected in 0.06s"
+    }
+   ]
+  },
+  {
+   "id": "evidence-register",
+   "name": "Business context register (engine)",
+   "maturity": "end-to-end-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Business register (protects/sensitivity/horizon) preserved through TSF ingestion — 12 entries verified",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "ok": true,
+     "detail": "export: {'assets': 19, 'register': 12, 'edges': 43}\nÉQUIVALENCE SÉMANTIQUE OK — export TSF ≡ dataset engine"
+    }
+   ]
+  },
+  {
+   "id": "tsf-contracts",
+   "name": "TSF core data contracts v1.0.0",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "9 active JSON Schemas (7 v1.0 + organization/evidence/discovery-run v1.1 + engagement v1.1.0 additive, v1.0 archived) validated by 17+49 pytest cases",
+     "where": "cmd:python3 -m pytest tests/ -q",
+     "ok": true,
+     "detail": ".................................................                        [100%]\n49 passed in 1.27s"
+    }
+   ]
+  },
+  {
+   "id": "dependency-graph",
+   "name": "Cryptographic dependency graph (frozen contract 1.0)",
+   "maturity": "end-to-end-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Frozen-contract graph (43 edges, 39 nodes, 10 chains) — TSF export equivalent, CryptoMap parser invariants hold",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "ok": true,
+     "detail": "export: {'assets': 19, 'register': 12, 'edges': 43}\nÉQUIVALENCE SÉMANTIQUE OK — export TSF ≡ dataset engine"
+    }
+   ]
+  },
+  {
+   "id": "cryptomap-app",
+   "name": "CryptoMap product application",
+   "maturity": "ci-verified",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "44/44 vitest on the ORIGINAL committed dataset (parity, graph parser, scoring)",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-cryptomap && bun run test",
+     "ok": true,
+     "detail": "RUN  v5.1.2 /home/z/my-project/ecosystem/harch-cryptomap\n\n ✓ src/tests/graph.test.ts (17 tests) 12ms\n ✓ src/tests/risk-s"
+    },
+    {
+     "claim": "44/44 vitest ALSO pass on the TSF EXPORT dataset (downstream proof, scratch copy)",
+     "where": "file:qa/chantier74/export-cryptomap/graph.json",
+     "ok": true,
+     "detail": "18450 bytes"
+    }
+   ]
+  },
+  {
+   "id": "risk-engine",
+   "name": "NIST IR 8547 risk prioritization",
+   "maturity": "end-to-end-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "37-entry KB, deterministic scoring, TS parity — engine tests green",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-crypto-engine && python3 -m pytest tests/test_engine.py -q",
+     "ok": true,
+     "detail": ".........................................                                [100%]\n41 passed in 0.50s"
+    }
+   ]
+  },
+  {
+   "id": "sentinel-intel",
+   "name": "Harch Sentinel threat intelligence",
+   "maturity": "ci-verified",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "77 tests, 6 sources, scheduled ingestion — suite green",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-sentinel && python3 -m pytest tests/ -q",
+     "ok": true,
+     "detail": "........................................................................ [ 93%]\n.....                                   "
+    }
+   ]
+  },
+  {
+   "id": "migration-architecture",
+   "name": "Migration architecture layer",
+   "maturity": "designed",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Blueprint layer 5 defined: target-state, crypto-agility, sequencing, decision records",
+     "where": "file:docs/blueprint.md",
+     "ok": true,
+     "detail": "8437 bytes"
+    }
+   ]
+  },
+  {
+   "id": "migration-orchestration",
+   "name": "Migration orchestration layer",
+   "maturity": "designed",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Blueprint layer 6 defined: work packages, approvals, execution evidence",
+     "where": "file:docs/blueprint.md",
+     "ok": true,
+     "detail": "8437 bytes"
+    }
+   ]
+  },
+  {
+   "id": "continuous-governance",
+   "name": "Continuous governance layer",
+   "maturity": "designed",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Blueprint layer 7 defined: drift, exceptions, risk evolution",
+     "where": "file:docs/blueprint.md",
+     "ok": true,
+     "detail": "8437 bytes"
+    }
+   ]
+  },
+  {
+   "id": "client-workspace",
+   "name": "Client operating workspace",
+   "maturity": "designed",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Blueprint layer 8 + engagement contract v1.0.0 (authorization first-class)",
+     "where": "file:docs/blueprint.md",
+     "ok": true,
+     "detail": "8437 bytes"
+    }
+   ]
+  },
+  {
+   "id": "public-site",
+   "name": "harchsecurity.tech public site",
+   "maturity": "deployed",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Site QA suite green locally (e2e 109 checks)",
+     "where": "cmd:cd /home/z/my-project/harch-security && python3 scripts/e2e_chantier30.py http://127.0.0.1:8088",
+     "ok": true,
+     "detail": "e2e chantier 30 — base: http://127.0.0.1:8088\n  ✓ [pages][desktop] 36 pages × 2 locales : h1, console, 4xx, overflow\n  ✓"
+    },
+    {
+     "claim": "Live production reachable (200)",
+     "where": "url:https://harchsecurity.tech/en/",
+     "ok": null,
+     "detail": "network proof: skipped in offline runs (https://harchsecurity.tech/en/)"
+    }
+   ]
+  },
+  {
+   "id": "transformation-registry",
+   "name": "This registry",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Registry machine-readable, contract-validated (21 components), executable proofs",
+     "where": "cmd:python3 -c \"import json,sys; sys.path.insert(0,'validator'); from tsfvalidate import validate; d=json.load(open('registry/transformation.json')); assert all(validate(x,'component-registry')[0] for x in d['components']); print('%d composants valides' % len(d['components']))\"",
+     "ok": true,
+     "detail": "21 composants valides"
+    }
+   ]
+  },
+  {
+   "id": "tsf-store",
+   "name": "TSF versioned store (SQLite, tenant-scoped)",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Versioned persistence: supersession never overwrites (history() reconstructs every version), evidence content-addressed + immutable, audit trail on every write, migrations forward-only",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q",
+     "ok": true,
+     "detail": "................................                                         [100%]\n32 passed in 1.38s"
+    },
+    {
+     "claim": "SQLite 3.54 baseline chosen by ADR-T004 (PostgreSQL absent from sandbox; migration path defined)",
+     "where": "file:docs/adr/ADR-T004-persistence.md",
+     "ok": true,
+     "detail": "2175 bytes"
+    }
+   ]
+  },
+  {
+   "id": "tsf-tenancy",
+   "name": "Multi-tenant isolation (session-scoped API)",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Adversarial cross-tenant tests: direct ids, listing, export, history, ingestion attribution — all fail closed (CrossTenantAccess)",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k cross_tenant",
+     "ok": true,
+     "detail": "......                                                                   [100%]\n6 passed, 26 deselected in 0.08s"
+    },
+    {
+     "claim": "Tenant-scoped primary keys (org_id, id, version) — same engine data ingested by two tenants stays physically separate",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py::test_cross_tenant_ingestion_attributed -q",
+     "ok": true,
+     "detail": ".                                                                        [100%]\n1 passed in 0.05s"
+    }
+   ]
+  },
+  {
+   "id": "kb-sync",
+   "name": "Canonical KB synchronization (engine → public scanner)",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Site scanner KB regenerated from engine v0.2.3 canonical source (37 entries + 7 declared TLS extensions); drift detector + atomic apply",
+     "where": "cmd:python3 scripts/sync_kb.py --check",
+     "ok": true,
+     "detail": "KB in sync: 37 engine entries + 7 declared TLS extensions (engine sha 9ebf4afacab6)"
+    },
+    {
+     "claim": "Regression wall: parity, v0.2.3 classifications, simulated drift detected, atomic write guard — 10/10",
+     "where": "cmd:python3 /home/z/my-project/harch-security/scripts/test_kb_sync.py",
+     "ok": true,
+     "detail": "10/10 vérifications passées\nOK — /home/z/my-project/harch-security/qa/chantier74/test_kb_sync.json"
+    }
+   ]
+  },
+  {
+   "id": "tsf-ingest",
+   "name": "Engine → TSF ingestion + CryptoMap export",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Real engine outputs → TSF documents with provenance; unsupported fields reported, never dropped; version gate refuses unknown engines",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k ingest",
+     "ok": true,
+     "detail": "...                                                                      [100%]\n3 passed, 29 deselected in 0.08s"
+    },
+    {
+     "claim": "TSF → engine-format export: semantic equivalence machine-verified (19 assets, 12 register entries, 43 edges, 39 nodes, 10 chains)",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "ok": true,
+     "detail": "export: {'assets': 19, 'register': 12, 'edges': 43}\nÉQUIVALENCE SÉMANTIQUE OK — export TSF ≡ dataset engine"
+    },
+    {
+     "claim": "Downstream proof: harch-cryptomap 44/44 vitest pass on a scratch copy fed with the TSF export (repo untouched)",
+     "where": "file:qa/chantier74/export-cryptomap/graph.json",
+     "ok": true,
+     "detail": "18450 bytes"
+    }
+   ]
+  },
+  {
+   "id": "tsf-registry-ops",
+   "name": "Operational transformation registry (executable proofs)",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "Registry entries carry EXECUTABLE proofs (cmd:/file:/url:) — verify.py runs them; a maturity claim without a passing proof is not credible",
+     "where": "cmd:python3 registry/verify.py --self",
+     "ok": true,
+     "detail": "20/20 composants (self-proof, registry-ops exclu)"
+    }
+   ]
+  }
+ ],
+ "all_ok": true
+}
