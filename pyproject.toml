@@ -1,7 +1,7 @@
 [project]
 name = "harch-tsf"
-version = "0.1.0"
-description = "Harch Transformation System Foundation — contracts, versioned store, engine ingestion (chantiers 73-74)"
+version = "0.2.0"
+description = "Harch Transformation System Foundation — contracts, versioned store, engine ingestion (74), discovery adapters + coverage gate (77)"
 requires-python = ">=3.12"
 dependencies = ["jsonschema>=4", "referencing>=0.35"]
 

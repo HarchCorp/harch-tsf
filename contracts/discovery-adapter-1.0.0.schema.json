@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/discovery-adapter-1.0.0.json",
+  "title": "TSF Discovery Adapter declaration",
+  "description": "Chantier 77 (Discovery Infrastructure): the contract every discovery adapter MUST declare before it is allowed to run. An adapter is defined by what it is (kind, version, input), what it CAN see (sees) and what it CANNOT see (does_not_see). The founding honesty rule is executable here: an adapter declaration without at least one declared limit is INVALID — 'a TLS scan is not a complete inventory'. Declarations are design-time content; per-run coverage statements (coverage-statement-1.0.0) are their execution-time mirror.",
+  "type": "object",
+  "required": ["id", "kind", "version", "input", "sees", "does_not_see", "finding_state", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^adapter-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable adapter identity, e.g. adapter-source-code."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["source-code", "tls-config", "ssh-config", "lockfile", "generic-config"],
+      "description": "The class of source the adapter reads. kind 'source-code' is the Explorer-class capability of the blueprint (layer 1)."
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Producer version, e.g. adapter-source-code-1.0.0."
+    },
+    "input": {
+      "type": "object",
+      "required": ["formats"],
+      "additionalProperties": false,
+      "properties": {
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "maxLength": 64 },
+          "description": "File extensions / formats the adapter accepts, e.g. '.py', 'nginx.conf', 'sshd_config'."
+        },
+        "languages": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 32 },
+          "description": "Programming languages understood (source-code adapters)."
+        }
+      }
+    },
+    "sees": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["capability", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "capability": { "type": "string", "maxLength": 64 },
+          "detail": { "type": "string", "maxLength": 512 }
+        }
+      },
+      "description": "What this adapter CAN observe, concretely."
+    },
+    "does_not_see": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["limitation", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "limitation": { "type": "string", "maxLength": 64 },
+          "detail": { "type": "string", "maxLength": 512 }
+        }
+      },
+      "description": "What this adapter CANNOT observe. MANDATORY and minItems 1: an adapter claiming full coverage is invalid by contract (the founding rule of chantier 77: no source is a universal discovery system)."
+    },
+    "finding_state": {
+      "type": "string",
+      "enum": ["inferred", "declared"],
+      "description": "The observation state findings carry: 'inferred' = detector output with confidence (source-code analysis); 'declared' = verbatim content of a client-authored file (config directives, dependency manifests). Never 'confirmed': an adapter alone never validates."
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_type", "method"],
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": ["discovery-adapter", "file-scan", "source-code-analysis"]
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Detection method id stamped on every observation, e.g. lexical-context-analysis-v1."
+        }
+      },
+      "description": "The provenance stamp this adapter puts on its observations (values from provenance-1.0.0 vocabulary)."
+    }
+  }
+}

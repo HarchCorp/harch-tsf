@@ -1,5 +1,17 @@
 # Brief de transition — Chantier 76 : Discovery Infrastructure
 
+> **Note de renumérotation (session 24, 2026-12-08 — exécuté comme
+> chantier 77).** Le fondateur a redirigé le 76 vers le SITE une
+> deuxième fois (clôture de la dette design mesurée au 75, commits
+> `8b841dd` + `381b648`, Verified — voir HarchCorp/harch-security
+> `qa/chantier76/`). La Discovery Infrastructure préparée par ce brief
+> a donc ÉTÉ EXÉCUTÉE comme **chantier 77** : rapport
+> `qa/chantier77/RAPPORT.md`, décision ADR-T008, démo 8/8
+> `qa/chantier77/demo-discovery.py`. La queue du programme décale d'un
+> cran de plus (78 CBOM, 79 Assessment, …, 86 Validation d'entreprise).
+> Le texte du brief ci-dessous reste tel que préparé (« 76 ») : c'est le
+> document de référence du mandat, pas une réécriture a posteriori.
+
 **Mandat** (programme 73–85, couche 1 du blueprint) : construire le
 véritable système de découverte multi-sources côté TSF. La fondation de
 données (74) est livrée et opérationnelle ; le site est vérifié en

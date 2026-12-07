@@ -1,19 +1,23 @@
 # Harch Quantum-Safe Transformation System — Architecture Blueprint
 
 **Chantier 73 — System Architecture & Transformation Blueprint.**
-This document governs implementation for chantiers 74–85. It is derived
+This document governs implementation for chantiers 74–86. It is derived
 from a verified audit of the seven existing repositories (executed, not
 assumed — see `registry/transformation.json` for the evidence pointers).
 
-> **Renumbering (founder decision, 2026-12-08).** Chantier 75 was
-> redirected by the founder to the SITE (live VLM QA of harchsecurity.tech,
-> clôturé : `/platform` label duplication fixed, wall C 7/7 at 4/4,
-> production verified — evidence in HarchCorp/harch-security
-> `qa/chantier75/`). Discovery Infrastructure therefore takes chantier 76
-> and the tail shifts by one: 77 Intelligence/CBOM, 78 Assessment, 79
-> Migration Architecture, 80 Orchestration, 81 Governance, 82 Workspace,
-> 83 Integration, 84 Website, 85 Enterprise Validation. The transition
-> brief lives at `qa/chantier75/BRIEF-76.md`.
+> **Renumbering (founder decisions, 2026-12-08 — two redirections).**
+> First: chantier 75 was redirected to the SITE (live VLM QA of
+> harchsecurity.tech, closed). Second: the founder redirected the
+> follow-up to the site AGAIN (chantier 76 = the measured design-debt
+> closure, closed — FAQ, micro-caps, line-rows, root bugs; evidence in
+> HarchCorp/harch-security `qa/chantier76/`). Discovery Infrastructure
+> therefore took TWO shifts (75 → 76 → 77) and EXECUTED as **chantier
+> 77** (ADR-T008, `qa/chantier77/RAPPORT.md`). The tail shifts by one
+> more: **78** Intelligence/CBOM, **79** Assessment, **80** Migration
+> Architecture, **81** Orchestration, **82** Governance, **83**
+> Workspace, **84** Integration, **85** Website, **86** Enterprise
+> Validation. The transition brief (prepared as "76") lives at
+> `qa/chantier75/BRIEF-76.md`.
 
 Strategic reference: the publicly documented IBM Quantum Safe operating
 model (discovery → inventory/CBOM → risk → transformation services →
@@ -37,18 +41,18 @@ validation → continuous governance
 
 | # | Layer | Target capability | Exists today (verified) | Owner chantier |
 |---|---|---|---|---|
-| 1 | Discovery Infrastructure | Multi-source discovery: source code, certs, TLS, SSH, PKI, cloud, imports — extensible adapters with explicit scope limits | **Engine** certfile+SSH+TLS collectors (e2e-tested); **site scanner** (deployed on the generated KB since 75) | 76 |
+| 1 | Discovery Infrastructure | Multi-source discovery: source code, certs, TLS, SSH, PKI, cloud, imports — extensible adapters with explicit scope limits | **Chantier 77 EXECUTED**: 4 TSF adapters (source-code/tls-config/ssh-config/lockfiles) with declared limits + coverage gate (ADR-T008); **Engine** certfile+SSH+TLS collectors (e2e-tested); **site scanner** (deployed on the generated KB since 75) | 77 |
 | 2 | Evidence & Cryptographic Inventory | Versioned, provenance-carrying inventory; evidence register; state ladder | **Engine** inventory + register (e2e-tested, lab dataset); **TSF contracts v1.0.0** (chantier 74) | 74 |
-| 3 | Cryptographic Intelligence | CBOM, dependency graph, dependency explainability | **Engine** graph (frozen contract 1.0, 10 chains); **CryptoMap** app (CI-verified, undeployed) | 77 |
-| 4 | Assessment & Risk Intelligence | Transparent scoring, readiness, prioritization, business context, CTI enrichment | **Engine** risk (e2e-tested, KB 37); **Sentinel** (CI-verified, 6 sources, 2135 records — not yet connected to crypto risk) | 78 |
-| 5 | Migration Architecture | Target-state design, crypto-agility analysis, sequencing, decision records | Designed (this blueprint) | 79 |
-| 6 | Migration Orchestration | Work packages, approvals, execution evidence, validation | Designed (this blueprint) | 80 |
-| 7 | Continuous Governance | Drift detection, exceptions, policy, risk evolution, evidence freshness | Designed (this blueprint) | 81 |
-| 8 | Client Operating Workspace | Engagements, clients, deliverables, approvals, audit history | **Engagement contract v1.0.0** (chantier 73); **public site** (deployed) | 82 |
+| 3 | Cryptographic Intelligence | CBOM, dependency graph, dependency explainability | **Engine** graph (frozen contract 1.0, 10 chains); **CryptoMap** app (CI-verified, undeployed) | 78 |
+| 4 | Assessment & Risk Intelligence | Transparent scoring, readiness, prioritization, business context, CTI enrichment | **Engine** risk (e2e-tested, KB 37); **Sentinel** (CI-verified, 6 sources, 2135 records — not yet connected to crypto risk) | 79 |
+| 5 | Migration Architecture | Target-state design, crypto-agility analysis, sequencing, decision records | Designed (this blueprint) | 80 |
+| 6 | Migration Orchestration | Work packages, approvals, execution evidence, validation | Designed (this blueprint) | 81 |
+| 7 | Continuous Governance | Drift detection, exceptions, policy, risk evolution, evidence freshness | Designed (this blueprint) | 82 |
+| 8 | Client Operating Workspace | Engagements, clients, deliverables, approvals, audit history | **Engagement contract v1.0.0** (chantier 73); **public site** (deployed) | 83 |
 
-Plus two cross-cutting chantiers: **83** (platform integration &
-unification — resolves the KB drift class of defects for good), **84**
-(complete website reconstruction), **85** (enterprise validation with a
+Plus two cross-cutting chantiers: **84** (platform integration &
+unification — resolves the KB drift class of defects for good), **85**
+(complete website reconstruction), **86** (enterprise validation with a
 controlled reference engagement end-to-end).
 
 ## 2. Component responsibilities (target)
@@ -121,23 +125,27 @@ redirection of 2026-12-08):
 2. **75 (Site QA in production)** — the founder's live mandate: VLM sweep
    of harchsecurity.tech, the `/platform` label duplication fixed,
    production verified on the generated KB (commits `6496e1a`, `a6f5311`).
-3. **76 (Discovery Infrastructure)** — extends layer 1 with the adapter
-   interface; needs 74's provenance model to declare each source's scope
-   and limits. Brief: `qa/chantier75/BRIEF-76.md`.
-4. **77 (Intelligence/CBOM)** — consumes discovery outputs through 74's
+   **76 (site debt closure)** — the founder's second live mandate: the
+   measured design debts of the 75 report closed at the root (commits
+   `8b841dd` + `381b648`, Verified — the renumbering cause).
+3. **77 (Discovery Infrastructure)** — EXECUTED (2026-12-08): extends
+   layer 1 with the adapter interface + the coverage gate on 74's
+   provenance model (ADR-T008). Brief (prepared as "76"):
+   `qa/chantier75/BRIEF-76.md`; report: `qa/chantier77/RAPPORT.md`.
+4. **78 (Intelligence/CBOM)** — consumes discovery outputs through 74's
    contracts; the graph contract is already frozen and tested.
-5. **78 (Assessment)** — needs 77's enriched assets; connects Sentinel
+5. **79 (Assessment)** — needs 78's enriched assets; connects Sentinel
    (already CI-verified, waiting for this integration).
-6. **79 (Migration Architecture)** — needs assessed, prioritized assets.
-7. **80 (Orchestration)** — needs 79's plans to execute.
-8. **81 (Governance)** — needs 80's execution records to monitor.
-9. **82 (Client Workspace)** — needs all layers to have something to
+6. **80 (Migration Architecture)** — needs assessed, prioritized assets.
+7. **81 (Orchestration)** — needs 80's plans to execute.
+8. **82 (Governance)** — needs 81's execution records to monitor.
+9. **83 (Client Workspace)** — needs all layers to have something to
    operate; the engagement contract already exists from 73.
-10. **83 (Integration)** — unifies everything, resolves duplication; the
+10. **84 (Integration)** — unifies everything, resolves duplication; the
     KB-drift fix is its first deliverable.
-11. **84 (Website)** — reconstructs the site around the REAL platform,
+11. **85 (Website)** — reconstructs the site around the REAL platform,
     with the registry as the truthfulness oracle.
-12. **85 (Enterprise Validation)** — runs the reference engagement
+12. **86 (Enterprise Validation)** — runs the reference engagement
     (`eng_labref001`) end-to-end and validates every maturity claim.
 
 ## 5. Agent policy (applies to every chantier)
@@ -148,23 +156,29 @@ model providers, or mark a chantier complete without the evidence trail in
 the registry. Where a decision has security/financial/legal/production
 consequences, the approval boundary is the founder.
 
-## 6. Current honest status (chantier 75 close — 2026-12-08)
+## 6. Current honest status (chantier 77 close — 2026-12-08)
 
-The data foundation is operational: 9 active contracts (v1.1 additive),
-a versioned tenant-scoped store, engine ingestion with zero-loss
-round-trip (machine-verified), the CryptoMap export with semantic
-equivalence, the canonical KB sync with drift wall, and an executable
-registry (21 components, all proofs passing — ADR-T007). The founder's
-8-step reference demonstration passes 8/8 by execution
-(qa/chantier74/demo-reference.json). Layer mapping updated: layer 2 is
-now implemented+tested end-to-end on the reference estate; layers 5–8
-remain designed (their chantiers); the public site carries the honest
-manifest. Verified maturities live in `registry/transformation.json` —
-designed means designed, deployed means deployed.
+The data foundation is operational: 13 active contracts (v1.1 additive
++ the chantier 77 set), a versioned tenant-scoped store, engine
+ingestion with zero-loss round-trip (machine-verified), ADAPTER
+ingestion with the three executable gates (perimeter, coverage,
+validation — ADR-T008), the CryptoMap export with semantic equivalence,
+the canonical KB sync with drift wall, and an executable registry (26
+components, all proofs passing — ADR-T007/T008). Both founder
+demonstrations pass by execution: 8/8 chantier 74
+(qa/chantier74/demo-reference.json) and 8/8 chantier 77
+(qa/chantier77/demo-discovery.json). Layer mapping: layers 1–2 are now
+implemented+tested (layer 1 gains the four TSF adapters with declared
+limits); layers 3–8 remain designed (their chantiers); the public site
+carries the honest manifest. Verified maturities live in
+`registry/transformation.json` — designed means designed, deployed
+means deployed.
 
 Since the 74 close: the production scanner runs on the GENERATED KB
 (live-verified by chantier 75: `api/scan` reports
 `engine-v0.2.3+tls-ext`) — the old "production still on the old KB"
 limit is closed; the site itself passed the founder-mandated production
-VLM sweep (75). Next: chantier 76 executes the Discovery Infrastructure
-on this repository per `qa/chantier75/BRIEF-76.md`.
+VLM sweep (75) and the measured design-debt closure (76, commits
+`8b841dd` + `381b648`, Verified). Next: chantier 78 (Intelligence/CBOM)
+consumes the discovery outputs the 77 adapters now produce — with their
+coverage statements as the inherited blind-spot contract.

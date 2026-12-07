@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07",
+ "generated_at": "2026-12-08",
  "program": "Harch Quantum-Safe Transformation System",
  "components": [
   {
@@ -49,20 +49,127 @@
   },
   {
    "id": "discovery-source-code",
-   "name": "Source-code cryptographic discovery",
+   "name": "Source-code cryptographic discovery (contextual adapter)",
    "layer": 1,
    "repo": "harch-tsf",
-   "maturity": "designed",
+   "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "Requirement defined (Explorer-class capability: repo analysis, API identification, confidence)",
-     "where": "file:docs/blueprint.md"
+     "claim": "adapter-source-code-1.0.0: contextual analysis (comment/string/code classification, import tracking, key-size extraction, per-finding confidence) on real fixtures — mentions in comments are never usage findings",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-tsf && python3 -m pytest tests/test_discovery.py -q -k source_code",
+     "expect": "passed"
+    },
+    {
+     "claim": "The adapter's declared contract validates (sees + does_not_see, finding_state inferred)",
+     "where": "cmd:python3 validator/tsfvalidate.py check examples/discovery-adapter__source-code.json discovery-adapter",
+     "expect": "VALID"
     }
    ],
    "limits": [
-    "Not started — no repo scanning exists today"
+    "No dataflow, no cross-file resolution, no dead-code elimination, no semantics — a lexical-context detector, findings 'inferred' never 'confirmed'",
+    "python, javascript, typescript, java, go only"
    ],
-   "owner_chantier": 75
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-tls-config",
+   "name": "Declared TLS configuration adapter (nginx / Apache)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "adapter-tls-config-1.0.0: ssl_protocols / ssl_ciphers / certificate references parsed verbatim, state 'declared' (distinct from the engine's live handshake)",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k tls_config",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Declared configuration, not live negotiation; includes not resolved; referenced cert/key files not read; nginx+Apache directives only"
+   ],
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-ssh-config",
+   "name": "Declared SSH configuration adapter (OpenSSH)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "adapter-ssh-config-1.0.0: Ciphers / MACs / KexAlgorithms / HostKeyAlgorithms / HostKey directives parsed token by token, state 'declared'",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k ssh_config",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Declared sshd configuration, not the running daemon's offer; Include not resolved; Match blocks flattened"
+   ],
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-lockfiles",
+   "name": "Dependency manifest adapter (pip / npm / go.mod)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "adapter-lockfiles-1.0.0: manifests FULLY parsed (no silent filtering), crypto-relevance from an explicit versioned map; non-crypto dependencies never invented as crypto assets",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k lockfile",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Package-level relevance only — which algorithms a dependency uses is NOT known here; no registry lookups; pip/npm/go.mod only"
+   ],
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-adapter-contract",
+   "name": "Discovery adapter + coverage contracts (the honesty gate)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "discovery-adapter-1.0.0 + coverage-statement-1.0.0 + discovery-run-1.1.0 (additive): an adapter without a declared limit is contract-INVALID; the store REFUSES an adapter run without coverage; asset-1.1.0 closes the 74 enum gap",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k 'contract or coverage_gate or asset_v11'",
+     "expect": "passed"
+    },
+    {
+     "claim": "All 11 example documents validate under check-all (incl. the 3 new chantier 77 contracts)",
+     "where": "cmd:python3 validator/tsfvalidate.py check-all examples/",
+     "expect": "VALID   discovery-adapter"
+    }
+   ],
+   "limits": [
+    "Coverage is declared per-run, enforced at the store — it does not yet flow to the public site (chantier 85) or an API (chantier 83)"
+   ],
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-pipeline",
+   "name": "Reproducible per-source discovery pipeline + authorized perimeter",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Perimeter gate (out-of-scope refused BEFORE reading bytes), input fingerprint, content-addressed evidence, gated run record, validated ingestion — the founder's 8-step demo passes 8/8 by execution",
+     "where": "cmd:python3 qa/chantier77/demo-discovery.py",
+     "expect": "8/8 étapes passées"
+    },
+    {
+     "claim": "Same authorized inputs → same fingerprint + same result hash + evidence reuse (idempotent)",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k reproducible",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Ingestion ceases to be engine-only, but the pipeline is library-level — no HTTP API (chantier 83), no scheduling (chantier 82)"
+   ],
+   "owner_chantier": 77
   },
   {
    "id": "inventory-engine",

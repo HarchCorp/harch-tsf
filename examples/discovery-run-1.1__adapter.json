@@ -1,0 +1,96 @@
+{
+ "adapter_id": "adapter-tls-config",
+ "coverage": {
+  "adapter_id": "adapter-tls-config",
+  "does_not_see": [
+   {
+    "detail": "This is the DECLARED configuration. What the server actually negotiates is a live handshake (engine tls collector) — the two may differ (versions, includes, overrides at runtime).",
+    "limitation": "declared-not-live"
+   },
+   {
+    "detail": "Certificate/key files referenced by paths are recorded as references only — reading them is the certfile collector's job when separately authorized.",
+    "limitation": "referenced-files-not-read"
+   },
+   {
+    "detail": "nginx 'include' directives are not followed; a directive inside an included file is invisible to a run scoped on this file.",
+    "limitation": "includes-not-resolved"
+   },
+   {
+    "detail": "nginx and Apache mod_ssl directives only — HAProxy, lighttpd, TLS libraries in code (OpenSSL config) and cloud-provider TLS policies are not parsed.",
+    "limitation": "format-coverage"
+   },
+   {
+    "detail": "Malformed lines (missing ';', macros, templating like {{var}}) are skipped and reported, not guessed.",
+    "limitation": "syntax-bound"
+   }
+  ],
+  "files": {
+   "considered": 1,
+   "scanned": 1,
+   "scanned_files": [
+    {
+     "path": "/home/z/my-project/ecosystem/harch-tsf/qa/chantier77/fixtures/config/nginx-tls.conf",
+     "sha256": "25a293ca360d36dbfc28946e367ccd773779a5e05c4507af3e66b451326cfbd6"
+    }
+   ],
+   "skipped": []
+  },
+  "findings_summary": {
+   "by_algorithm": {
+    "ecdsa": 1,
+    "rsa": 2,
+    "tls": 2,
+    "unclassified": 2
+   },
+   "by_context": {
+    "directive": 7
+   },
+   "total": 7
+  },
+  "generated_at": "2026-12-08T23:45:00Z",
+  "id": "cov_e3a2812244",
+  "run_id": "run_exa77tl0001",
+  "scope": [
+   "qa/chantier77/fixtures/config/*"
+  ],
+  "sees": [
+   {
+    "capability": "declared-protocols",
+    "detail": "ssl_protocols / SSLProtocol directives — the protocol list the configuration declares."
+   },
+   {
+    "capability": "declared-cipher-suites",
+    "detail": "ssl_ciphers / SSLCipherSuite — the suite list verbatim, token by token."
+   },
+   {
+    "capability": "certificate-references",
+    "detail": "ssl_certificate / ssl_certificate_key paths — where the config points its certificates and keys."
+   },
+   {
+    "capability": "directive-locations",
+    "detail": "Every finding carries the file and line; the directive line is the snippet."
+   }
+  ]
+ },
+ "engagement_id": "eng_labref001",
+ "finished_at": "2026-12-08T23:45:00Z",
+ "id": "run_exa77tl0001",
+ "outputs": [
+  {
+   "evidence_id": "ev_exa770001",
+   "kind": "adapter-findings",
+   "result_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "scope": [
+  "qa/chantier77/fixtures/config/*"
+ ],
+ "source": {
+  "engine_commit": "68c2efb",
+  "fingerprint": "9f0fba5d476fa72f43f49e677d535b9bea64bd63c41c29590b7ac68438071956",
+  "kind": "adapter",
+  "version": "adapter-tls-config-1.0.0"
+ },
+ "started_at": "2026-12-08T23:45:00Z",
+ "status": "completed"
+}

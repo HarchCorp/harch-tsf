@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/asset-1.1.0.json",
+  "title": "TSF Cryptographic Asset (v1.1 — chantier 77)",
+  "description": "Additive extension of asset-1.0.0. Root-cause fix measured during chantier 77 preparation: the v1.0 kind enum did not cover kinds the engine actually emits and the 74 ingestion stores (source-reference, jwt, jwk, tls-endpoint — 8 of 19 lab-dataset assets failed contract validation, silently, because the store does not validate on write). v1.1 widens the enum additively and adds 'config-file' for the chantier 77 config adapters. Every v1.0-valid document remains valid.",
+  "type": "object",
+  "required": ["id", "kind", "environment"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^asset:[a-zA-Z0-9._:/-]{2,200}$",
+      "description": "Stable asset id. Engine compatibility: 'asset:<host>:<port>' for endpoints, 'asset:<n>' in engine datasets — both accepted."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "certificate", "private-key", "public-key", "ssh-host-key",
+        "algorithm", "protocol", "endpoint", "library", "repository",
+        "service", "token", "infrastructure-component",
+        "source-reference", "jwt", "jwk", "tls-endpoint", "config-file"
+      ],
+      "description": "v1.1: engine v0.2.3 emitted kinds accepted verbatim (source-reference, jwt, jwk, tls-endpoint — the 74 gap closed) plus 'config-file' for declared TLS/SSH configuration."
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["production", "staging", "lab", "declared-unknown"],
+      "description": "Where the asset lives. 'lab' is required for engine demo fixtures — they are real analysis output, but of a controlled environment."
+    },
+    "location": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Engine-compatible location URI (lab://..., https://host, file path, repo path)."
+    },
+    "algorithm": { "type": "string", "maxLength": 64 },
+    "key_size": { "type": "integer", "minimum": 64, "maximum": 16384 },
+    "curve": { "type": "string", "maxLength": 32 },
+    "spki_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SPKI fingerprint (engine v0.2.3) — the join key for key_match edges."
+    },
+    "owner": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Responsible team or system (client-side owner)."
+    },
+    "business_criticality": {
+      "type": "integer", "minimum": 1, "maximum": 5,
+      "description": "Register-compatible criticality (register.json sensitivity scale 1–5)."
+    },
+    "confidentiality_horizon": {
+      "type": "integer",
+      "description": "Year until which the protected data must stay secret (register 'horizon')."
+    },
+    "first_seen": { "type": "string", "format": "date-time" },
+    "last_seen": { "type": "string", "format": "date-time" },
+    "lifecycle": {
+      "type": "string",
+      "enum": ["active", "planned", "deprecated", "retired", "unknown"]
+    },
+    "observations": {
+      "type": "array",
+      "items": { "$ref": "https://harchsecurity.tech/schemas/tsf/observation-1.0.0.json" },
+      "description": "Verifiable statements about this asset. Empty array allowed — the asset exists, its details may still be unknown."
+    }
+  }
+}

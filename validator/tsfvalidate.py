@@ -13,8 +13,9 @@ Usage:
     python3 validator/tsfvalidate.py check <doc.json> <schema-name>
     python3 validator/tsfvalidate.py check-all examples/
 
-Schemas: asset, observation, dependency, provenance, engagement,
-         component-registry.
+Schemas: asset (v1.0/v1.1), observation, dependency, provenance,
+         engagement, organization, evidence, discovery-run (v1.0/v1.1),
+         discovery-adapter, coverage-statement, component-registry.
 """
 import json
 import os
@@ -25,6 +26,7 @@ CONTRACTS = os.path.join(os.path.dirname(HERE), "contracts")
 
 SCHEMAS = {
     "asset": "asset.schema.json",
+    "asset-1.1": "asset-1.1.0.schema.json",
     "observation": "observation.schema.json",
     "dependency": "dependency.schema.json",
     "provenance": "provenance.schema.json",
@@ -33,6 +35,9 @@ SCHEMAS = {
     "organization": "organization.schema.json",
     "evidence": "evidence.schema.json",
     "discovery-run": "discovery-run.schema.json",
+    "discovery-run-1.1": "discovery-run-1.1.0.schema.json",
+    "discovery-adapter": "discovery-adapter-1.0.0.schema.json",
+    "coverage-statement": "coverage-statement-1.0.0.schema.json",
     "component-registry": "component-registry.schema.json",
 }
 
@@ -60,6 +65,14 @@ REMOTE_MAP = {
         "evidence.schema.json",
     "https://harchsecurity.tech/schemas/tsf/discovery-run-1.0.0.json":
         "discovery-run.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/asset-1.1.0.json":
+        "asset-1.1.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/discovery-run-1.1.0.json":
+        "discovery-run-1.1.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/discovery-adapter-1.0.0.json":
+        "discovery-adapter-1.0.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/coverage-statement-1.0.0.json":
+        "coverage-statement-1.0.0.schema.json",
 }
 
 

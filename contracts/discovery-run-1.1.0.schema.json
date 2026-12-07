@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/discovery-run-1.1.0.json",
+  "title": "TSF Discovery Run (v1.1 — chantier 77, Discovery Infrastructure)",
+  "description": "Additive extension of discovery-run-1.0.0 (chantier 74): every v1.0 run remains valid. New: adapter runs carry the adapter identity (adapter_id), the coverage statement (coverage — REQUIRED for source.kind adapter/import), and the input manifest (files hash). The v1.0 reproducibility rule is unchanged: same inputs + same versions => comparable results, differences explainable.",
+  "type": "object",
+  "required": ["id", "engagement_id", "source", "started_at", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^run_[a-z0-9]{6,24}$"
+    },
+    "engagement_id": {
+      "type": "string",
+      "description": "The authorized engagement this run belongs to (or the internal test engagement). No discovery without attribution."
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["engine-scan", "engine-tls", "adapter", "import", "manual-entry"]
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Producer version, e.g. engine-v0.2.3, adapter-source-code-1.0.0."
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{16,128}$",
+          "description": "Hash of the inputs (scope + file contents) the run consumed."
+        },
+        "engine_commit": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "VCS pin of the producing engine/adapter for exact reproducibility."
+        }
+      }
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "maxLength": 512 },
+      "description": "Effective scope entries the run was authorized to touch."
+    },
+    "config": {
+      "type": "object",
+      "description": "Run parameters that affect results (free-form, JSON-serializable, <4KB)."
+    },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["running", "completed", "failed", "partial"]
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "evidence_id", "result_sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["inventory", "graph", "register", "report", "cbom", "tls-findings", "adapter-findings", "raw"]
+          },
+          "evidence_id": {
+            "type": "string",
+            "description": "Evidence artifact preserving the exact original output."
+          },
+          "result_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Hash of the canonical output — the reproducibility comparison key."
+          }
+        }
+      }
+    },
+    "adapter_id": {
+      "type": "string",
+      "pattern": "^adapter-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "v1.1: the declared adapter that produced this run (discovery-adapter-1.0.0 declarations)."
+    },
+    "coverage": {
+      "description": "v1.1: the run's coverage statement (coverage-statement-1.0.0). REQUIRED for adapter/import runs — the store enforces it before acceptance.",
+      "type": "object",
+      "required": ["id", "run_id", "adapter_id", "scope", "files", "sees", "does_not_see", "findings_summary", "generated_at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^cov_[a-z0-9]{6,24}$" },
+        "run_id": { "type": "string", "pattern": "^run_[a-z0-9]{6,24}$" },
+        "adapter_id": { "type": "string", "pattern": "^adapter-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "scope": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "string", "maxLength": 512 }
+        },
+        "files": {
+          "type": "object",
+          "required": ["considered", "scanned", "skipped"],
+          "additionalProperties": false,
+          "properties": {
+            "considered": { "type": "integer", "minimum": 0 },
+            "scanned": { "type": "integer", "minimum": 0 },
+            "scanned_files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "additionalProperties": false,
+                "properties": {
+                  "path": { "type": "string", "maxLength": 512 },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                  "size_bytes": { "type": "integer", "minimum": 0 },
+                  "language": { "type": "string", "maxLength": 32 }
+                }
+              }
+            },
+            "skipped": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["path", "reason"],
+                "additionalProperties": false,
+                "properties": {
+                  "path": { "type": "string", "maxLength": 512 },
+                  "reason": { "type": "string", "maxLength": 256 }
+                }
+              }
+            }
+          }
+        },
+        "sees": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["capability", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "capability": { "type": "string", "maxLength": 64 },
+              "detail": { "type": "string", "maxLength": 512 }
+            }
+          }
+        },
+        "does_not_see": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["limitation", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "limitation": { "type": "string", "maxLength": 64 },
+              "detail": { "type": "string", "maxLength": 512 }
+            }
+          }
+        },
+        "findings_summary": {
+          "type": "object",
+          "required": ["total"],
+          "additionalProperties": false,
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "by_context": { "type": "object" },
+            "by_algorithm": { "type": "object" }
+          }
+        },
+        "generated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "error": { "type": "string", "maxLength": 1024 },
+    "notes": { "type": "string", "maxLength": 2048 }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "source": { "properties": { "kind": { "enum": ["adapter", "import"] } } } }
+      },
+      "then": { "required": ["adapter_id", "coverage"] }
+    }
+  ]
+}

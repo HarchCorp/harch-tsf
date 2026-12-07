@@ -1,0 +1,5 @@
+cryptography==42.0.4
+pyNaCl==1.5.0
+paramiko==3.4.0
+requests==2.32.3
+Flask==3.0.3

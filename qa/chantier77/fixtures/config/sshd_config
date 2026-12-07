@@ -1,0 +1,21 @@
+# Reference sshd configuration (fixtures, chantier 77) — the
+# crypto-relevant directives the ssh-config adapter parses.
+
+Port 22
+Protocol 2
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+# Cryptography declarations (OpenSSH 9.x)
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256
+HostKeyAlgorithms ssh-ed25519,rsa-sha2-512,rsa-sha2-256
+PubkeyAcceptedAlgorithms ssh-ed25519,rsa-sha2-256,ecdsa-sha2-nistp256
+CASignatureAlgorithms ecdsa-sha2-nistp256,rsa-sha2-512
+
+# Operational (non-crypto) directives for realism
+PermitRootLogin no
+PasswordAuthentication no
+MaxAuthTries 3
+RekeyLimit default none

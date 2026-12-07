@@ -1,0 +1,86 @@
+{
+ "chantier": 77,
+ "generated_at": "2026-12-07T23:35:14Z",
+ "title": "Démonstration de référence — Discovery Infrastructure",
+ "adapters": {
+  "source-code": {
+   "run_id": "run_159f133787",
+   "findings": 20,
+   "fingerprint": "0120e4b9020642ecec761c5314bf1b29ed7d73a1e7da7316848838e317adf892",
+   "coverage_id": "cov_bb67e5d619",
+   "result_sha256": "d3fe3462e3533022819f35b4777f9036fd11d2ed8347f9faffff4007871f02e6"
+  },
+  "tls-config": {
+   "run_id": "run_3c13be0d37",
+   "findings": 7,
+   "fingerprint": "9f0fba5d476fa72f43f49e677d535b9bea64bd63c41c29590b7ac68438071956",
+   "coverage_id": "cov_c20ecd4b42",
+   "result_sha256": "d0cde4b6ae078de4e60fcfd688509940157cb79f3746669185192706538442ba"
+  },
+  "ssh-config": {
+   "run_id": "run_b5c6896ecd",
+   "findings": 19,
+   "fingerprint": "a1acebbe05094eb9de9710d293ba70701271c45883bfe3909e06bbce009b67fd",
+   "coverage_id": "cov_58dcb84f26",
+   "result_sha256": "5acb9d8890d90f8f4f638efea9e0ee586e093515fe4fd67c4f127b6abc4a81cd"
+  },
+  "lockfiles": {
+   "run_id": "run_e429baf914",
+   "findings": 8,
+   "fingerprint": "8f0b0ada6cdc607e2c344687248ab1430bcb1e8a32ef8298cacd2eaef0299fc0",
+   "coverage_id": "cov_4e9e925dc2",
+   "result_sha256": "f53803801fc85f8456f373cd9c766b5a9ef1604b6fd7329d64ce847e89c844a9"
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": "L'engagement autorise un périmètre explicite (avant toute lecture)",
+   "ok": true,
+   "detail": "3 entrées de scope accordées par le fondateur"
+  },
+  {
+   "n": 2,
+   "step": "Quatre adaptateurs réels sur fixtures réelles → runs + couverture",
+   "ok": true,
+   "detail": "lockfiles: 8 trouvailles, 2 fichiers; source-code: 20 trouvailles, 2 fichiers; ssh-config: 19 trouvailles, 1 fichiers; tls-config: 7 trouvailles, 1 fichiers"
+  },
+  {
+   "n": 3,
+   "step": "Le store refuse un run d'adaptateur sans couverture",
+   "ok": true,
+   "detail": "run run_nocov0001 (source.kind=adapter) carries NO coverage statement — refused. No coverage, no run (chantier 77 rule)"
+  },
+  {
+   "n": 4,
+   "step": "Un chemin hors périmètre est refusé avant toute lecture",
+   "ok": true,
+   "detail": "1 input(s) outside the authorized perimeter: ['/home/z/my-project/ecosystem/harch-tsf/TSF_STATE.md'] (scope: ['qa/chantier77/fixtures/src/*', 'qa/chantier77/fixtures/config/*', 'qa/chantier77/fixtures/manifests/*'])"
+  },
+  {
+   "n": 5,
+   "step": "Observations vérifiables : provenance + confiance, états honnêtes",
+   "ok": true,
+   "detail": "20 assets (14 source-reference inferred, 6 config/library declared) ; provenance run:evidence: ✓ ; confiance portée: ✓ (0.6..1.0)"
+  },
+  {
+   "n": 6,
+   "step": "Rejouer les mêmes entrées → même fingerprint + même hash de résultat",
+   "ok": true,
+   "detail": "fingerprint 9f0fba5d476f… identique, résultat d0cde4b6ae07… identique, preuve ✓ réutilisée (idempotent)"
+  },
+  {
+   "n": 7,
+   "step": "Une organisation rivale ne voit rien des découvertes",
+   "ok": true,
+   "detail": "assets: 0, runs: 0, lecture directe: refusée"
+  },
+  {
+   "n": 8,
+   "step": "Les limites se lisent : ce que chaque source NE voit PAS est écrit",
+   "ok": true,
+   "detail": "4 énoncés : 18 capacités vues, 21 limites déclarées, manifest sha256 par fichier ✓ — les angles morts sont connus AVANT l'assessment (79)"
+  }
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,79 @@
+{
+ "does_not_see": [
+  {
+   "detail": "No taint/data-flow analysis: whether the key generated reaches a long-term store is not determined here.",
+   "limitation": "no-dataflow"
+  },
+  {
+   "detail": "Custom wrappers and aliased imports are not resolved to their primitives; a file's own names only.",
+   "limitation": "no-cross-file-resolution"
+  },
+  {
+   "detail": "Code behind a false branch is indistinguishable from live code.",
+   "limitation": "no-dead-code-elimination"
+  },
+  {
+   "detail": "No semantic understanding of intent; this is a lexical-context detector, and its findings are 'inferred', never 'confirmed'.",
+   "limitation": "no-semantics"
+  },
+  {
+   "detail": "Binary files and files >2 MiB are skipped (declared in coverage with the reason); vendored/generated code is not filtered out separately.",
+   "limitation": "no-binaries-no-generated"
+  },
+  {
+   "detail": "python, javascript, typescript, java, go only — the extension gate.",
+   "limitation": "languages-bounded"
+  }
+ ],
+ "finding_state": "inferred",
+ "id": "adapter-source-code",
+ "input": {
+  "formats": [
+   ".py",
+   ".pyw",
+   ".js",
+   ".mjs",
+   ".cjs",
+   ".ts",
+   ".tsx",
+   ".jsx",
+   ".java",
+   ".go"
+  ],
+  "languages": [
+   "python",
+   "javascript",
+   "typescript",
+   "java",
+   "go"
+  ]
+ },
+ "kind": "source-code",
+ "provenance": {
+  "method": "lexical-context-analysis-v1",
+  "source_type": "source-code-analysis"
+ },
+ "sees": [
+  {
+   "capability": "crypto-api-calls",
+   "detail": "Algorithm-specific API calls with the enclosing line as snippet: rsa.generate_private_key(...), crypto.createHmac('sha256', ...), KeyPairGenerator.getInstance(\"RSA\")..."
+  },
+  {
+   "capability": "crypto-imports",
+   "detail": "Imports/requires of crypto-relevant modules (hashlib, cryptography, nacl, node:crypto, jose, crypto/rsa in Go) — distinct from usage."
+  },
+  {
+   "capability": "context-classification",
+   "detail": "Every hit is classified code / import / config-literal / comment: mentions in comments are NOT usage findings (the no-grep rule)."
+  },
+  {
+   "capability": "literal-parameters",
+   "detail": "Key sizes and algorithm ids declared literally at the call site (key_size=2048, modulusLength, 'AES-256-GCM', 'RS256')."
+  },
+  {
+   "capability": "confidence-per-finding",
+   "detail": "Each finding carries the detector's confidence for its context class."
+  }
+ ],
+ "version": "adapter-source-code-1.0.0"
+}
