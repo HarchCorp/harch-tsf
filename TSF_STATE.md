@@ -18,8 +18,16 @@ truncation incident during apply was restored and the script hardened
 to atomic writes). CryptoMap 44/44 on the TSF export (scratch copy,
 repo untouched). Limits carried honestly in the registry: single-
 writer SQLite (ADR-T004 PostgreSQL path), store-level tenancy (API
-auth = chantier 81), production Vercel still on old KB until founder
-deployment. Last updated 2026-12-07 (chantier 74).
+auth = chantier 82). **Limit closed since (chantier 75, 2026-12-08,
+live-verified): the production scanner now runs on the GENERATED KB**
+(`api/scan` reports `engine-v0.2.3+tls-ext`, sha `9ebf4afacab6`) —
+"production still on old KB" is no longer true. Reference state = end
+of chantier 75 (site QA clôturée : commits `6496e1a` + `a6f5311` sur
+harch-security, production vérifiée). **Chantier 76 (Discovery
+Infrastructure) prepared**: transition brief at
+`qa/chantier75/BRIEF-76.md`, blueprint renumbered 76–85 (founder
+redirection of 2026-12-08 recorded in `docs/blueprint.md`). Last
+updated 2026-12-08 (chantier 75 close + 76 preparation).
 
 ## What this repository is
 
