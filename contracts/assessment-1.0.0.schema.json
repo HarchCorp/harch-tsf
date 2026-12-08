@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/assessment-1.0.0.json",
+  "title": "TSF Assessment contract v1.0.0 (chantier 79)",
+  "description": "The Assessment layer over the CBOM (ADR-T010). The founder's rule, made executable: the Assessment is a real analysis and decision process, NOT a report generated from the CBOM. It transforms CBOM data into exposure evaluation, risk analysis, dependency analysis, PQC readiness, justified prioritization and a five-section report — and it carries FIVE machine-enforced anti-confusion walls: missing discovery is never absent exposure (the unknown zone inherits the CBOM blind spots); an inferred relation is never a confirmed dependency (impact states are inherited from the edge states); a detected algorithm is never a demonstrated vulnerability (exposure classes are published algorithm properties, never exploit claims); a computed priority is never a validated business decision (decision_status is 'computed' at birth, human passage required); a migration recommendation is never a performed migration (recommendations are 'recommended', no migrates-to is ever emitted by the 79).",
+  "type": "object",
+  "required": ["id", "engagement_id", "cbom_id", "generated_at", "assessor", "exposure", "risk", "dependencies", "pqc_readiness", "priorities", "report", "quality"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^asm_[a-z0-9]{10}$", "description": "Content-independent identity issued by the assessor."},
+    "engagement_id": {"type": "string", "pattern": "^eng_[a-z0-9_]{4,64}$"},
+    "cbom_id": {"type": "string", "pattern": "^cbom_[a-z0-9]{10}$", "description": "The CONSUMED CBOM — the assessment never re-observes, it inherits (discovery 77 → CBOM 78 → assessment 79)."},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "assessor": {"type": "string", "maxLength": 64, "description": "Producer identity, e.g. assessment-engine-1.0.0 — the reproducibility pin of the assessment layer (the versioned exposure map is part of it)."},
+    "exposure": {
+      "type": "object",
+      "required": ["entries", "classes", "unknown_exposure"],
+      "additionalProperties": false,
+      "description": "Livrable 1 — which cryptographic assets are really concerned, by VERSIONED exposure class. Every CBOM asset carries exactly one entry; assets without algorithm/family are 'not-assessable' (never guessed).",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["asset_id", "kind", "exposure_class", "basis"],
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": {"type": "string", "maxLength": 200},
+              "kind": {"type": "string", "maxLength": 32},
+              "algorithm": {"type": "string", "maxLength": 64},
+              "family": {"type": "string", "maxLength": 64},
+              "exposure_class": {"type": "string", "enum": ["quantum-exposed", "legacy-deprecated", "quantum-resistant-present", "quantum-safe", "unclassified", "not-assessable"], "description": "Published property of the algorithm's family (NIST IR 8547 classes projected on the 78 normalization families) — NEVER a demonstrated exploit on the client estate."},
+              "basis": {"type": "string", "maxLength": 256, "description": "The observed basis, e.g. 'family:asymmetric (asset <id>)' — the class is derived from the CBOM entry, never invented."}
+            }
+          }
+        },
+        "classes": {"type": "object", "description": "Counts per exposure class, verbatim from entries."},
+        "unknown_exposure": {
+          "type": "array",
+          "minItems": 1,
+          "description": "ANTI-CONFUSION WALL #1 — the blind spots of the consumed CBOM projected as an exposure zone of the unknown. An asset NOT discovered is never counted 'not exposed'. An assessment claiming an empty unknown zone while its CBOM declares blind spots is REFUSED by the record gate.",
+          "items": {
+            "type": "object",
+            "required": ["origin", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "origin": {"type": "string", "maxLength": 64},
+              "detail": {"type": "string", "maxLength": 512}
+            }
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["analyses"],
+      "additionalProperties": false,
+      "description": "Livrable 2 — why some assets are more priority than others: traceable factors, each carrying its observed basis. A factor never cites an asset the CBOM does not contain (anti-invention), and no field ever claims a demonstrated vulnerability.",
+      "properties": {
+        "analyses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["asset_id", "exposure_class", "factors"],
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": {"type": "string", "maxLength": 200},
+              "exposure_class": {"type": "string", "enum": ["quantum-exposed", "legacy-deprecated", "quantum-resistant-present", "quantum-safe", "unclassified", "not-assessable"]},
+              "factors": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["code", "detail", "observed", "basis"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {"type": "string", "enum": ["f-exposure-class", "f-key-size-below-published-minimum", "f-confidentiality-horizon-beyond-crqs-window", "f-lifecycle-expiring-before-2030", "f-business-criticality-high", "f-confirmed-dependency-breadth", "f-unclassified-family"]},
+                    "detail": {"type": "string", "maxLength": 256},
+                    "observed": {"type": "string", "maxLength": 128, "description": "The verbatim observed value (e.g. 'key_size 1024 < 2048')."},
+                    "basis": {"type": "string", "maxLength": 256, "description": "asset id + field actually observed — never invented."}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "required": ["impacts"],
+      "additionalProperties": false,
+      "description": "Livrable 3 — which systems, applications and services a transformation would concern: impact propagation over the CBOM relations, INHERITING the edge states.",
+      "properties": {
+        "impacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["exposed_asset_id", "impacted_id", "impact", "chain"],
+            "additionalProperties": false,
+            "properties": {
+              "exposed_asset_id": {"type": "string", "maxLength": 200, "description": "The exposed cryptographic asset at the root of the propagation."},
+              "impacted_id": {"type": "string", "maxLength": 200, "description": "The system / application / service asset reached by the chain."},
+              "impact": {"type": "string", "enum": ["confirmed", "potential"], "description": "ANTI-CONFUSION WALL #2 — confirmed on a confirmed edge chain (evidence_ref at the back), potential on an inferred chain (the derivation basis at the back). A potential impact promoted 'confirmed' — even with a fabricated evidence_ref — is REFUSED by the record gate."},
+              "evidence_ref": {"type": "string", "maxLength": 256, "description": "REQUIRED when impact=confirmed: the evidence_ref of the relation actually carrying it."},
+              "basis": {"type": "string", "maxLength": 512, "description": "REQUIRED when impact=potential: the inferred relation's basis."},
+              "chain": {"type": "array", "items": {"type": "string", "maxLength": 128}, "description": "The relation ids traversed, in order."}
+            },
+            "allOf": [
+              {"if": {"properties": {"impact": {"const": "confirmed"}}, "required": ["impact"]}, "then": {"required": ["evidence_ref"]}},
+              {"if": {"properties": {"impact": {"const": "potential"}}, "required": ["impact"]}, "then": {"required": ["basis"]}}
+            ]
+          }
+        }
+      }
+    },
+    "pqc_readiness": {
+      "type": "object",
+      "required": ["capabilities", "constraints"],
+      "additionalProperties": false,
+      "description": "Livrable 4 — symmetrical: the PQC capacities actually observed AND the constraints that limit them.",
+      "properties": {
+        "capabilities": {"type": "array", "items": {"type": "object", "required": ["capability", "detail", "basis"], "additionalProperties": false, "properties": {"capability": {"type": "string", "maxLength": 64}, "detail": {"type": "string", "maxLength": 256}, "basis": {"type": "string", "maxLength": 256}}}},
+        "constraints": {"type": "array", "items": {"type": "object", "required": ["constraint", "detail", "basis"], "additionalProperties": false, "properties": {"constraint": {"type": "string", "maxLength": 64}, "detail": {"type": "string", "maxLength": 256}, "basis": {"type": "string", "maxLength": 256}}}}
+      }
+    },
+    "priorities": {
+      "type": "array",
+      "description": "Livrable 5 — every priority is explicable and traceable: deterministic score (pure function of the factors, total order by (score, asset_id)), justification = the factor chain, and ANTI-CONFUSION WALL #4 — decision_status is 'computed' at birth. Passing to 'validated' requires the human passage (requires-human-validation) — a computed priority directly written 'validated' is REFUSED by the record gate.",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "score", "justification", "decision_status"],
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {"type": "string", "maxLength": 200},
+          "score": {"type": "number", "minimum": 0, "maximum": 100},
+          "justification": {"type": "array", "items": {"type": "string", "maxLength": 64}, "description": "The factor codes, verbatim — the explanation IS the chain."},
+          "decision_status": {"type": "string", "enum": ["computed", "requires-human-validation", "validated"], "description": "computed at birth; validated only through the human passage — never directly."},
+          "requested_by": {"type": "string", "maxLength": 64, "description": "Who asked for the human decision (the passage requires-human-validation)."}
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": ["conclusions", "evidence", "limitations", "uncertainties", "recommendations"],
+      "additionalProperties": false,
+      "description": "Livrable 6 — the five mandatory sections: conclusions, evidence, limitations, uncertainties, recommendations. limitations INHERIT the CBOM blind spots (the assessment knows what it does not know) plus the assessor's own method limits.",
+      "properties": {
+        "conclusions": {"type": "array", "items": {"type": "string", "maxLength": 512}},
+        "evidence": {"type": "array", "items": {"type": "string", "maxLength": 256, "description": "Evidence references the conclusions lean on."}},
+        "limitations": {"type": "array", "items": {"type": "string", "maxLength": 512, "description": "CBOM blind spots (verbatim, cited) + assessor method limits."}},
+        "uncertainties": {"type": "array", "items": {"type": "string", "maxLength": 512, "description": "The unknown-exposure zone, the potential dependencies, the unclassified families."}},
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["what", "why", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "what": {"type": "string", "maxLength": 256},
+              "why": {"type": "string", "maxLength": 512},
+              "status": {"type": "string", "enum": ["recommended"], "description": "ANTI-CONFUSION WALL #5 — a recommendation is 'recommended'. The 79 emits no migrates-to (the migration layer does not exist) and nothing is 'accomplished' because a plan exists."}
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["counts", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "counts": {"type": "object", "required": ["cbom_assets", "exposure_entries", "exposure_classes", "unknown_exposure", "risk_analyses", "impacts", "impacts_by_state", "priorities", "recommendations"], "additionalProperties": false, "properties": {"cbom_assets": {"type": "integer", "minimum": 0}, "exposure_entries": {"type": "integer", "minimum": 0}, "exposure_classes": {"type": "object"}, "unknown_exposure": {"type": "integer", "minimum": 0}, "risk_analyses": {"type": "integer", "minimum": 0}, "impacts": {"type": "integer", "minimum": 0}, "impacts_by_state": {"type": "object"}, "priorities": {"type": "integer", "minimum": 0}, "recommendations": {"type": "integer", "minimum": 0}}},
+        "checks": {"type": "array", "items": {"type": "object", "required": ["check", "ok", "detail"], "additionalProperties": false, "properties": {"check": {"type": "string", "maxLength": 48}, "ok": {"type": "boolean"}, "detail": {"type": "string", "maxLength": 256}}}}
+      }
+    },
+    "notes": {"type": "string", "maxLength": 2048}
+  }
+}

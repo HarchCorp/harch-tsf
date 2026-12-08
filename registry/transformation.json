@@ -635,6 +635,43 @@
     "python/javascript/typescript/java/go only; the fixture wall is bounded — real client codebases will exercise unknown cases"
    ],
    "owner_chantier": 78
+  },
+  {
+   "id": "assessment-contract",
+   "name": "Assessment contract (the five anti-confusion walls)",
+   "layer": 4,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "assessment-1.0.0: unknown-exposure zone REQUIRED (empty = INVALID), impact conditionals (confirmed => evidence_ref, potential => basis), decision_status enum, recommendation 'recommended' only — the five confusions are contract-level refusals",
+     "where": "cmd:python3 -m pytest tests/test_assessment.py -q -k 'example_validates or unknown_zone_is_invalid or evidence_is_invalid or basis_is_invalid or outside_enum or accomplished'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Contract + gates; the assessment layer is library-level — no HTTP API (83), no site exposure (85)"
+   ],
+   "owner_chantier": 79
+  },
+  {
+   "id": "assessment-layer",
+   "name": "Assessment engine (six livrables + human passage + immutability)",
+   "layer": 4,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "consumes a RECORDED CBOM: versioned exposure classes + unknown zone inherited, traceable risk factors, impact states inherited from edge states, PQC readiness, computed priorities + the human passage, five-section report, immutability + tenant isolation",
+     "where": "cmd:python3 qa/chantier79/demo-assessment.py",
+     "expect": "8/8"
+    }
+   ],
+   "limits": [
+    "Bounded to fixtures + the laboratory dataset — no real-client operation proven (founder's reserve on 78, conserved)",
+    "Impact propagation is one-hop; multi-hop blast radius is chantier 80+"
+   ],
+   "owner_chantier": 79
   }
  ]
 }

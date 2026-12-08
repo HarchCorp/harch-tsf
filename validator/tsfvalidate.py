@@ -42,6 +42,7 @@ SCHEMAS = {
     "coverage-statement": "coverage-statement-1.0.0.schema.json",
     "provenance-1.1": "provenance-1.1.0.schema.json",
     "cbom": "cbom-1.0.0.schema.json",
+    "assessment": "assessment-1.0.0.schema.json",
     "component-registry": "component-registry.schema.json",
 }
 

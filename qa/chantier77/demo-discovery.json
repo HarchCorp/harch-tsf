@@ -1,34 +1,34 @@
 {
  "chantier": 77,
- "generated_at": "2026-12-08T00:28:23Z",
+ "generated_at": "2026-12-08T01:08:20Z",
  "title": "Démonstration de référence — Discovery Infrastructure",
  "adapters": {
   "source-code": {
-   "run_id": "run_5f88ee1f51",
+   "run_id": "run_7493f9da11",
    "findings": 22,
    "fingerprint": "0120e4b9020642ecec761c5314bf1b29ed7d73a1e7da7316848838e317adf892",
-   "coverage_id": "cov_d5bbcdd310",
+   "coverage_id": "cov_7f1b980367",
    "result_sha256": "6c2e112affe1d0525eeb47bebef4d0e347579caf38f85adf9115cc19795d5463"
   },
   "tls-config": {
-   "run_id": "run_24ac616061",
+   "run_id": "run_e92eff2423",
    "findings": 7,
    "fingerprint": "9f0fba5d476fa72f43f49e677d535b9bea64bd63c41c29590b7ac68438071956",
-   "coverage_id": "cov_5db6eb920f",
+   "coverage_id": "cov_9ed506453e",
    "result_sha256": "d0cde4b6ae078de4e60fcfd688509940157cb79f3746669185192706538442ba"
   },
   "ssh-config": {
-   "run_id": "run_4a1b08b811",
+   "run_id": "run_20582bedc1",
    "findings": 19,
    "fingerprint": "a1acebbe05094eb9de9710d293ba70701271c45883bfe3909e06bbce009b67fd",
-   "coverage_id": "cov_d50b1f7851",
+   "coverage_id": "cov_e9129f7224",
    "result_sha256": "5acb9d8890d90f8f4f638efea9e0ee586e093515fe4fd67c4f127b6abc4a81cd"
   },
   "lockfiles": {
-   "run_id": "run_6769d482c6",
+   "run_id": "run_3b1fa87648",
    "findings": 8,
    "fingerprint": "8f0b0ada6cdc607e2c344687248ab1430bcb1e8a32ef8298cacd2eaef0299fc0",
-   "coverage_id": "cov_0d5d190eea",
+   "coverage_id": "cov_96eff3bfaa",
    "result_sha256": "f53803801fc85f8456f373cd9c766b5a9ef1604b6fd7329d64ce847e89c844a9"
   }
  },

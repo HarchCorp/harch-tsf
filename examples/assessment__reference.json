@@ -1,0 +1,2047 @@
+{
+ "id": "asm_b1101ea347",
+ "engagement_id": "eng_cbom78",
+ "cbom_id": "cbom_34d2409791",
+ "generated_at": "2026-12-08T23:59:00Z",
+ "assessor": "assessment-engine-1.0.0",
+ "exposure": {
+  "entries": [
+   {
+    "asset_id": "algo:ec-256",
+    "kind": "algorithm",
+    "algorithm": "EC",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM EC normalization, published class)"
+   },
+   {
+    "asset_id": "algo:ec-null",
+    "kind": "algorithm",
+    "algorithm": "EC",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM EC normalization, published class)"
+   },
+   {
+    "asset_id": "algo:ed25519-256",
+    "kind": "algorithm",
+    "algorithm": "Ed25519",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM Ed25519 normalization, published class)"
+   },
+   {
+    "asset_id": "algo:hmac-null",
+    "kind": "algorithm",
+    "algorithm": "HMAC",
+    "family": "mac",
+    "exposure_class": "quantum-safe",
+    "basis": "family:mac (CBOM HMAC normalization, published class)"
+   },
+   {
+    "asset_id": "algo:ml-kem-null",
+    "kind": "algorithm",
+    "algorithm": "ML-KEM",
+    "family": "kem",
+    "exposure_class": "quantum-resistant-present",
+    "basis": "family:kem (CBOM ML-KEM normalization, published class)"
+   },
+   {
+    "asset_id": "algo:rsa-1024",
+    "kind": "algorithm",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "algo:rsa-2048",
+    "kind": "algorithm",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "algo:rsa-3072",
+    "kind": "algorithm",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "algo:rsa-null",
+    "kind": "algorithm",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "algo:sha1-null",
+    "kind": "algorithm",
+    "algorithm": "SHA-1",
+    "family": "legacy-hash",
+    "exposure_class": "legacy-deprecated",
+    "basis": "family:legacy-hash (CBOM SHA-1 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:01f48c9f3106",
+    "kind": "certificate",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:08b0914c8fae",
+    "kind": "source-reference",
+    "algorithm": "CSPRNG",
+    "family": "random",
+    "exposure_class": "quantum-safe",
+    "basis": "family:random (CBOM CSPRNG normalization, published class)"
+   },
+   {
+    "asset_id": "asset:127.0.0.1:18443",
+    "kind": "tls-endpoint",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:12ca9c6f80f9",
+    "kind": "private-key",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:1b1e4f88c0be",
+    "kind": "library",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:222889e72605",
+    "kind": "certificate",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:37b449f58a92",
+    "kind": "private-key",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:454e086364f8",
+    "kind": "public-key",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:4d7f26dafecd",
+    "kind": "source-reference",
+    "algorithm": "node:crypto",
+    "family": "library",
+    "exposure_class": "unclassified",
+    "basis": "family:library (CBOM node:crypto normalization, published class)"
+   },
+   {
+    "asset_id": "asset:4f755192ce50",
+    "kind": "source-reference",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:59ec6c6516da",
+    "kind": "config-file",
+    "algorithm": "TLS",
+    "family": "protocol",
+    "exposure_class": "unclassified",
+    "basis": "family:protocol (CBOM TLS normalization, published class)"
+   },
+   {
+    "asset_id": "asset:5d270e1df1af",
+    "kind": "tls-endpoint",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:613a4f917727",
+    "kind": "private-key",
+    "algorithm": "EC",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM EC normalization, published class)"
+   },
+   {
+    "asset_id": "asset:61a0448089f1",
+    "kind": "source-reference",
+    "algorithm": "AES",
+    "family": "symmetric",
+    "exposure_class": "quantum-safe",
+    "basis": "family:symmetric (CBOM AES normalization, published class)"
+   },
+   {
+    "asset_id": "asset:68243cd91011",
+    "kind": "source-reference",
+    "algorithm": "SHA-2",
+    "family": "hash",
+    "exposure_class": "quantum-safe",
+    "basis": "family:hash (CBOM SHA-2 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:68295a4e6e21",
+    "kind": "source-reference",
+    "algorithm": "HMAC",
+    "family": "mac",
+    "exposure_class": "quantum-safe",
+    "basis": "family:mac (CBOM HMAC normalization, published class)"
+   },
+   {
+    "asset_id": "asset:6e51ff391d9e",
+    "kind": "source-reference",
+    "algorithm": "crypto-library",
+    "family": "library",
+    "exposure_class": "unclassified",
+    "basis": "family:library (CBOM crypto-library normalization, published class)"
+   },
+   {
+    "asset_id": "asset:6f0ab66c84d1",
+    "kind": "certificate",
+    "algorithm": "EC",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM EC normalization, published class)"
+   },
+   {
+    "asset_id": "asset:6fa311e398a6",
+    "kind": "jwt",
+    "algorithm": "RS256",
+    "family": "jwt-signature",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:jwt-signature (CBOM RS256 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:6fc6ff035268",
+    "kind": "source-reference",
+    "algorithm": "HMAC",
+    "family": "mac",
+    "exposure_class": "quantum-safe",
+    "basis": "family:mac (CBOM HMAC normalization, published class)"
+   },
+   {
+    "asset_id": "asset:76cd91b4f336",
+    "kind": "source-reference",
+    "algorithm": "SHA-2",
+    "family": "hash",
+    "exposure_class": "quantum-safe",
+    "basis": "family:hash (CBOM SHA-2 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:796d0365260f",
+    "kind": "source-reference",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:7a957e369d1c",
+    "kind": "library",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:85165e14ff42",
+    "kind": "public-key",
+    "algorithm": "EC",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM EC normalization, published class)"
+   },
+   {
+    "asset_id": "asset:865308247a97",
+    "kind": "library",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:88e5e652bbba",
+    "kind": "source-reference",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:911818cdbaad",
+    "kind": "source-reference",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:9dc466411d63",
+    "kind": "source-reference",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:a278f39757bf",
+    "kind": "config-file",
+    "algorithm": "AES",
+    "family": "symmetric",
+    "exposure_class": "quantum-safe",
+    "basis": "family:symmetric (CBOM AES normalization, published class)"
+   },
+   {
+    "asset_id": "asset:a73744cc4551",
+    "kind": "certificate",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:a846f2cd4b55",
+    "kind": "library",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:bccb78bee38e",
+    "kind": "source-reference",
+    "algorithm": "SHA-2",
+    "family": "hash",
+    "exposure_class": "quantum-safe",
+    "basis": "family:hash (CBOM SHA-2 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:bcd23ab79eae",
+    "kind": "source-reference",
+    "algorithm": "ML-KEM",
+    "family": "kem",
+    "exposure_class": "quantum-resistant-present",
+    "basis": "family:kem (CBOM ML-KEM normalization, published class)"
+   },
+   {
+    "asset_id": "asset:bce5c3248756",
+    "kind": "source-reference",
+    "algorithm": "MD5",
+    "family": "legacy-hash",
+    "exposure_class": "legacy-deprecated",
+    "basis": "family:legacy-hash (CBOM MD5 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:c33ed389a9d3",
+    "kind": "source-reference",
+    "algorithm": "node:crypto",
+    "family": "library",
+    "exposure_class": "unclassified",
+    "basis": "family:library (CBOM node:crypto normalization, published class)"
+   },
+   {
+    "asset_id": "asset:ca69ba963ae0",
+    "kind": "source-reference",
+    "algorithm": "SHA-3",
+    "family": "hash",
+    "exposure_class": "quantum-safe",
+    "basis": "family:hash (CBOM SHA-3 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:cf84ca78bf06",
+    "kind": "source-reference",
+    "algorithm": "AES",
+    "family": "symmetric",
+    "exposure_class": "quantum-safe",
+    "basis": "family:symmetric (CBOM AES normalization, published class)"
+   },
+   {
+    "asset_id": "asset:d12015e852b6",
+    "kind": "source-reference",
+    "algorithm": "SHA-2",
+    "family": "hash",
+    "exposure_class": "quantum-safe",
+    "basis": "family:hash (CBOM SHA-2 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:d21eebf7edd7",
+    "kind": "private-key",
+    "algorithm": "RSA",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM RSA normalization, published class)"
+   },
+   {
+    "asset_id": "asset:d609c6dd7d5e",
+    "kind": "source-reference",
+    "algorithm": "AES",
+    "family": "symmetric",
+    "exposure_class": "quantum-safe",
+    "basis": "family:symmetric (CBOM AES normalization, published class)"
+   },
+   {
+    "asset_id": "asset:d66e8f6a3087",
+    "kind": "source-reference",
+    "algorithm": "SHA-1",
+    "family": "legacy-hash",
+    "exposure_class": "legacy-deprecated",
+    "basis": "family:legacy-hash (CBOM SHA-1 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:dec10ad47aaf",
+    "kind": "source-reference",
+    "algorithm": "SHA-1",
+    "family": "legacy-hash",
+    "exposure_class": "legacy-deprecated",
+    "basis": "family:legacy-hash (CBOM SHA-1 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:e034c9dc5bad",
+    "kind": "jwt",
+    "algorithm": "HS256",
+    "family": "jwt-authentication",
+    "exposure_class": "quantum-safe",
+    "basis": "family:jwt-authentication (CBOM HS256 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:e07a1e858030",
+    "kind": "public-key",
+    "algorithm": "Ed25519",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM Ed25519 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:e1c14acdc5a9",
+    "kind": "source-reference",
+    "algorithm": "RS256",
+    "family": "jwt-signature",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:jwt-signature (CBOM RS256 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:e5d8ab2e91e1",
+    "kind": "source-reference",
+    "algorithm": "RS256",
+    "family": "jwt-signature",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:jwt-signature (CBOM RS256 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:f83338e26a9a",
+    "kind": "source-reference",
+    "algorithm": "MD5",
+    "family": "legacy-hash",
+    "exposure_class": "legacy-deprecated",
+    "basis": "family:legacy-hash (CBOM MD5 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:fb2e5d64fb49",
+    "kind": "source-reference",
+    "algorithm": "EC",
+    "family": "asymmetric",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:asymmetric (CBOM EC normalization, published class)"
+   },
+   {
+    "asset_id": "asset:fe7f32192b76",
+    "kind": "jwk",
+    "algorithm": "ES256",
+    "family": "jwt-signature",
+    "exposure_class": "quantum-exposed",
+    "basis": "family:jwt-signature (CBOM ES256 normalization, published class)"
+   },
+   {
+    "asset_id": "asset:lab://certs/api_ecdsa_p256.key",
+    "kind": "private-key",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://certs/api_ecdsa_p256.pem",
+    "kind": "certificate",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://certs/ca_root_rsa3072.key",
+    "kind": "private-key",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://certs/ca_root_rsa3072.pem",
+    "kind": "certificate",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://certs/legacy_payment_rsa1024.key",
+    "kind": "private-key",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "kind": "certificate",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://certs/portal_rsa2048.key",
+    "kind": "private-key",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://certs/portal_rsa2048.pem",
+    "kind": "certificate",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
+    "kind": "public-key",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://pubkeys/deploy_ed25519.pub",
+    "kind": "public-key",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://pubkeys/portal_rsa2048.pub",
+    "kind": "public-key",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://src/legacy_gateway.js",
+    "kind": "source-reference",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://src/legacy_gateway.js#2",
+    "kind": "source-reference",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://src/payments_service.py",
+    "kind": "source-reference",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://src/pqc_pilot.go",
+    "kind": "source-reference",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://tokens/keys_jwk.json",
+    "kind": "jwk",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://tokens/legacy_hs256.json",
+    "kind": "jwt",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "asset:lab://tokens/session_rs256.json",
+    "kind": "jwt",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:customer-portal-sessions",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:deploy-pipeline-access",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:internal-api-authentication",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:lab-root-of-trust",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:legacy-cardholder-data-flows",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:legacy-gateway-sessions",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:legacy-mobile-sessions",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:payment-service-key-material",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:portal-session-tokens",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   },
+   {
+    "asset_id": "sys:pqc-pilot-channel",
+    "kind": "system",
+    "exposure_class": "not-assessable",
+    "basis": "no algorithm/family observed on the CBOM entry"
+   }
+  ],
+  "classes": {
+   "quantum-exposed": 28,
+   "quantum-safe": 14,
+   "quantum-resistant-present": 2,
+   "legacy-deprecated": 5,
+   "not-assessable": 34,
+   "unclassified": 4
+  },
+  "unknown_exposure": [
+   {
+    "origin": "adapter-lockfiles",
+    "detail": "pip / npm / go.mod only — poetry.lock, Cargo.lock, pom.xml, gradle, gemfile are NOT parsed (skipped with reason if in scope)."
+   },
+   {
+    "origin": "adapter-lockfiles",
+    "detail": "Which algorithms a dependency actually uses is NOT determined here — crypto relevance is at the package level only."
+   },
+   {
+    "origin": "adapter-lockfiles",
+    "detail": "No registry lookups (PyPI/npm proxy metadata, CVE feeds) — offline, local files only."
+   },
+   {
+    "origin": "adapter-lockfiles",
+    "detail": "Vendored code inside node_modules and checked-in third-party sources are other sources (source-code adapter scope)."
+   },
+   {
+    "origin": "adapter-lockfiles",
+    "detail": "Non-locked manifests (package.json without lock, loose requirements without lock) do not carry exact versions."
+   },
+   {
+    "origin": "adapter-source-code",
+    "detail": "python, javascript, typescript, java, go only — the extension gate."
+   },
+   {
+    "origin": "adapter-source-code",
+    "detail": "Binary files and files >2 MiB are skipped (declared in coverage with the reason); vendored/generated code is not filtered out separately."
+   },
+   {
+    "origin": "adapter-source-code",
+    "detail": "Custom wrappers and aliased imports are not resolved to their primitives; a file's own names only."
+   },
+   {
+    "origin": "adapter-source-code",
+    "detail": "No taint/data-flow analysis: whether the key generated reaches a long-term store is not determined here."
+   },
+   {
+    "origin": "adapter-source-code",
+    "detail": "Code behind a false branch is indistinguishable from live code."
+   },
+   {
+    "origin": "adapter-source-code",
+    "detail": "No semantic understanding of intent; this is a lexical-context detector, and its findings are 'inferred', never 'confirmed'."
+   },
+   {
+    "origin": "adapter-ssh-config",
+    "detail": "This is the DECLARED sshd configuration. What the daemon actually offers on the wire is a live scan (engine ssh collector, ssh-keyscan SPKI fingerprints) — defaults apply for absent directives, and the running daemon may differ from the file."
+   },
+   {
+    "origin": "adapter-ssh-config",
+    "detail": "Match/Per-connection conditional blocks are parsed as flat directives — context of the Match condition is not carried."
+   },
+   {
+    "origin": "adapter-ssh-config",
+    "detail": "Include directives are not followed (sshd_config.d/* is invisible unless separately in scope)."
+   },
+   {
+    "origin": "adapter-ssh-config",
+    "detail": "OpenSSH directive vocabulary only; PuTTY/agent configs and SSH libraries in code are other sources."
+   },
+   {
+    "origin": "adapter-ssh-config",
+    "detail": "HostKey paths are declarations; reading the key files is the certfile collector's job when separately authorized."
+   },
+   {
+    "origin": "adapter-tls-config",
+    "detail": "This is the DECLARED configuration. What the server actually negotiates is a live handshake (engine tls collector) — the two may differ (versions, includes, overrides at runtime)."
+   },
+   {
+    "origin": "adapter-tls-config",
+    "detail": "nginx and Apache mod_ssl directives only — HAProxy, lighttpd, TLS libraries in code (OpenSSL config) and cloud-provider TLS policies are not parsed."
+   },
+   {
+    "origin": "adapter-tls-config",
+    "detail": "nginx 'include' directives are not followed; a directive inside an included file is invisible to a run scoped on this file."
+   },
+   {
+    "origin": "adapter-tls-config",
+    "detail": "Certificate/key files referenced by paths are recorded as references only — reading them is the certfile collector's job when separately authorized."
+   },
+   {
+    "origin": "adapter-tls-config",
+    "detail": "Malformed lines (missing ';', macros, templating like {{var}}) are skipped and reported, not guessed."
+   },
+   {
+    "origin": "cbom-builder-1.0.0",
+    "detail": "declared path references (cert/key/hostkey) are joined by exact string equality with discovered asset locations; a same file under another path is not joined."
+   },
+   {
+    "origin": "cbom-builder-1.0.0",
+    "detail": "import↔manifest relations are joined by NAME equality (module name == package name): an aliased import or a package publishing under another name is NOT joined."
+   },
+   {
+    "origin": "cbom-builder-1.0.0",
+    "detail": "engine runs (chantier 74 contract) carry no coverage statement; their declared limits apply: local/authorized files only, TLS external view only."
+   },
+   {
+    "origin": "cbom-builder-1.0.0",
+    "detail": "the CBOM carries no risk scoring and no prioritization — assessment is chantier 79."
+   },
+   {
+    "origin": "cbom-builder-1.0.0",
+    "detail": "which algorithms a dependency package uses internally is NOT known here (lockfile adapter declared limit) — no library→algorithm relation is ever derived."
+   },
+   {
+    "origin": "cbom-builder-1.0.0",
+    "detail": "relation/observation states are carried verbatim from the store; the CBOM layer never promotes (no inferred -> confirmed, ever)."
+   }
+  ]
+ },
+ "risk": {
+  "analyses": [
+   {
+    "asset_id": "algo:ec-256",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of EC)",
+      "observed": "quantum-exposed",
+      "basis": "asset:algo:ec-256 family=asymmetric"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "3 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "3 confirmed edges",
+      "basis": "CBOM relations of asset:algo:ec-256 (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "algo:ec-null",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of EC)",
+      "observed": "quantum-exposed",
+      "basis": "asset:algo:ec-null family=asymmetric"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "1 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "1 confirmed edges",
+      "basis": "CBOM relations of asset:algo:ec-null (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "algo:ed25519-256",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of Ed25519)",
+      "observed": "quantum-exposed",
+      "basis": "asset:algo:ed25519-256 family=asymmetric"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "1 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "1 confirmed edges",
+      "basis": "CBOM relations of asset:algo:ed25519-256 (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "algo:rsa-1024",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:algo:rsa-1024 family=asymmetric"
+     },
+     {
+      "code": "f-key-size-below-published-minimum",
+      "detail": "key_size 1024 < published minimum 2048 for RSA",
+      "observed": "key_size 1024 < 2048",
+      "basis": "asset:algo:rsa-1024 key_size=1024"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "2 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "2 confirmed edges",
+      "basis": "CBOM relations of asset:algo:rsa-1024 (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "algo:rsa-2048",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:algo:rsa-2048 family=asymmetric"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "4 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "4 confirmed edges",
+      "basis": "CBOM relations of asset:algo:rsa-2048 (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "algo:rsa-3072",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:algo:rsa-3072 family=asymmetric"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "2 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "2 confirmed edges",
+      "basis": "CBOM relations of asset:algo:rsa-3072 (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "algo:rsa-null",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:algo:rsa-null family=asymmetric"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "3 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "3 confirmed edges",
+      "basis": "CBOM relations of asset:algo:rsa-null (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "algo:sha1-null",
+    "exposure_class": "legacy-deprecated",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class legacy-deprecated (published family property of SHA-1)",
+      "observed": "legacy-deprecated",
+      "basis": "asset:algo:sha1-null family=legacy-hash"
+     },
+     {
+      "code": "f-confirmed-dependency-breadth",
+      "detail": "1 confirmed relation(s) carry the asset — transformation blast radius",
+      "observed": "1 confirmed edges",
+      "basis": "CBOM relations of asset:algo:sha1-null (state confirmed)"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:01f48c9f3106",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:01f48c9f3106 family=asymmetric"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2036 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2036 > 2030",
+      "basis": "asset:asset:01f48c9f3106 confidentiality_horizon=2036"
+     },
+     {
+      "code": "f-business-criticality-high",
+      "detail": "business criticality 5/5 observed on the asset",
+      "observed": "criticality 5",
+      "basis": "asset:asset:01f48c9f3106 business_criticality=5"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:12ca9c6f80f9",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:12ca9c6f80f9 family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:222889e72605",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:222889e72605 family=asymmetric"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2036 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2036 > 2030",
+      "basis": "asset:asset:222889e72605 confidentiality_horizon=2036"
+     },
+     {
+      "code": "f-business-criticality-high",
+      "detail": "business criticality 5/5 observed on the asset",
+      "observed": "criticality 5",
+      "basis": "asset:asset:222889e72605 business_criticality=5"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:37b449f58a92",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:37b449f58a92 family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:454e086364f8",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:454e086364f8 family=asymmetric"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2032 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2032 > 2030",
+      "basis": "asset:asset:454e086364f8 confidentiality_horizon=2032"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:4d7f26dafecd",
+    "exposure_class": "unclassified",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class unclassified (published family property of node:crypto)",
+      "observed": "unclassified",
+      "basis": "asset:asset:4d7f26dafecd family=library"
+     },
+     {
+      "code": "f-unclassified-family",
+      "detail": "family outside the versioned exposure map — the unknown is ranked, not hidden",
+      "observed": "unclassified",
+      "basis": "asset:asset:4d7f26dafecd family=library"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:4f755192ce50",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:4f755192ce50 family=asymmetric"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2036 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2036 > 2030",
+      "basis": "asset:asset:4f755192ce50 confidentiality_horizon=2036"
+     },
+     {
+      "code": "f-business-criticality-high",
+      "detail": "business criticality 5/5 observed on the asset",
+      "observed": "criticality 5",
+      "basis": "asset:asset:4f755192ce50 business_criticality=5"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:59ec6c6516da",
+    "exposure_class": "unclassified",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class unclassified (published family property of TLS)",
+      "observed": "unclassified",
+      "basis": "asset:asset:59ec6c6516da family=protocol"
+     },
+     {
+      "code": "f-unclassified-family",
+      "detail": "family outside the versioned exposure map — the unknown is ranked, not hidden",
+      "observed": "unclassified",
+      "basis": "asset:asset:59ec6c6516da family=protocol"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:5d270e1df1af",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:5d270e1df1af family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:613a4f917727",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of EC)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:613a4f917727 family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:6e51ff391d9e",
+    "exposure_class": "unclassified",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class unclassified (published family property of crypto-library)",
+      "observed": "unclassified",
+      "basis": "asset:asset:6e51ff391d9e family=library"
+     },
+     {
+      "code": "f-unclassified-family",
+      "detail": "family outside the versioned exposure map — the unknown is ranked, not hidden",
+      "observed": "unclassified",
+      "basis": "asset:asset:6e51ff391d9e family=library"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:6f0ab66c84d1",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of EC)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:6f0ab66c84d1 family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:6fa311e398a6",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RS256)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:6fa311e398a6 family=jwt-signature"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2031 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2031 > 2030",
+      "basis": "asset:asset:6fa311e398a6 confidentiality_horizon=2031"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:796d0365260f",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:796d0365260f family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:85165e14ff42",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of EC)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:85165e14ff42 family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:88e5e652bbba",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:88e5e652bbba family=asymmetric"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2033 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2033 > 2030",
+      "basis": "asset:asset:88e5e652bbba confidentiality_horizon=2033"
+     },
+     {
+      "code": "f-business-criticality-high",
+      "detail": "business criticality 4/5 observed on the asset",
+      "observed": "criticality 4",
+      "basis": "asset:asset:88e5e652bbba business_criticality=4"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:911818cdbaad",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:911818cdbaad family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:a73744cc4551",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:a73744cc4551 family=asymmetric"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2032 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2032 > 2030",
+      "basis": "asset:asset:a73744cc4551 confidentiality_horizon=2032"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:bce5c3248756",
+    "exposure_class": "legacy-deprecated",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class legacy-deprecated (published family property of MD5)",
+      "observed": "legacy-deprecated",
+      "basis": "asset:asset:bce5c3248756 family=legacy-hash"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:c33ed389a9d3",
+    "exposure_class": "unclassified",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class unclassified (published family property of node:crypto)",
+      "observed": "unclassified",
+      "basis": "asset:asset:c33ed389a9d3 family=library"
+     },
+     {
+      "code": "f-unclassified-family",
+      "detail": "family outside the versioned exposure map — the unknown is ranked, not hidden",
+      "observed": "unclassified",
+      "basis": "asset:asset:c33ed389a9d3 family=library"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:d21eebf7edd7",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RSA)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:d21eebf7edd7 family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:d66e8f6a3087",
+    "exposure_class": "legacy-deprecated",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class legacy-deprecated (published family property of SHA-1)",
+      "observed": "legacy-deprecated",
+      "basis": "asset:asset:d66e8f6a3087 family=legacy-hash"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2033 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2033 > 2030",
+      "basis": "asset:asset:d66e8f6a3087 confidentiality_horizon=2033"
+     },
+     {
+      "code": "f-business-criticality-high",
+      "detail": "business criticality 4/5 observed on the asset",
+      "observed": "criticality 4",
+      "basis": "asset:asset:d66e8f6a3087 business_criticality=4"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:dec10ad47aaf",
+    "exposure_class": "legacy-deprecated",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class legacy-deprecated (published family property of SHA-1)",
+      "observed": "legacy-deprecated",
+      "basis": "asset:asset:dec10ad47aaf family=legacy-hash"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:e07a1e858030",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of Ed25519)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:e07a1e858030 family=asymmetric"
+     },
+     {
+      "code": "f-confidentiality-horizon-beyond-crqs-window",
+      "detail": "confidentiality horizon 2033 beyond the CRQS window (2030) — harvest-now-decrypt-later relevant data",
+      "observed": "horizon 2033 > 2030",
+      "basis": "asset:asset:e07a1e858030 confidentiality_horizon=2033"
+     },
+     {
+      "code": "f-business-criticality-high",
+      "detail": "business criticality 4/5 observed on the asset",
+      "observed": "criticality 4",
+      "basis": "asset:asset:e07a1e858030 business_criticality=4"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:e1c14acdc5a9",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RS256)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:e1c14acdc5a9 family=jwt-signature"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:e5d8ab2e91e1",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of RS256)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:e5d8ab2e91e1 family=jwt-signature"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:f83338e26a9a",
+    "exposure_class": "legacy-deprecated",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class legacy-deprecated (published family property of MD5)",
+      "observed": "legacy-deprecated",
+      "basis": "asset:asset:f83338e26a9a family=legacy-hash"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:fb2e5d64fb49",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of EC)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:fb2e5d64fb49 family=asymmetric"
+     }
+    ]
+   },
+   {
+    "asset_id": "asset:fe7f32192b76",
+    "exposure_class": "quantum-exposed",
+    "factors": [
+     {
+      "code": "f-exposure-class",
+      "detail": "exposure class quantum-exposed (published family property of ES256)",
+      "observed": "quantum-exposed",
+      "basis": "asset:asset:fe7f32192b76 family=jwt-signature"
+     }
+    ]
+   }
+  ]
+ },
+ "dependencies": {
+  "impacts": [
+   {
+    "exposed_asset_id": "algo:ec-256",
+    "impacted_id": "asset:lab://certs/api_ecdsa_p256.key",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:93e6993b9b01"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:ec-256",
+    "impacted_id": "asset:lab://certs/api_ecdsa_p256.pem",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:baeb764a5273"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:ec-256",
+    "impacted_id": "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:033e0ee94f86"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:ec-null",
+    "impacted_id": "asset:lab://tokens/keys_jwk.json",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:2d4195795fde"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:ed25519-256",
+    "impacted_id": "asset:lab://pubkeys/deploy_ed25519.pub",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:382dee798c7e"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-1024",
+    "impacted_id": "asset:lab://certs/legacy_payment_rsa1024.key",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:b74fc94e171d"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-1024",
+    "impacted_id": "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:7f3e8b0fbadc"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-2048",
+    "impacted_id": "asset:127.0.0.1:18443",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:3ba710730fc9"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-2048",
+    "impacted_id": "asset:lab://certs/portal_rsa2048.key",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:be7ef66110f1"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-2048",
+    "impacted_id": "asset:lab://certs/portal_rsa2048.pem",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:3ccaf9703449"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-2048",
+    "impacted_id": "asset:lab://pubkeys/portal_rsa2048.pub",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:15587db2dff8"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-3072",
+    "impacted_id": "asset:lab://certs/ca_root_rsa3072.key",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:a2dad25df0b6"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-3072",
+    "impacted_id": "asset:lab://certs/ca_root_rsa3072.pem",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:b2ddc6a6213c"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-null",
+    "impacted_id": "asset:lab://src/legacy_gateway.js",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:74993701f68a"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-null",
+    "impacted_id": "asset:lab://src/payments_service.py",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:1dddf0e1c127"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:rsa-null",
+    "impacted_id": "asset:lab://tokens/session_rs256.json",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:81589e093330"
+    ]
+   },
+   {
+    "exposed_asset_id": "algo:sha1-null",
+    "impacted_id": "asset:lab://src/legacy_gateway.js#2",
+    "impact": "confirmed",
+    "evidence_ref": "run:run_72ed84aaae/evidence:ev_d78_graph",
+    "chain": [
+     "dep:26a1868c33b1"
+    ]
+   },
+   {
+    "exposed_asset_id": "asset:6e51ff391d9e",
+    "impacted_id": "asset:865308247a97",
+    "impact": "potential",
+    "basis": "module 'cryptography' used at /home/z/my-project/ecosystem/harch-tsf/qa/chantier77/fixtures/src/app.py#crypto-library matches declared dependency 'pip:cryptography@42.0.4' (/home/z/my-project/ecosystem/harch-tsf/qa/chantier77/fixtures/manifests/requirements.txt:pip:cryptography@42.0.4)",
+    "chain": [
+     "dep_88c6b4981f57"
+    ]
+   }
+  ]
+ },
+ "pqc_readiness": {
+  "capabilities": [
+   {
+    "capability": "pqc-asset-present",
+    "detail": "2 quantum-resistant asset(s) (kem family) already observed on the estate",
+    "basis": "exposure entries (family kem)"
+   },
+   {
+    "capability": "quantum-safe-families",
+    "detail": "14 asset(s) in quantum-safe families (hash, symmetric, mac, random) — Grover margins hold",
+    "basis": "exposure entries (families hash/symmetric/mac/random/jwt-authentication)"
+   }
+  ],
+  "constraints": [
+   {
+    "constraint": "quantum-exposed-estate",
+    "detail": "28 asset(s) in public-key families exposed per published NIST IR 8547 classes — transformation scope",
+    "basis": "exposure entries (families asymmetric/key-exchange/jwt-signature)"
+   },
+   {
+    "constraint": "unclassified-families",
+    "detail": "4 asset(s) outside the versioned exposure map — libraries/protocols whose internals are a declared blind spot",
+    "basis": "exposure entries (family library/protocol/unclassified)"
+   },
+   {
+    "constraint": "dangling-references",
+    "detail": "4 declared reference(s) unresolved by discovery — transformation scope is incomplete where they sit",
+    "basis": "CBOM quality.dangling_references"
+   }
+  ]
+ },
+ "priorities": [
+  {
+   "asset_id": "algo:rsa-1024",
+   "score": 60,
+   "justification": [
+    "f-exposure-class",
+    "f-key-size-below-published-minimum",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:01f48c9f3106",
+   "score": 60,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window",
+    "f-business-criticality-high"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:222889e72605",
+   "score": 60,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window",
+    "f-business-criticality-high"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:4f755192ce50",
+   "score": 60,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window",
+    "f-business-criticality-high"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:88e5e652bbba",
+   "score": 60,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window",
+    "f-business-criticality-high"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:d66e8f6a3087",
+   "score": 60,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window",
+    "f-business-criticality-high"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:e07a1e858030",
+   "score": 60,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window",
+    "f-business-criticality-high"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:454e086364f8",
+   "score": 50,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:6fa311e398a6",
+   "score": 50,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:a73744cc4551",
+   "score": 50,
+   "justification": [
+    "f-exposure-class",
+    "f-confidentiality-horizon-beyond-crqs-window"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:4d7f26dafecd",
+   "score": 45,
+   "justification": [
+    "f-exposure-class",
+    "f-unclassified-family"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:59ec6c6516da",
+   "score": 45,
+   "justification": [
+    "f-exposure-class",
+    "f-unclassified-family"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:6e51ff391d9e",
+   "score": 45,
+   "justification": [
+    "f-exposure-class",
+    "f-unclassified-family"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:c33ed389a9d3",
+   "score": 45,
+   "justification": [
+    "f-exposure-class",
+    "f-unclassified-family"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "algo:ec-256",
+   "score": 35,
+   "justification": [
+    "f-exposure-class",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "algo:ec-null",
+   "score": 35,
+   "justification": [
+    "f-exposure-class",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "algo:ed25519-256",
+   "score": 35,
+   "justification": [
+    "f-exposure-class",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "algo:rsa-2048",
+   "score": 35,
+   "justification": [
+    "f-exposure-class",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "algo:rsa-3072",
+   "score": 35,
+   "justification": [
+    "f-exposure-class",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "algo:rsa-null",
+   "score": 35,
+   "justification": [
+    "f-exposure-class",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "algo:sha1-null",
+   "score": 35,
+   "justification": [
+    "f-exposure-class",
+    "f-confirmed-dependency-breadth"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:12ca9c6f80f9",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:37b449f58a92",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:5d270e1df1af",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:613a4f917727",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:6f0ab66c84d1",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:796d0365260f",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:85165e14ff42",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:911818cdbaad",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:bce5c3248756",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:d21eebf7edd7",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:dec10ad47aaf",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:e1c14acdc5a9",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:e5d8ab2e91e1",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:f83338e26a9a",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:fb2e5d64fb49",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  },
+  {
+   "asset_id": "asset:fe7f32192b76",
+   "score": 30,
+   "justification": [
+    "f-exposure-class"
+   ],
+   "decision_status": "computed"
+  }
+ ],
+ "report": {
+  "conclusions": [
+   "87 CBOM asset(s) assessed: 28 quantum-exposed, 5 legacy-deprecated, 2 quantum-resistant-present, 14 quantum-safe, 4 unclassified, 34 not-assessable.",
+   "Top exposure queue: algo:rsa-1024 (score 60, f-exposure-class, f-key-size-below-published-minimum, f-confirmed-dependency-breadth); asset:01f48c9f3106 (score 60, f-exposure-class, f-confidentiality-horizon-beyond-crqs-window, f-business-criticality-high); asset:222889e72605 (score 60, f-exposure-class, f-confidentiality-horizon-beyond-crqs-window, f-business-criticality-high).",
+   "17 confirmed impact(s) + 1 potential impact(s) over the consumed relations — the potential ones lean on inferred relations and are never presented as confirmed dependencies.",
+   "PQC readiness: 2 capacity(ies) observed, 3 constraint(s) declared — the estate carries some quantum-resistant capacity.",
+   "27 unknown-exposure zone(s) inherited from the CBOM blind spots — non-discovered is not non-exposed."
+  ],
+  "evidence": [
+   "run:run_1326a8d334 (adapter adapter-tls-config-1.0.0)",
+   "run:run_72ed84aaae (engine-scan v0.2.3)",
+   "run:run_ba9a122031 (adapter adapter-lockfiles-1.0.0)",
+   "run:run_d41baa3ad3 (adapter adapter-ssh-config-1.0.0)",
+   "run:run_d7b0ad2aef (adapter adapter-source-code-1.1.0)",
+   "run:run_72ed84aaae/evidence:ev_d78_graph",
+   "CBOM cbom_34d2409791 (consumed, blind spots inherited)"
+  ],
+  "limitations": [
+   "inherited from CBOM cbom_34d2409791: adapter-lockfiles — pip / npm / go.mod only — poetry.lock, Cargo.lock, pom.xml, gradle, gemfile are NOT parsed (skipped with reason if in scope).",
+   "inherited from CBOM cbom_34d2409791: adapter-lockfiles — Which algorithms a dependency actually uses is NOT determined here — crypto relevance is at the package level only.",
+   "inherited from CBOM cbom_34d2409791: adapter-lockfiles — No registry lookups (PyPI/npm proxy metadata, CVE feeds) — offline, local files only.",
+   "inherited from CBOM cbom_34d2409791: adapter-lockfiles — Vendored code inside node_modules and checked-in third-party sources are other sources (source-code adapter scope).",
+   "inherited from CBOM cbom_34d2409791: adapter-lockfiles — Non-locked manifests (package.json without lock, loose requirements without lock) do not carry exact versions.",
+   "inherited from CBOM cbom_34d2409791: adapter-source-code — python, javascript, typescript, java, go only — the extension gate.",
+   "inherited from CBOM cbom_34d2409791: adapter-source-code — Binary files and files >2 MiB are skipped (declared in coverage with the reason); vendored/generated code is not filtered out separately.",
+   "inherited from CBOM cbom_34d2409791: adapter-source-code — Custom wrappers and aliased imports are not resolved to their primitives; a file's own names only.",
+   "inherited from CBOM cbom_34d2409791: adapter-source-code — No taint/data-flow analysis: whether the key generated reaches a long-term store is not determined here.",
+   "inherited from CBOM cbom_34d2409791: adapter-source-code — Code behind a false branch is indistinguishable from live code.",
+   "inherited from CBOM cbom_34d2409791: adapter-source-code — No semantic understanding of intent; this is a lexical-context detector, and its findings are 'inferred', never 'confirmed'.",
+   "inherited from CBOM cbom_34d2409791: adapter-ssh-config — This is the DECLARED sshd configuration. What the daemon actually offers on the wire is a live scan (engine ssh collector, ssh-keyscan SPKI fingerprints) — defaults apply for absent directives, and the running daemon may differ from the file.",
+   "inherited from CBOM cbom_34d2409791: adapter-ssh-config — Match/Per-connection conditional blocks are parsed as flat directives — context of the Match condition is not carried.",
+   "inherited from CBOM cbom_34d2409791: adapter-ssh-config — Include directives are not followed (sshd_config.d/* is invisible unless separately in scope).",
+   "inherited from CBOM cbom_34d2409791: adapter-ssh-config — OpenSSH directive vocabulary only; PuTTY/agent configs and SSH libraries in code are other sources.",
+   "inherited from CBOM cbom_34d2409791: adapter-ssh-config — HostKey paths are declarations; reading the key files is the certfile collector's job when separately authorized.",
+   "inherited from CBOM cbom_34d2409791: adapter-tls-config — This is the DECLARED configuration. What the server actually negotiates is a live handshake (engine tls collector) — the two may differ (versions, includes, overrides at runtime).",
+   "inherited from CBOM cbom_34d2409791: adapter-tls-config — nginx and Apache mod_ssl directives only — HAProxy, lighttpd, TLS libraries in code (OpenSSL config) and cloud-provider TLS policies are not parsed.",
+   "inherited from CBOM cbom_34d2409791: adapter-tls-config — nginx 'include' directives are not followed; a directive inside an included file is invisible to a run scoped on this file.",
+   "inherited from CBOM cbom_34d2409791: adapter-tls-config — Certificate/key files referenced by paths are recorded as references only — reading them is the certfile collector's job when separately authorized.",
+   "inherited from CBOM cbom_34d2409791: adapter-tls-config — Malformed lines (missing ';', macros, templating like {{var}}) are skipped and reported, not guessed.",
+   "inherited from CBOM cbom_34d2409791: cbom-builder-1.0.0 — declared path references (cert/key/hostkey) are joined by exact string equality with discovered asset locations; a same file under another path is not joined.",
+   "inherited from CBOM cbom_34d2409791: cbom-builder-1.0.0 — import↔manifest relations are joined by NAME equality (module name == package name): an aliased import or a package publishing under another name is NOT joined.",
+   "inherited from CBOM cbom_34d2409791: cbom-builder-1.0.0 — engine runs (chantier 74 contract) carry no coverage statement; their declared limits apply: local/authorized files only, TLS external view only.",
+   "inherited from CBOM cbom_34d2409791: cbom-builder-1.0.0 — the CBOM carries no risk scoring and no prioritization — assessment is chantier 79.",
+   "inherited from CBOM cbom_34d2409791: cbom-builder-1.0.0 — which algorithms a dependency package uses internally is NOT known here (lockfile adapter declared limit) — no library→algorithm relation is ever derived.",
+   "inherited from CBOM cbom_34d2409791: cbom-builder-1.0.0 — relation/observation states are carried verbatim from the store; the CBOM layer never promotes (no inferred -> confirmed, ever).",
+   "assessor method limit: exposure-map-bounded — exposure classes come from the versioned family map (assessment-engine-1.0.0); a family outside it stays 'unclassified' — never guessed.",
+   "assessor method limit: score-deterministic-bounded — the priority score is a pure function of the observed factors (weights versioned with the assessor); it ranks exposure, it does not measure business impact.",
+   "assessor method limit: no-client-environment — analysis runs over the laboratory CBOM fixtures and dataset — no real client estate is proven (founder's reserve on 78, conserved).",
+   "assessor method limit: impact-one-hop — impact propagation follows the CBOM relations one hop from each exposed asset; multi-hop blast radius is the risk-intelligence layer (chantier 80+).",
+   "assessor method limit: no-vulnerability-claims — an exposure class is a published algorithm-family property; NO field of this document claims a demonstrated vulnerability on the estate."
+  ],
+  "uncertainties": [
+   "27 unknown-exposure zone(s) (origins: adapter-lockfiles, adapter-source-code, adapter-ssh-config, adapter-tls-config, cbom-builder-1.0.0) — assets NOT discovered cannot be counted non-exposed",
+   "1 potential impact(s) rest on inferred relations (name joins, path joins) — chains, not confirmed dependencies",
+   "4 asset(s) in unclassified families (libraries, protocols) — their internals are a declared adapter blind spot",
+   "declared references unresolved by discovery — transformation scope incomplete where they sit"
+  ],
+  "recommendations": [
+   {
+    "what": "Assess transformation options for algo:rsa-1024",
+    "why": "score 60 from f-exposure-class, f-key-size-below-published-minimum, f-confirmed-dependency-breadth — exposure, not a demonstrated vulnerability; decision status computed (the business call stays human)",
+    "status": "recommended"
+   },
+   {
+    "what": "Assess transformation options for asset:01f48c9f3106",
+    "why": "score 60 from f-exposure-class, f-confidentiality-horizon-beyond-crqs-window, f-business-criticality-high — exposure, not a demonstrated vulnerability; decision status computed (the business call stays human)",
+    "status": "recommended"
+   },
+   {
+    "what": "Assess transformation options for asset:222889e72605",
+    "why": "score 60 from f-exposure-class, f-confidentiality-horizon-beyond-crqs-window, f-business-criticality-high — exposure, not a demonstrated vulnerability; decision status computed (the business call stays human)",
+    "status": "recommended"
+   },
+   {
+    "what": "Rotate the 1 asset(s) below published key-size minimums",
+    "why": "f-key-size-below-published-minimum observed on the CBOM entries — classical weakness independent of any quantum timeline",
+    "status": "recommended"
+   },
+   {
+    "what": "Pilot the transformation on the quantum-resistant capacity already present",
+    "why": "capacity observed on the estate (kem family) — build from what exists before migrating the exposed core",
+    "status": "recommended"
+   }
+  ]
+ },
+ "quality": {
+  "counts": {
+   "cbom_assets": 87,
+   "exposure_entries": 87,
+   "exposure_classes": {
+    "quantum-exposed": 28,
+    "quantum-safe": 14,
+    "quantum-resistant-present": 2,
+    "legacy-deprecated": 5,
+    "not-assessable": 34,
+    "unclassified": 4
+   },
+   "unknown_exposure": 27,
+   "risk_analyses": 37,
+   "impacts": 18,
+   "impacts_by_state": {
+    "confirmed": 17,
+    "potential": 1
+   },
+   "priorities": 37,
+   "recommendations": 5
+  },
+  "checks": [
+   {
+    "check": "cbom-consumed-exists",
+    "ok": true,
+    "detail": "CBOM cbom_34d2409791 found in the tenant store"
+   },
+   {
+    "check": "exposure-covers-cbom-assets",
+    "ok": true,
+    "detail": "87 entry(ies) for 87 CBOM asset(s)"
+   },
+   {
+    "check": "unknown-exposure-inherited",
+    "ok": true,
+    "detail": "27 inherited zone(s) for 27 CBOM blind spot(s) — an empty unknown zone while the CBOM declares blind spots is REFUSED"
+   },
+   {
+    "check": "impacts-inherit-edge-states",
+    "ok": true,
+    "detail": "18 impact(s): confirmed ones carry evidence_refs matching confirmed CBOM edges; potential ones carry the inferred basis — never conflated"
+   },
+   {
+    "check": "no-vulnerability-vocabulary",
+    "ok": true,
+    "detail": "exposure classes are published algorithm-family properties — no field ever claims a demonstrated vulnerability"
+   },
+   {
+    "check": "priorities-computed",
+    "ok": true,
+    "detail": "37 priority(ies), all decision_status 'computed' with deterministic scores — validation is a human passage"
+   },
+   {
+    "check": "recommendations-recommended-only",
+    "ok": true,
+    "detail": "5 recommendation(s), status 'recommended', zero migrates-to — the migration layer (80+) does not exist and a plan is not a performed migration"
+   },
+   {
+    "check": "counts-consistent",
+    "ok": true,
+    "detail": "exposure 87==87, impacts 18==18, priorities 37==37, recommendations 5==5"
+   }
+  ]
+ },
+ "notes": "chantier 79 assessment of CBOM cbom_34d2409791: 87 asset(s) assessed, 18 impact(s) (17 confirmed / 1 potential), unknown zone inherited (5 blind spot origin(s))"
+}

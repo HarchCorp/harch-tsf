@@ -1,0 +1,113 @@
+{
+ "chantier": 79,
+ "generated_at": "2026-12-08T01:10:46Z",
+ "title": "Démonstration de référence — Assessment",
+ "assessment": {
+  "id": "asm_bf75ba9ac5",
+  "cbom_id": "cbom_147c721ed6",
+  "exposure_classes": {
+   "quantum-exposed": 28,
+   "quantum-safe": 14,
+   "quantum-resistant-present": 2,
+   "legacy-deprecated": 5,
+   "not-assessable": 34,
+   "unclassified": 4
+  },
+  "exposure_entries": 87,
+  "unknown_exposure": 27,
+  "risk_analyses": 37,
+  "impacts": 18,
+  "impacts_by_state": {
+   "confirmed": 17,
+   "potential": 1
+  },
+  "priorities": 37,
+  "recommendations": 5,
+  "top3": [
+   {
+    "asset_id": "algo:rsa-1024",
+    "score": 60,
+    "justification": [
+     "f-exposure-class",
+     "f-key-size-below-published-minimum",
+     "f-confirmed-dependency-breadth"
+    ],
+    "decision_status": "computed"
+   },
+   {
+    "asset_id": "asset:01f48c9f3106",
+    "score": 60,
+    "justification": [
+     "f-exposure-class",
+     "f-confidentiality-horizon-beyond-crqs-window",
+     "f-business-criticality-high"
+    ],
+    "decision_status": "computed"
+   },
+   {
+    "asset_id": "asset:222889e72605",
+    "score": 60,
+    "justification": [
+     "f-exposure-class",
+     "f-confidentiality-horizon-beyond-crqs-window",
+     "f-business-criticality-high"
+    ],
+    "decision_status": "computed"
+   }
+  ],
+  "evidence_id": "ev_1d598cd6112b",
+  "sha256": "75033795b07f191bc011709b82d79feb1ed8b4b4d10d6359515c8d204cc9ca6e",
+  "bytes": 69312
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": "L'état de référence est construit (discovery 77 → CBOM 78 → 79)",
+   "ok": true,
+   "detail": "CBOM cbom_147c721ed6 : 87 actifs, 44 relations, 27 angles morts hérités — l'assessment consommera CE CBOM enregistré"
+  },
+  {
+   "n": 2,
+   "step": "L'évaluation de l'exposition est versionnée — zone inconnue héritée",
+   "ok": true,
+   "detail": "87 entrées (une par actif CBOM) : 28 quantum-exposed, 5 legacy-deprecated, 2 PQC présents, 14 sûrs, 4 unclassified, 34 non-évaluables ; 27 zones inconnues héritées des angles morts"
+  },
+  {
+   "n": 3,
+   "step": "L'analyse de risque est traçable — chaque facteur porte sa base",
+   "ok": true,
+   "detail": "37 analyses ; ex. algo:rsa-1024 : f-exposure-class; f-key-size-below-published-minimum; f-confirmed-dependency-breadth ; ex. asset:01f48c9f3106 : horizon horizon 2036 > 2030 — facteurs observés sur les entrées CBOM, jamais inventés, jamais des « vulnérabilités démontrées »"
+  },
+  {
+   "n": 4,
+   "step": "L'analyse des dépendances hérite les états des arêtes",
+   "ok": true,
+   "detail": "17 impacts confirmés (evidence_ref de l'arête au dos) + 1 potentiel (base de la dérivation au dos) — une propagation inférée n'est jamais présentée comme confirmée"
+  },
+  {
+   "n": 5,
+   "step": "La préparation PQC est symétrique — capacités ET contraintes",
+   "ok": true,
+   "detail": "2 capacité(s) [ml-kem observé, familles sûres] ; 3 contraintes [estate exposé, unclassified, dangling, unmapped] — chaque côté porte sa base"
+  },
+  {
+   "n": 6,
+   "step": "La priorisation est justifiée — le passage humain démontré",
+   "ok": true,
+   "detail": "37 priorités nées « computed » ; top : algo:rsa-1024 (score 60, f-exposure-class, f-key-size-below-published-minimum, f-confirmed-dependency-breadth) ; passage humain exécuté sur la première → « validated » par Vitalcheffe (après requires-human-validation) ; l'assesseur machine qui tente de valider sa propre computation : REFUSÉ"
+  },
+  {
+   "n": 7,
+   "step": "Le rapport cinq sections — les cinq murs refusent les confusions",
+   "ok": true,
+   "detail": "conclusions/preuves/limites/incertitudes/recommandations présentes ; limites = angles morts CBOM verbatim + limites d'assesseur ; 5 refus exécutés : zone inconnue vidée (mur #1) → assessment document violates assessment-1.0.0.schema.json: e ; inférée promue confirmée, preuve fabriquée (mur #2) → assessment asm_bf75ba9ac5 REFUSED by the anti-confusion gate ; champ « vulnerability » (mur #3) → asses"
+  },
+  {
+   "n": 8,
+   "step": "Export → ré-ingestion immuable — l'organisation rivale ne voit rien",
+   "ok": true,
+   "detail": "sha256 75033795b07f… identique, preuve content-addressed ev_1d598cd6112b identique dans le second tenant ; rival : refusée, listés : 0"
+  }
+ ],
+ "all_ok": true
+}
