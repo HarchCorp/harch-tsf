@@ -43,6 +43,7 @@ SCHEMAS = {
     "provenance-1.1": "provenance-1.1.0.schema.json",
     "cbom": "cbom-1.0.0.schema.json",
     "assessment": "assessment-1.0.0.schema.json",
+    "migration": "migration-1.0.0.schema.json",
     "component-registry": "component-registry.schema.json",
 }
 
@@ -86,6 +87,10 @@ REMOTE_MAP = {
         "dependency-1.1.0.schema.json",
     "https://harchsecurity.tech/schemas/tsf/cbom-1.0.0.json":
         "cbom-1.0.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/assessment-1.0.0.json":
+        "assessment-1.0.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/migration-1.0.0.json":
+        "migration-1.0.0.schema.json",
 }
 
 

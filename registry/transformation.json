@@ -304,20 +304,23 @@
   },
   {
    "id": "migration-architecture",
-   "name": "Migration architecture layer",
+   "name": "Multi-hop dependency intelligence engine (blast radius + explicit paths)",
    "layer": 5,
    "repo": "harch-tsf",
-   "maturity": "designed",
+   "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "Blueprint layer 5 defined: target-state, crypto-agility, sequencing, decision records",
-     "where": "file:docs/blueprint.md"
+     "claim": "multi-hop propagation (41 entries at >= 2 hops), explicit paths per hop (real CBOM relation + state + proof), chain state = weakest edge, one-hop preserves the 79, immutability + tenant isolation",
+     "where": "cmd:python3 qa/chantier80/demo-migration.py",
+     "expect": "8/8"
     }
    ],
    "limits": [
-    "Nothing implemented"
+    "Bounded to fixtures + the laboratory dataset — no real enterprise architecture proven (founder's reserve, conserved)",
+    "Depth-bounded walk (default 4) and per-pair path cap — both declared in the document, truncated paths counted",
+    "The propagation reads the CBOM relations, it discovers nothing: an absent path is never proof of an absent dependency (blind spots inherited)"
    ],
-   "owner_chantier": 78
+   "owner_chantier": 80
   },
   {
    "id": "migration-orchestration",
@@ -672,6 +675,43 @@
     "Impact propagation is one-hop; multi-hop blast radius is chantier 80+"
    ],
    "owner_chantier": 79
+  },
+  {
+   "id": "migration-contract",
+   "name": "Migration intelligence contract (the six anti-confusion walls)",
+   "layer": 5,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "migration-1.0.0: hop conditionals (confirmed => evidence_ref, inferred => basis), scenario status ['drafted'], work-package status enum with the decided_by conditional, scenario uncertainties minItems 1 — the confusions are contract-level refusals",
+     "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'example_validates or evidence_is_invalid or basis_is_invalid or not_drafted or decided_by or outside_enum'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Contract + gates; library-level — no HTTP API (83), no site exposure (85)"
+   ],
+   "owner_chantier": 80
+  },
+  {
+   "id": "migration-foundations",
+   "name": "Migration foundations (scenarios + work packages + the human decision passage)",
+   "layer": 5,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "one drafted scenario per source (priorities inherited, inherited uncertainties REQUIRED), one proposed package per scenario (published-class targets, confirmed scope separate), approval ONLY via the human passage, triple verbatim limit inheritance",
+     "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'scenarios or work_packages or human_passage or limitations_inherit or promoted or fabricated or migrates_to or emptied'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Foundations only: nothing is run, scheduled or delivered here — orchestration is chantier 81",
+    "Proposed targets stay at the published-class level (no algorithm version, parameter set or library pin)"
+   ],
+   "owner_chantier": 80
   }
  ]
 }

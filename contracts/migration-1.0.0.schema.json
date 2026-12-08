@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/migration-1.0.0.json",
+  "title": "TSF Migration Intelligence contract v1.0.0 (chantier 80)",
+  "description": "The Multi-hop Dependency Intelligence & Migration Foundations layer (ADR-T011). The founder's rule, made executable: the 80 demonstrates that Harch understands the CONSEQUENCES of a cryptographic transformation on a whole architecture — multi-hop propagation, dependency paths with their proofs and states, impact propagation without ever turning inferences into certitudes, migration constraints derived from observed facts, and migration FOUNDATIONS (scenarios and work packages) that are NEVER claimed to be run. Six machine-enforced anti-confusion walls: a chain carrying an uncertain relation stays explicitly uncertain (path state = weakest edge, impact confirmed only via an entirely-confirmed chain); the propagation READS the CBOM relations and fabricates none (every hop cites a real relation id with its state and proof); a scenario / work package is never a performed migration (statuses 'drafted'/'proposed' at birth, no execution vocabulary, no migrates-to ever, human passage required for any approval); the limitations inherit the CBOM blind spots AND the Assessment method limits verbatim plus the engine's own; the 80 never contradicts the 79 (one-hop impacts coincide with the consumed assessment's impacts); a scenario with an uncertain blast radius declares its inherited uncertainties.",
+  "type": "object",
+  "required": ["id", "engagement_id", "assessment_id", "cbom_id", "generated_at", "engine", "max_depth", "propagation", "paths", "constraints", "scenarios", "work_packages", "report", "quality"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^mig_[a-z0-9]{10}$", "description": "Content-independent identity issued by the migration-intelligence engine."},
+    "engagement_id": {"type": "string", "pattern": "^eng_[a-z0-9_]{4,64}$"},
+    "assessment_id": {"type": "string", "pattern": "^asm_[a-z0-9]{10}$", "description": "The CONSUMED assessment — the layer is stratified: discovery 77 → CBOM 78 → assessment 79 → migration intelligence 80; it inherits, it never re-observes."},
+    "cbom_id": {"type": "string", "pattern": "^cbom_[a-z0-9]{10}$", "description": "The CBOM backing the consumed assessment (the relation graph the propagation reads)."},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "engine": {"type": "string", "maxLength": 64, "description": "Producer identity, e.g. migration-intelligence-1.0.0 — the reproducibility pin (the versioned constraint map and proposed-replacement classes are part of it)."},
+    "max_depth": {"type": "integer", "minimum": 1, "maximum": 8, "description": "The propagation depth bound — impacts beyond it are NOT seen and the bound is declared (a declared limit, never an implicit one)."},
+    "propagation": {
+      "type": "object",
+      "required": ["sources", "blast_radius"],
+      "additionalProperties": false,
+      "description": "Livrables 1+3 — the multi-hop blast radius of each exposed source. The impact state derives from the chain states: confirmed ONLY if an entirely-confirmed path exists; otherwise potential. An inference never becomes a certitude by accumulation.",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "description": "The propagation sources: the exposed assets of the consumed assessment (quantum-exposed / legacy-deprecated / unclassified classes — the 79's own propagation roots).",
+          "items": {
+            "type": "object",
+            "required": ["asset_id", "exposure_class"],
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": {"type": "string", "maxLength": 200},
+              "exposure_class": {"type": "string", "enum": ["quantum-exposed", "legacy-deprecated", "unclassified"]}
+            }
+          }
+        },
+        "blast_radius": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_asset_id", "impacted_id", "state", "min_depth", "via_paths"],
+            "additionalProperties": false,
+            "properties": {
+              "source_asset_id": {"type": "string", "maxLength": 200},
+              "impacted_id": {"type": "string", "maxLength": 200},
+              "state": {"type": "string", "enum": ["confirmed", "potential"], "description": "confirmed ONLY if an entirely-confirmed path reaches the impacted asset; otherwise potential. A promoted state is REFUSED by the record gate."},
+              "min_depth": {"type": "integer", "minimum": 1, "description": "The shortest path length (hops) reaching the impacted asset."},
+              "via_paths": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 128}, "description": "The path ids reaching it (bounded per pair, truncated paths counted in quality)."}
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "type": "array",
+      "description": "Livrable 2 — every dependency path is EXPLICIT: each hop cites ITS real CBOM relation (id, endpoints, state, proof or basis). The path state is the weakest edge's state: confirmed only when every hop is confirmed; a chain carrying an inferred relation stays explicitly uncertain (inferred_hops ≥ 1).",
+      "items": {
+        "type": "object",
+        "required": ["id", "source_asset_id", "reached_id", "depth", "state", "inferred_hops", "hops"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^path_[a-z0-9]{10}$"},
+          "source_asset_id": {"type": "string", "maxLength": 200},
+          "reached_id": {"type": "string", "maxLength": 200},
+          "depth": {"type": "integer", "minimum": 1},
+          "state": {"type": "string", "enum": ["confirmed", "potential"], "description": "The weakest-edge state of the chain — a path with an inferred hop is NEVER confirmed."},
+          "inferred_hops": {"type": "integer", "minimum": 0, "description": "The count of inferred hops — 0 iff state confirmed."},
+          "hops": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["relation_id", "from", "to", "state"],
+              "additionalProperties": false,
+              "properties": {
+                "relation_id": {"type": "string", "maxLength": 128, "description": "A REAL relation of the consumed CBOM — the propagation reads the graph, it never writes an edge. A fabricated hop is REFUSED."},
+                "from": {"type": "string", "maxLength": 200},
+                "to": {"type": "string", "maxLength": 200},
+                "state": {"type": "string", "enum": ["confirmed", "inferred"]},
+                "evidence_ref": {"type": "string", "maxLength": 256, "description": "REQUIRED when the hop state is confirmed: the relation's evidence_ref, carried at the back."},
+                "basis": {"type": "string", "maxLength": 512, "description": "REQUIRED when the hop state is inferred: the relation's derivation basis."}
+              },
+              "allOf": [
+                {"if": {"properties": {"state": {"const": "confirmed"}}, "required": ["state"]}, "then": {"required": ["evidence_ref"]}},
+                {"if": {"properties": {"state": {"const": "inferred"}}, "required": ["state"]}, "then": {"required": ["basis"]}}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "description": "Livrable 4 — technical migration constraints and incompatibilities, each derived from an OBSERVED fact (never invented) with its basis cited.",
+      "items": {
+        "type": "object",
+        "required": ["id", "code", "detail", "observed", "basis"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^c_[a-z0-9]{10}$"},
+          "code": {"type": "string", "enum": ["c-exposure-requires-replacement", "c-key-below-published-minimum", "c-internals-unknown-no-compatibility-claim", "c-confirmed-coordination-breadth", "c-uncertain-relation-in-blast-radius", "c-horizon-beyond-crqs-window", "c-standardization-pending", "c-dangling-references-estate", "c-unmapped-algorithms-estate", "c-existing-pqc-capacity", "c-not-assessable-dependents"]},
+          "detail": {"type": "string", "maxLength": 256},
+          "observed": {"type": "string", "maxLength": 128, "description": "The verbatim observed value the constraint leans on."},
+          "basis": {"type": "string", "maxLength": 256, "description": "The observed source (asset id / CBOM quality counter / assessment entry) — never invented."},
+          "scope_asset_id": {"type": "string", "maxLength": 200, "description": "The asset the constraint is scoped to; absent for estate-level constraints."}
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "description": "Livrable 5 (foundations) — one consequence analysis per exposed source: the blast radius it would propagate, the constraints it activates, the inherited uncertainties, and a PROPOSED target at the published-class level. A scenario is 'drafted' — never a performed migration.",
+      "items": {
+        "type": "object",
+        "required": ["id", "source_asset_id", "exposure_class", "status", "priority_basis", "blast_radius_summary", "constraints_activated", "inherited_uncertainties"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^scn_[a-z0-9]{10}$"},
+          "source_asset_id": {"type": "string", "maxLength": 200},
+          "exposure_class": {"type": "string", "enum": ["quantum-exposed", "legacy-deprecated", "unclassified"]},
+          "status": {"type": "string", "enum": ["drafted"], "description": "A scenario is a DRAFT consequence analysis — no other status exists at this layer."},
+          "priority_basis": {
+            "type": "object",
+            "required": ["score", "justification", "decision_status"],
+            "additionalProperties": false,
+            "description": "The priority of the consumed assessment, projected VERBATIM (the scenario inherits the 79's computation — it does not re-score).",
+            "properties": {
+              "score": {"type": "number", "minimum": 0, "maximum": 100},
+              "justification": {"type": "array", "items": {"type": "string", "maxLength": 64}},
+              "decision_status": {"type": "string", "enum": ["computed", "requires-human-validation", "validated"]}
+            }
+          },
+          "proposed_target": {
+            "type": "object",
+            "required": ["target_class", "basis", "proposal_status"],
+            "additionalProperties": false,
+            "description": "A PROPOSED replacement at the published-class level (versioned map) — a proposal is not a decision and a decision is not a performed migration. Absent for families with no published target (the scenario says investigate first).",
+            "properties": {
+              "target_class": {"type": "string", "maxLength": 128},
+              "basis": {"type": "string", "maxLength": 256, "description": "The published guidance the proposed class leans on."},
+              "proposal_status": {"type": "string", "enum": ["proposed"]}
+            }
+          },
+          "blast_radius_summary": {
+            "type": "object",
+            "required": ["confirmed", "potential", "max_depth_reached"],
+            "additionalProperties": false,
+            "properties": {
+              "confirmed": {"type": "integer", "minimum": 0},
+              "potential": {"type": "integer", "minimum": 0},
+              "max_depth_reached": {"type": "integer", "minimum": 0, "description": "0 = no impacted asset at all (an honest empty radius, never a hidden one)."}
+            }
+          },
+          "constraints_activated": {"type": "array", "items": {"type": "string", "maxLength": 128}, "description": "The constraint ids activated for this source (scope = the source or an asset of its blast radius)."},
+          "inherited_uncertainties": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 512}, "description": "The scenario inherits the CBOM blind spots and the assessment limits it is exposed to, plus its degraded chains — a scenario with an uncertain blast radius and no declared uncertainty is REFUSED."}
+        }
+      }
+    },
+    "work_packages": {
+      "type": "array",
+      "description": "Livrable 5 (foundations) — the proposed decomposition, one package per scenario, with proposed actions and their bases. 'proposed' at birth; 'approved'/'declined' exist ONLY through the human passage (request -> settle) — a doc arriving with an already-settled package is REFUSED at the record gate.",
+      "items": {
+        "type": "object",
+        "required": ["id", "scenario_id", "title", "scope_confirmed", "scope_uncertain", "proposed_actions", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^wp_[a-z0-9]{10}$"},
+          "scenario_id": {"type": "string", "pattern": "^scn_[a-z0-9]{10}$"},
+          "title": {"type": "string", "maxLength": 256},
+          "scope_confirmed": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 200}, "description": "The source plus its confirmed-impact assets — the transformation coordination scope."},
+          "scope_uncertain": {"type": "array", "items": {"type": "string", "maxLength": 200}, "description": "The potential-impact assets — kept SEPARATE from the confirmed scope, never merged."},
+          "proposed_actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["action", "target", "basis"],
+              "additionalProperties": false,
+              "properties": {
+                "action": {"type": "string", "enum": ["replace-crypto-family-target", "coordinate-confirmed-dependents", "verify-unknown-internals", "rotate-below-minimum-keys"]},
+                "target": {"type": "string", "maxLength": 256},
+                "basis": {"type": "string", "maxLength": 256}
+              }
+            }
+          },
+          "status": {"type": "string", "enum": ["proposed", "requires-human-decision", "approved", "declined"], "description": "ANTI-CONFUSION WALL — proposed at birth; approved/declined only through the human passage; nothing here means a migration was run."},
+          "requested_by": {"type": "string", "maxLength": 64, "description": "Who asked for the human decision (the requires-human-decision passage)."},
+          "decided_by": {"type": "string", "maxLength": 64, "description": "The human who settled the decision — REQUIRED for approved/declined; the engine itself can NEVER settle."}
+        },
+        "allOf": [
+          {"if": {"properties": {"status": {"const": "requires-human-decision"}}, "required": ["status"]}, "then": {"required": ["requested_by"]}},
+          {"if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]}, "then": {"required": ["decided_by"]}},
+          {"if": {"properties": {"status": {"const": "declined"}}, "required": ["status"]}, "then": {"required": ["decided_by"]}}
+        ]
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": ["conclusions", "evidence", "limitations", "uncertainties", "recommendations"],
+      "additionalProperties": false,
+      "description": "The five mandatory sections. limitations INHERIT the CBOM blind spots verbatim AND the assessment's five method limits verbatim PLUS the migration engine's own limits — the whole chain of what is not known.",
+      "properties": {
+        "conclusions": {"type": "array", "items": {"type": "string", "maxLength": 512}},
+        "evidence": {"type": "array", "items": {"type": "string", "maxLength": 256}},
+        "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 512}, "description": "CBOM blind spots (verbatim, cited) + assessment method limits (verbatim) + engine limits. An emptied inheritance is REFUSED."},
+        "uncertainties": {"type": "array", "items": {"type": "string", "maxLength": 512}},
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["what", "why", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "what": {"type": "string", "maxLength": 256},
+              "why": {"type": "string", "maxLength": 512},
+              "status": {"type": "string", "enum": ["recommended"], "description": "A recommendation is 'recommended' — foundations, never a claim that anything was migrated."}
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["counts", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "counts": {"type": "object", "required": ["sources", "blast_radius_entries", "blast_radius_by_state", "multi_hop_entries", "paths", "paths_by_state", "paths_truncated", "constraints", "scenarios", "work_packages", "work_packages_by_status", "recommendations"], "additionalProperties": false, "properties": {"sources": {"type": "integer", "minimum": 0}, "blast_radius_entries": {"type": "integer", "minimum": 0}, "blast_radius_by_state": {"type": "object"}, "multi_hop_entries": {"type": "integer", "minimum": 0, "description": "Entries reached at min_depth ≥ 2 — the multi-hop frontier beyond the 79's one-hop."}, "paths": {"type": "integer", "minimum": 0}, "paths_by_state": {"type": "object"}, "paths_truncated": {"type": "integer", "minimum": 0, "description": "Paths dropped beyond the per-pair bound — counted, never hidden."}, "constraints": {"type": "integer", "minimum": 0}, "scenarios": {"type": "integer", "minimum": 0}, "work_packages": {"type": "integer", "minimum": 0}, "work_packages_by_status": {"type": "object"}, "recommendations": {"type": "integer", "minimum": 0}}},
+        "checks": {"type": "array", "items": {"type": "object", "required": ["check", "ok", "detail"], "additionalProperties": false, "properties": {"check": {"type": "string", "maxLength": 48}, "ok": {"type": "boolean"}, "detail": {"type": "string", "maxLength": 256}}}}
+      }
+    },
+    "notes": {"type": "string", "maxLength": 2048}
+  }
+}

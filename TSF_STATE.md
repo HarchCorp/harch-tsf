@@ -2,88 +2,83 @@
 
 ## Status
 
-Chantier 78 (Cryptographic Intelligence & CBOM) complete — the
-intelligence layer over the 77 discovery outputs is OPERATIONAL, with
-the founder's verdict made executable: a CBOM is NOT a JSON dump of
-detected algorithms. **111/111 pytest** (78 prior + 33 new
-test_cbom), **8/8 founder demonstration steps executed**
-(qa/chantier78/demo-cbom.py: estate built in the authorized perimeter,
-versioned normalization, relations with states, contract validation,
-inherited blind spots, three dishonest-CBOM refusals, export→re-ingest
-immutability, tenant isolation). **Registry: 31/31 components with
-executable proofs passing** (registry/verify.py --self; 32 components,
-+6 chantier 78).
+Chantier 80 (Multi-hop Dependency Intelligence & Migration
+Foundations) complete — the consequence layer over the 79 assessment
+is OPERATIONAL: the founder's verdict made executable (« passer de
+l'analyse d'actifs à la compréhension de l'architecture et des
+conséquences de sa transformation », with the rule « ne pas
+construire prématurément un moteur qui prétend planifier et exécuter
+toutes les migrations »). **177/177 pytest** (145 + 32 new
+test_migration), **8/8 founder demonstration steps executed**
+(qa/chantier80/demo-migration.py: reference estate built in the
+authorized perimeter, multi-hop propagation, explicit paths with
+proofs and states per hop, the degraded chain kept potential, observed
+constraints, foundations with the human passage, export→re-ingest
+immutability, tenant isolation). **Registry: 36 components, 36/36
+executable proofs passing** (verify.py; the placeholder
+migration-architecture was CONVERTED into the real engine component
++ migration-contract + migration-foundations).
 
-Delivered (see ADR-T009 and qa/chantier78/RAPPORT.md): contract
-cbom-1.0.0 (blind_spots REQUIRED and INHERITED from the consumed runs'
-coverage statements — a CBOM claiming no blind spot is INVALID;
-inferred relations REQUIRE a basis; confirmed REQUIRE evidence;
-functions are projections of real observations, each carrying its basis
-observation id); provenance-1.1.0 (source_type 'cbom-derivation' — a
-derived relation is a first-class source class, distinct from
-model-generated and from every discovery source); the builder
-tsf/cbom.py (versioned normalization map — unmapped names verbatim and
-COUNTED, never rewritten; engine edges carried VERBATIM (confirmed,
-evidence at the back); derived joins (import↔manifest by name,
-declared-path by exact equality) carried INFERRED with an explicit
-basis and confidence — NEVER presented as confirmed, whatever is
-attached; NO migrates-to ever emitted by 78; dangling references
-declared, never silent); nine executable quality gates at
-build/record/verify (invented identities, promoted derivations,
-stripped blind spots, count lies — all REFUSED); export → verify →
-re-ingest immutability (same content-addressed evidence id in any
-tenant).
+Delivered (see ADR-T011 and qa/chantier80/RAPPORT-80.md): contract
+migration-1.0.0 (hop conditionals — a confirmed hop carries the
+relation's evidence_ref, an inferred hop its derivation basis; path
+state = weakest edge, inferred_hops counted; blast-radius state
+confirmed ONLY via an entirely-confirmed path; scenario statuses
+['drafted'], work-package statuses with the decided_by conditional;
+inherited uncertainties REQUIRED per scenario); the engine
+tsf/migration.py (consumes the RECORDED assessment by id — 77→78→79→80
+stratified, it never re-observes; depth-bounded walk over the CBOM
+relations with the bound DECLARED, truncated paths COUNTED; every hop
+cites its real CBOM relation; the 79's one-hop impacts preserved —
+never contradicted); the six anti-confusion walls executable and
+REFUSING by execution (promoted chain with fabricated proof, fabricated
+hop, approved-without-passage, migrates-to present, emptied
+limitations, scenario-certain-with-uncertain-radius); observed
+migration constraints (69 on the reference estate — including the
+JOSE/PQC standardization incompatibility); migration foundations
+(37 drafted scenarios inheriting the 79 priorities verbatim + 37
+proposed work packages, published-class targets only, confirmed scope
+SEPARATE from uncertain scope) with the human decision passage
+(request → settle; the engine never settles its own); store migration
+12 (migrations table, tenant-scoped, assessment-indexed).
 
-Three root defects of the same engine-vocabulary class, MEASURED then
-fixed additively during the chantier: dependency-1.1.0 (the 2
-'issued_by' edges, the stored 'id' field, and the sys/#/algo endpoint
-vocabulary all failed dependency-1.0.0 silently); asset-1.2.0 (21/39
-stored graph-node assets failed the v1.1 id pattern; kind 'system' was
-outside the enum); store migration 10 (the evidence table's GLOBAL id
-key made same-bytes re-ingestion by a second tenant crash — a tenancy
-defect caught by the founder's axis #4; now composite (org_id, id)).
+Governance note (session 28): the announced-commit checker used the
+aggregated endpoint that returns verification: null on this account —
+the low-level /git/commits endpoint carries the true Verified (valid)
+answer; the instrument was fixed BEFORE execution (measure with an
+exact instrument).
 
-The founder's four 77-audit axes are executable walls of 78:
-perimeter realpath gate (symlink escapes and in-glob traversals
-refused BEFORE any byte is read — axis #1); the tricky FP/FN fixtures
-(two measured false negatives fixed in adapter-source-code-1.1.0 —
-case-insensitive literals, sha384 references — version bumped per the
-reproducibility rule — axis #2); run-identity-distinct-from-content
-tests (axis #3); the export/re-ingest round-trip (axis #4).
+Numbering tail: **81 Orchestration, 82 Governance/CI, 83 API, 84
+Integration, 85 Website, 86 Enterprise Validation.**
 
-The 74/77 baselines are preserved and still green: demo-74 8/8,
-demo-77 8/8, all suites pass (engine 104/104, cryptomap 44/44, kb
-10/10, sentinel 77/77), the site e2e wall re-passed 109/109 against
-the UNCHANGED production build served locally (the site was NOT
-touched — the founder's separation directive respected).
-
-Numbering tail: **79 Assessment/Sentinel, 80 Migration Architecture,
-81 Orchestration, 82 Governance, 83 Workspace, 84 Integration,
-85 Website, 86 Enterprise Validation.**
-
-Limits carried honestly in the registry (ADR-T009 §conséquences): no
-assessment/risk logic (79), no migration layer (80), no HTTP API (83),
-no UI, CBOM quality gates not yet in CI (82), coverage/CBOM not yet
-exposed to the public site (85). Python 3.12, stdlib +
-jsonschema/referencing.
+Limits carried honestly in the registry (ADR-T011 §conséquences): no
+orchestration/execution/scheduling of migrations (81), no
+implementation-level targets (algorithm version/parameters/library —
+class-level proposals only), no HTTP API (83), no UI, CBOM/assessment/
+migration quality gates not yet in CI (82), not yet exposed to the
+public site (85). Python 3.12, stdlib + jsonschema/referencing.
 
 ## What this repository is
 
 **Harch TSF (Transformation System Foundation)** — the contract AND
 data core of the Harch Quantum-Safe Transformation System (programme
-73–86): 17 active JSON Schema contracts (ADR-T001 wraps the frozen
-engine contracts; 77 added the discovery set; 78 adds cbom-1.0.0 +
-provenance-1.1.0 + dependency-1.1.0 + asset-1.2.0, all additive), the
-8-state observation ladder with anti-silent-promotion enforced by
-schema and store (ADR-T002), a versioned tenant-scoped SQLite store
-(ADR-T004/T005; migrations 1–10), engine ingestion with version gates
-and unsupported-field reporting, adapter ingestion with the three gates
-(ADR-T008), the CBOM intelligence layer with its quality gates
-(ADR-T009), the canonical KB sync (ADR-T006), and the operational
+73–86): 18 active JSON Schema contracts (ADR-T001 wraps the frozen
+engine contracts; 77 added the discovery set; 78 added the
+cbom-1.0.0/provenance-1.1.0/dependency-1.1.0/asset-1.2.0 set, all
+additive; 79 added assessment-1.0.0; 80 adds migration-1.0.0,
+additive), the 8-state observation ladder with anti-silent-promotion
+enforced by schema and store (ADR-T002), a versioned tenant-scoped
+SQLite store (ADR-T004/T005; migrations 1–12), engine ingestion with
+version gates and unsupported-field reporting, adapter ingestion with
+the three gates (ADR-T008), the CBOM intelligence layer with its
+quality gates (ADR-T009), the assessment layer with its five
+anti-confusion walls and the human passage (ADR-T010), the migration
+intelligence layer with its six walls and the human decision passage
+(ADR-T011), the canonical KB sync (ADR-T006), and the operational
 transformation registry (ADR-T007).
 
 ## Non-goals (still true)
 
-No assessment/scoring logic (chantier 79), no migration plans (80),
-no HTTP API (83), no UI (cryptomap stays the console), no site
+No migration orchestration or execution (chantier 81), no CI wiring
+(82), no HTTP API (83), no UI (cryptomap stays the console), no site
 changes. Python 3.12, stdlib + jsonschema/referencing.

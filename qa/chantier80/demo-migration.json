@@ -1,0 +1,87 @@
+{
+ "chantier": 80,
+ "generated_at": "2026-12-08T09:34:35Z",
+ "title": "Démonstration de référence — Multi-hop Dependency Intelligence & Migration Foundations",
+ "migration": {
+  "id": "mig_e2cc2d6a56",
+  "assessment_id": "asm_e91f47261b",
+  "cbom_id": "cbom_8909c1565d",
+  "counts": {
+   "sources": 37,
+   "blast_radius_entries": 59,
+   "blast_radius_by_state": {
+    "confirmed": 58,
+    "potential": 1
+   },
+   "multi_hop_entries": 41,
+   "paths": 173,
+   "paths_by_state": {
+    "confirmed": 172,
+    "potential": 1
+   },
+   "paths_truncated": 9,
+   "constraints": 69,
+   "scenarios": 37,
+   "work_packages": 37,
+   "work_packages_by_status": {
+    "proposed": 37
+   },
+   "recommendations": 4
+  },
+  "engine": "migration-intelligence-1.0.0",
+  "evidence_id": "ev_f2395ec66786",
+  "sha256": "3f922c5cc29da11c368a7c8f6a13a0203bb71928e4db1a0a3358ac41df906b47",
+  "bytes": 275087
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": "L'état de référence est construit (77 → 78 → 79 → 80)",
+   "ok": true,
+   "detail": "CBOM cbom_8909c1565d (87 actifs, 44 relations) → assessment asm_e91f47261b → migration mig_e2cc2d6a56 — la couche 80 consomme l'assessment ENREGISTRÉ, elle ne ré-observe rien"
+  },
+  {
+   "n": 2,
+   "step": "La propagation multi-sauts identifie les impacts indirects",
+   "ok": true,
+   "detail": "37 sources exposées propagées sur ≤ 4 sauts : 59 paires impactées (58 confirmées, 1 potentielles) dont 41 à ≥ 2 sauts — 41 paires que le one-hop du 79 ne voyait pas"
+  },
+  {
+   "n": 3,
+   "step": "Chaque chemin est expliqué — preuves et états à chaque saut",
+   "ok": true,
+   "detail": "173 chemins explicites (jusqu'à 4 sauts, 9 tronqués comptés) : chaque saut cite SA relation CBOM avec son état et sa preuve au dos — ex. path_0cc3809a08 : dep:baeb764a5273[confirmed] → dep:ea73b7e9cf2c[confirmed] → dep:88800c7aa303[confirmed] → dep:9c416677b7c0[confirmed]"
+  },
+  {
+   "n": 4,
+   "step": "Une chaîne avec relation inférée reste explicitement incertaine",
+   "ok": true,
+   "detail": "1 chemin dégradé (≥ 1 saut inféré) reste « potential » — l'état du chemin = l'état de son maillon le plus faible ; la tentative de promotion avec preuve fabriquée : migration mig_e2cc2d6a56 REFUSED by the anti-confusion gates: hops-carry-real-relations (5"
+  },
+  {
+   "n": 5,
+   "step": "Les contraintes techniques et incompatibilités portent leurs bases",
+   "ok": true,
+   "detail": "69 contraintes (67 par actif, 2 d'estate) — ex. c-confirmed-coordination-breadth observée « 4 confirmed in radius » ; capacité PQC existante déclarée ; incompatibilité de standardisation : 4 scénario(s) jwt-signature"
+  },
+  {
+   "n": 6,
+   "step": "Les scénarios et work packages sont des FONDATIONS",
+   "ok": true,
+   "detail": "37 scénarios « drafted » (chacun hérite priorité du 79, rayon, contraintes activées et incertitudes) + 37 packages « proposed » (cibles au niveau classe publiée, scope confirmé séparé du scope incertain) ; 33 avec cible proposée ; refus exécutés : work package « approved » d'office (mur c) → migration mig_e2cc2d6a56 REFUSED by the  ; migrates-to présent (mur c) → migration mig_e2cc2d6a56 REFUSED b"
+  },
+  {
+   "n": 7,
+   "step": "Le passage humain d'un work package — le moteur ne décide pas",
+   "ok": true,
+   "detail": "package wp_d92c942d50 : proposed → requires-human-decision (requested_by founder) → « approved » par Vitalcheffe — une approbation est une décision humaine, jamais une livraison ; le moteur migration-intelligence-1.0.0 qui tente de décider : REFUSÉ ; 3 versions en store"
+  },
+  {
+   "n": 8,
+   "step": "Export → ré-ingestion immuable — l'organisation rivale ne voit rien",
+   "ok": true,
+   "detail": "sha256 3f922c5cc29d… identique, preuve content-addressed ev_f2395ec66786 identique dans le second tenant ; rival : refusée, listés : 0"
+  }
+ ],
+ "all_ok": true
+}
