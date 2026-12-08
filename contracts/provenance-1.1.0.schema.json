@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/provenance-1.1.0.json",
+  "title": "TSF Provenance record (v1.1 — chantier 78)",
+  "description": "Additive extension of provenance-1.0.0: every v1.0-valid provenance remains valid. Chantier 78 adds the source_type 'cbom-derivation' — a relation or fact DERIVED by the CBOM builder from stored, provenance-carrying records (deterministic join rules, explicit basis, carried confidence). It is a first-class source class, deliberately distinct from 'model-generated' (no model involved) and from every discovery source (nothing was scanned): the CBOM layer knows it inferred, and says so.",
+  "type": "object",
+  "required": ["source_type", "source_ref", "method", "captured_at"],
+  "additionalProperties": false,
+  "properties": {
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "discovery-adapter", "engine-scan", "tls-handshake", "file-scan",
+        "source-code-analysis", "client-declared", "imported-inventory",
+        "vendor-evidence", "human-assertion", "model-generated", "lab-dataset",
+        "cbom-derivation"
+      ],
+      "description": "v1.1: + 'cbom-derivation' — the chantier 78 relation-derivation class. Distinguishable at read time from every discovery source AND from model-generated."
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_version": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "evidence_ref": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Required for state=confirmed consumers of this provenance."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Derivation confidence when applicable. Absent means not assessed."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1024
+    }
+  }
+}

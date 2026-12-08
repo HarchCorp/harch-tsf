@@ -13,9 +13,9 @@ Usage:
     python3 validator/tsfvalidate.py check <doc.json> <schema-name>
     python3 validator/tsfvalidate.py check-all examples/
 
-Schemas: asset (v1.0/v1.1), observation, dependency, provenance,
+Schemas: asset (v1.0/v1.1), observation, dependency, provenance (v1.0/v1.1),
          engagement, organization, evidence, discovery-run (v1.0/v1.1),
-         discovery-adapter, coverage-statement, component-registry.
+         discovery-adapter, coverage-statement, cbom, component-registry.
 """
 import json
 import os
@@ -27,8 +27,10 @@ CONTRACTS = os.path.join(os.path.dirname(HERE), "contracts")
 SCHEMAS = {
     "asset": "asset.schema.json",
     "asset-1.1": "asset-1.1.0.schema.json",
+    "asset-1.2": "asset-1.2.0.schema.json",
     "observation": "observation.schema.json",
     "dependency": "dependency.schema.json",
+    "dependency-1.1": "dependency-1.1.0.schema.json",
     "provenance": "provenance.schema.json",
     "engagement": "engagement.schema.json",
     "engagement-1.0": "engagement-1.0.0.schema.json",
@@ -38,6 +40,8 @@ SCHEMAS = {
     "discovery-run-1.1": "discovery-run-1.1.0.schema.json",
     "discovery-adapter": "discovery-adapter-1.0.0.schema.json",
     "coverage-statement": "coverage-statement-1.0.0.schema.json",
+    "provenance-1.1": "provenance-1.1.0.schema.json",
+    "cbom": "cbom-1.0.0.schema.json",
     "component-registry": "component-registry.schema.json",
 }
 
@@ -67,12 +71,20 @@ REMOTE_MAP = {
         "discovery-run.schema.json",
     "https://harchsecurity.tech/schemas/tsf/asset-1.1.0.json":
         "asset-1.1.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/asset-1.2.0.json":
+        "asset-1.2.0.schema.json",
     "https://harchsecurity.tech/schemas/tsf/discovery-run-1.1.0.json":
         "discovery-run-1.1.0.schema.json",
     "https://harchsecurity.tech/schemas/tsf/discovery-adapter-1.0.0.json":
         "discovery-adapter-1.0.0.schema.json",
     "https://harchsecurity.tech/schemas/tsf/coverage-statement-1.0.0.json":
         "coverage-statement-1.0.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/provenance-1.1.0.json":
+        "provenance-1.1.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/dependency-1.1.0.json":
+        "dependency-1.1.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/cbom-1.0.0.json":
+        "cbom-1.0.0.schema.json",
 }
 
 

@@ -90,7 +90,7 @@ PY_CODE_DETECTORS = [
     (re.compile(r"\bhashlib\.(sha3_\d+|shake_\d+|blake2[bs])\s*\("), "sha3",
      "hash", 1.0, {"value": 1}),
     (re.compile(r"\bhmac\.new\s*\("), "hmac", "mac", 1.0, {}),
-    (re.compile(r"\bhashlib\.(?:sha256|sha512)\b(?!\s*\()"), "sha2",
+    (re.compile(r"\bhashlib\.(?:sha256|sha384|sha512)\b(?!\s*\()"), "sha2",
      "hash-reference", 0.8, {}),
     (re.compile(r"\bAES\.new\s*\(\s*['\"]AES-(\d+)(-\w+)?['\"]"), "aes",
      "cipher", 0.95, {"value": 0}),
@@ -168,20 +168,24 @@ GO_MODULE_ALGOS = {
 
 # String-literal configuration values (config-literal context, 0.7):
 # JWT algorithm ids, cipher suite ids, protocol literals, named hashes.
+# Chantier 78 (founder audit axis #2): compiled re.IGNORECASE — a
+# declared value is written 'MD5' as often as 'md5'; case was a measured
+# false-negative class. Matching stays string-context only (bare
+# identifiers in code are not findings — unchanged).
 LITERAL_DETECTORS = [
-    (re.compile(r"\b(HS|RS|ES|PS)(256|384|512)\b"), None, "jwt-alg", 0.7,
+    (re.compile(r"\b(HS|RS|ES|PS)(256|384|512)\b", re.I), None, "jwt-alg", 0.7,
      {"_algorithm": 0, "value": 0}),
-    (re.compile(r"\bAES-(\d+)-([A-Z]+)\b"), "aes", "cipher-id", 0.7,
+    (re.compile(r"\bAES-(\d+)-([A-Z]+)\b", re.I), "aes", "cipher-id", 0.7,
      {"value": 0}),
-    (re.compile(r"\b(3DES|DES-EDE3|TRIPLE-?DES)\b"), "3des",
+    (re.compile(r"\b(3DES|DES-EDE3|TRIPLE-?DES)\b", re.I), "3des",
      "cipher-id", 0.7, {}),
-    (re.compile(r"\bTLSv?1\.([0-3])\b"), "tls", "protocol", 0.7,
+    (re.compile(r"\bTLSv?1\.([0-3])\b", re.I), "tls", "protocol", 0.7,
      {"value": 0}),
-    (re.compile(r"\bChaCha20[- ]Poly1305\b"), "chacha20", "cipher-id",
+    (re.compile(r"\bChaCha20[- ]Poly1305\b", re.I), "chacha20", "cipher-id",
      0.7, {}),
-    (re.compile(r"\b(sha-?1|md5)\b(?![\w-])"), None, "legacy-hash-id",
+    (re.compile(r"\b(sha-?1|md5)\b(?![\w-])", re.I), None, "legacy-hash-id",
      0.7, {"_algorithm": 1}),
-    (re.compile(r"\b(sha-?256|sha-?384|sha-?512)\b"), "sha2",
+    (re.compile(r"\b(sha-?256|sha-?384|sha-?512)\b", re.I), "sha2",
      "hash-id", 0.7, {}),
 ]
 
@@ -235,7 +239,12 @@ def _norm_algo(raw):
 class SourceCodeAdapter(AdapterBase):
     ID = "adapter-source-code"
     KIND = "source-code"
-    VERSION = "adapter-source-code-1.0.0"
+    VERSION = "adapter-source-code-1.1.0"
+    # 1.1.0 (chantier 78, founder audit axis #2 — measured fixes on the
+    # tricky fixtures): literal detectors now match case-insensitively
+    # ('MD5' as a declared value was missed), and hashlib.sha384 as a
+    # reference (no call) joins sha256/sha512 in the reference detector.
+    # Results changed => version changed (the reproducibility rule).
     FORMATS = tuple(".%s" % e for e in
                     ("py pyw js mjs cjs ts tsx jsx java go".split()))
     LANGUAGES = ("python", "javascript", "typescript", "java", "go")

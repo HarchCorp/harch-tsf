@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/cbom-1.0.0.json",
+  "title": "TSF CBOM (v1.0 — chantier 78, Cryptographic Intelligence)",
+  "description": "The Cryptographic Bill of Materials the founder demanded: NOT a JSON dump of detected algorithms. Every asset entry preserves identity and type, algorithm AND its real function class (family), source and proofs, confidence and validation status, and the discovery version that produced it. Every relation carries the state ladder — an inferred relation is never presented as a confirmed one (basis REQUIRED when inferred; evidence REQUIRED when confirmed). The document-level blind_spots are INHERITED from the coverage statements of the runs consumed: a CBOM claiming no blind spot is INVALID (the chantier 77 adapter rule, applied to the intelligence layer). Dangling references are declared in quality, never silent.",
+  "type": "object",
+  "required": ["id", "engagement_id", "generated_at", "builder", "sources", "assets", "relations", "blind_spots", "quality"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cbom_[a-z0-9]{6,24}$",
+      "description": "Deterministic: derived from (engagement, consumed runs, covered asset identities) — same discovery state, same id; evolution bumps the store version, never rewrites."
+    },
+    "engagement_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "builder": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Producer identity, e.g. cbom-builder-1.0.0 — the reproducibility pin of the intelligence layer."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The discovery runs this CBOM was built from — the discovery versions, verbatim from the run records.",
+      "items": {
+        "type": "object",
+        "required": ["run_id", "kind", "version"],
+        "additionalProperties": false,
+        "properties": {
+          "run_id": { "type": "string", "pattern": "^run_[a-z0-9]{6,24}$" },
+          "kind": {
+            "type": "string",
+            "enum": ["engine-scan", "engine-tls", "adapter", "import", "manual-entry"]
+          },
+          "version": { "type": "string", "maxLength": 64 },
+          "adapter_id": { "type": "string", "maxLength": 64 },
+          "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{16,128}$" },
+          "engine_commit": { "type": "string", "maxLength": 40 },
+          "coverage_id": { "type": "string", "maxLength": 32 }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "description": "One entry per cryptographic asset covered by the consumed runs.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "environment", "functions", "validation", "provenance"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^(asset|algo|sys):[a-zA-Z0-9._:/#-]{2,200}$" },
+          "kind": { "type": "string", "maxLength": 64 },
+          "environment": {
+            "type": "string",
+            "enum": ["production", "staging", "lab", "declared-unknown"]
+          },
+          "location": { "type": "string", "maxLength": 512 },
+          "algorithm": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Canonical name from the versioned normalization map (cbom-builder-1.0.0); verbatim raw name kept in algorithm_raw when it differed."
+          },
+          "algorithm_raw": { "type": "string", "maxLength": 64 },
+          "family": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The real FUNCTION class of the algorithm (hash, signature, encryption, mac, key-exchange, protocol, library...) — from the versioned map; 'unclassified' when the map does not know it (counted in quality, never guessed)."
+          },
+          "key_size": { "type": "integer", "minimum": 64, "maximum": 16384 },
+          "curve": { "type": "string", "maxLength": 32 },
+          "lifecycle": {
+            "type": "string",
+            "enum": ["active", "planned", "deprecated", "retired", "unknown"]
+          },
+          "owner": { "type": "string", "maxLength": 128 },
+          "business_criticality": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "confidentiality_horizon": { "type": "integer" },
+          "first_seen": { "type": "string", "format": "date-time" },
+          "last_seen": { "type": "string", "format": "date-time" },
+          "functions": {
+            "type": "array",
+            "maxItems": 64,
+            "description": "The observed functions — a faithful projection of the asset's observations (predicate, value, state, confidence, basis observation id). Never invented: an unobserved function does not appear.",
+            "items": {
+              "type": "object",
+              "required": ["label", "state"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "maxLength": 64 },
+                "value": {
+                  "description": "The asserted value carried by the underlying observation."
+                },
+                "state": {
+                  "type": "string",
+                  "enum": ["confirmed", "declared", "inferred", "unknown", "invalidated", "requires-human-validation", "simulated", "illustrative"]
+                },
+                "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+                "basis": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "description": "The observation id this function projects — the proof pointer."
+                }
+              }
+            }
+          },
+          "validation": {
+            "type": "object",
+            "required": ["observations"],
+            "additionalProperties": false,
+            "properties": {
+              "observations": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Total observations projected into functions — 0 means the asset is known to exist and nothing else."
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["confirmed", "declared", "inferred", "unknown", "invalidated", "requires-human-validation", "simulated", "illustrative"]
+                },
+                "description": "Distinct states present across the asset's observations — the honest validation status."
+              },
+              "confidence_min": { "type": "number", "minimum": 0, "maximum": 1 },
+              "confidence_max": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "required": ["source_types", "source_runs", "evidence_refs"],
+            "additionalProperties": false,
+            "properties": {
+              "source_types": {
+                "type": "array",
+                "items": { "type": "string", "maxLength": 64 },
+                "description": "Distinct provenance source_types of the asset's observations. Empty = unprovenanced asset — MUST be counted in quality.counts.assets_without_provenance."
+              },
+              "source_runs": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^run_[a-z0-9]{6,24}$" }
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": { "type": "string", "maxLength": 512 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "description": "Edges between covered assets. Engine graph edges pass verbatim (state confirmed, evidence at the back); derived joins carry state inferred + REQUIRED basis — never presented as confirmed.",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "type", "state", "provenance"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^dep[:_][a-z0-9]{6,24}$" },
+          "from": { "type": "string", "pattern": "^(asset|algo|sys):[a-zA-Z0-9._:/#-]{1,200}$" },
+          "to": { "type": "string", "pattern": "^(asset|algo|sys):[a-zA-Z0-9._:/#-]{1,200}$" },
+          "type": {
+            "type": "string",
+            "enum": ["uses_algorithm", "serves", "key_match", "chains", "issued_by", "protects", "depends-on", "migrates-to"],
+            "description": "The frozen engine graph vocabulary VERBATIM (incl. issued_by — the dependency-1.1.0 root-cause fix) plus TSF extensions. 'migrates-to' is reserved to the migration layer: the chantier 78 builder NEVER emits it."
+          },
+          "state": {
+            "type": "string",
+            "enum": ["confirmed", "declared", "inferred", "unknown", "invalidated", "requires-human-validation", "simulated", "illustrative"]
+          },
+          "basis": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "REQUIRED when state=inferred: the explicit derivation basis (what was joined, on which values, from which records)."
+          },
+          "provenance": {
+            "$ref": "https://harchsecurity.tech/schemas/tsf/provenance-1.1.0.json"
+          },
+          "notes": { "type": "string", "maxLength": 1024 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "state": { "const": "confirmed" } } },
+            "then": { "properties": { "provenance": { "required": ["evidence_ref"] } } }
+          },
+          {
+            "if": { "properties": { "state": { "const": "inferred" } } },
+            "then": { "required": ["basis"] }
+          }
+        ]
+      }
+    },
+    "blind_spots": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Inherited from the coverage statements of the consumed runs (each adapter's does_not_see, run-specific skips) plus the builder's own declared limits. A CBOM claiming no blind spot is INVALID — the chantier 77 rule extended to the intelligence layer.",
+      "items": {
+        "type": "object",
+        "required": ["limitation", "detail", "origin"],
+        "additionalProperties": false,
+        "properties": {
+          "limitation": { "type": "string", "maxLength": 64 },
+          "detail": { "type": "string", "maxLength": 512 },
+          "origin": { "type": "string", "maxLength": 64 }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["counts", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "type": "object",
+          "required": ["assets", "relations", "relations_by_state", "functions", "unmapped_algorithms", "assets_without_provenance", "dangling_references", "blind_spots", "skipped_files"],
+          "additionalProperties": false,
+          "properties": {
+            "assets": { "type": "integer", "minimum": 0 },
+            "relations": { "type": "integer", "minimum": 0 },
+            "relations_by_state": { "type": "object" },
+            "functions": { "type": "integer", "minimum": 0 },
+            "unmapped_algorithms": { "type": "integer", "minimum": 0 },
+            "assets_without_provenance": { "type": "integer", "minimum": 0 },
+            "dangling_references": { "type": "integer", "minimum": 0 },
+            "blind_spots": { "type": "integer", "minimum": 1 },
+            "skipped_files": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The quality gates EXECUTED at build/record time — a maturity claim without a passing check is not credible.",
+          "items": {
+            "type": "object",
+            "required": ["check", "ok", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "check": { "type": "string", "maxLength": 64 },
+              "ok": { "type": "boolean" },
+              "detail": { "type": "string", "maxLength": 256 }
+            }
+          }
+        },
+        "dangling_references": {
+          "type": "array",
+          "description": "Declared references in covered sources that the discovery did NOT resolve to a known asset — declared, never silent.",
+          "items": {
+            "type": "object",
+            "required": ["endpoint", "declared_by"],
+            "additionalProperties": false,
+            "properties": {
+              "endpoint": { "type": "string", "maxLength": 256 },
+              "declared_by": { "type": "string", "maxLength": 256 },
+              "note": { "type": "string", "maxLength": 256 }
+            }
+          }
+        },
+        "unmapped_algorithms": {
+          "type": "array",
+          "description": "Raw algorithm names the normalization map does not know — kept verbatim in asset entries, reported here, never guessed.",
+          "items": { "type": "string", "maxLength": 64 }
+        }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 2048 }
+  }
+}

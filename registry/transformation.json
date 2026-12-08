@@ -55,7 +55,7 @@
    "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "adapter-source-code-1.0.0: contextual analysis (comment/string/code classification, import tracking, key-size extraction, per-finding confidence) on real fixtures — mentions in comments are never usage findings",
+     "claim": "adapter-source-code-1.1.0 (78 FP/FN fixes, version bumped): contextual analysis (comment/string/code classification, import tracking, key-size extraction, per-finding confidence) on real fixtures; comment mentions are never usage findings",
      "where": "cmd:cd /home/z/my-project/ecosystem/harch-tsf && python3 -m pytest tests/test_discovery.py -q -k source_code",
      "expect": "passed"
     },
@@ -525,6 +525,116 @@
     "Proofs run on demand, not yet in CI (chantier 82 wires CI)"
    ],
    "owner_chantier": 82
+  },
+  {
+   "id": "cbom-contract",
+   "name": "CBOM contract + the measured vocabulary root-cause fixes",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "cbom-1.0.0: blind spots REQUIRED (no blind spot = INVALID CBOM), inferred relations need a basis, confirmed need evidence; provenance-1.1.0 (cbom-derivation); dependency-1.1.0 + asset-1.2.0 close the measured engine-vocabulary gaps",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'example_validates or blind_spots_is_invalid or without_basis or without_evidence or closes_measured or provenance_v11'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Contract + gates; the CBOM layer is library-level — no HTTP API (83), no site exposure (85)"
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "cbom-builder",
+   "name": "CBOM builder (normalization + relations + inherited blind spots)",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Builds the CBOM from consumed runs: canonical algorithms + family (versioned map, unmapped counted), functions projected from real observations, engine edges verbatim, derived joins inferred with a basis, blind spots inherited from coverage statements",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'build_cbom_full or states_and_functions or inherited or dangling or library_to_algorithm or carried_verbatim or canonical_map or unmapped_verbatim'",
+     "expect": "passed"
+    },
+    {
+     "claim": "The founder's 8-step CBOM demonstration passes 8/8 by execution",
+     "where": "cmd:python3 qa/chantier78/demo-cbom.py",
+     "expect": "8/8"
+    }
+   ],
+   "limits": [
+    "Derived relations are name-based joins with declared limits; no risk scoring (79); no migrates-to ever emitted by 78"
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "cbom-quality-gates",
+   "name": "CBOM quality gates (executable data quality)",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Invented identities, inferred-promoted-to-confirmed (even with a fabricated evidence_ref), stripped blind spots and count lies are all REFUSED at record/verify time",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'refuses'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Gates run at build/record/verify; they do not yet run in CI (chantier 82)"
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "cbom-roundtrip",
+   "name": "CBOM export / re-ingestion immutability + tenancy",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Founder axis #4: export -> verify -> re-ingest in a SECOND tenant lands the SAME content-addressed evidence id; the contract revalidates; the document survives verbatim; a rival tenant sees nothing (store migration 10 makes evidence tenant-scoped)",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'roundtrip or tenant_isolation or versioned_and_deterministic'",
+     "expect": "passed"
+    }
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "perimeter-hardening",
+   "name": "Authorized perimeter realpath gate (founder axis #1)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Symlink escapes (a link inside the granted scope pointing outside), traversal inside a matching glob, and absolute outside paths are refused BEFORE any byte is read; benign in-scope symlinks and relative forms still pass",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k perimeter",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Library-level gate; hardening for future network sources is chantier 79+"
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "fpfn-source-code",
+   "name": "Source-code adapter FP/FN wall (founder axis #2, adapter 1.1.0)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "The tricky fixtures assert per line: comment mentions never findings, bare identifiers never findings, real usages always found; two measured false negatives fixed in adapter-source-code-1.1.0 (case-insensitive literals, sha384 references)",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'fpfn or same_inputs_same_findings or version_pinned'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "python/javascript/typescript/java/go only; the fixture wall is bounded — real client codebases will exercise unknown cases"
+   ],
+   "owner_chantier": 78
   }
  ]
 }

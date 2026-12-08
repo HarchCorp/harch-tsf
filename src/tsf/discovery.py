@@ -138,7 +138,15 @@ def check_perimeter(paths, engagement, root=None):
     path form and its repo-root-relative form (scope entries are
     conventionally repo-relative: 'qa/.../fixtures/*'). An ungranted
     path is refused BEFORE any byte is read. Also refuses an ungranted
-    engagement."""
+    engagement.
+
+    Chantier 78 hardening (founder audit axis #1): matching the path
+    STRING is not enough — a symlink INSIDE the granted scope can point
+    outside it, and an in-pattern '..' traversal ('scope/*' globs match
+    slashes) can name a file outside the perimeter. The fully resolved
+    path (os.path.realpath — all links followed, traversal normalized)
+    must ALSO match the granted scope, still BEFORE any byte is read.
+    """
     auth = engagement.get("authorization") or {}
     if not auth.get("granted", False):
         raise DiscoveryError(
@@ -161,13 +169,26 @@ def check_perimeter(paths, engagement, root=None):
             pass
         return cands
 
-    outside = [p for p in paths if not any(
-        fnmatch.fnmatch(c, s) or c == s
-        for s in scope for c in candidates(p))]
+    def in_scope(p):
+        return any(fnmatch.fnmatch(c, s) or c == s
+                   for s in scope for c in candidates(p))
+
+    outside = [p for p in paths if not in_scope(p)]
     if outside:
         raise DiscoveryError(
             "%d input(s) outside the authorized perimeter: %s (scope: %s)"
             % (len(outside), outside[:3], scope[:3]))
+    # realpath escape gate — BEFORE reading a single byte
+    escapes = []
+    for p in paths:
+        real = os.path.realpath(p)
+        if real != p and not in_scope(real):
+            escapes.append((p, real))
+    if escapes:
+        raise DiscoveryError(
+            "%d input(s) resolve OUTSIDE the authorized perimeter "
+            "(symlink/traversal escape): %s -> %s (scope: %s)"
+            % (len(escapes), escapes[0][0], escapes[0][1], scope[:2]))
     return True
 
 
@@ -296,7 +317,7 @@ def ingest_adapter_findings(findings, run_meta, session,
             doc["key_size"] = min(key_sizes)  # conservative: smallest
         if curves:
             doc["curve"] = str(curves[0])[:32]
-        _validate(doc, "asset-1.1.0.schema.json", "adapter asset")
+        _validate(doc, "asset-1.2.0.schema.json", "adapter asset")
         for o in obs:
             _validate(o, "observation.schema.json", "adapter observation")
         session.upsert("asset", doc)

@@ -1,34 +1,34 @@
 {
  "chantier": 77,
- "generated_at": "2026-12-07T23:35:14Z",
+ "generated_at": "2026-12-08T00:28:23Z",
  "title": "Démonstration de référence — Discovery Infrastructure",
  "adapters": {
   "source-code": {
-   "run_id": "run_159f133787",
-   "findings": 20,
+   "run_id": "run_5f88ee1f51",
+   "findings": 22,
    "fingerprint": "0120e4b9020642ecec761c5314bf1b29ed7d73a1e7da7316848838e317adf892",
-   "coverage_id": "cov_bb67e5d619",
-   "result_sha256": "d3fe3462e3533022819f35b4777f9036fd11d2ed8347f9faffff4007871f02e6"
+   "coverage_id": "cov_d5bbcdd310",
+   "result_sha256": "6c2e112affe1d0525eeb47bebef4d0e347579caf38f85adf9115cc19795d5463"
   },
   "tls-config": {
-   "run_id": "run_3c13be0d37",
+   "run_id": "run_24ac616061",
    "findings": 7,
    "fingerprint": "9f0fba5d476fa72f43f49e677d535b9bea64bd63c41c29590b7ac68438071956",
-   "coverage_id": "cov_c20ecd4b42",
+   "coverage_id": "cov_5db6eb920f",
    "result_sha256": "d0cde4b6ae078de4e60fcfd688509940157cb79f3746669185192706538442ba"
   },
   "ssh-config": {
-   "run_id": "run_b5c6896ecd",
+   "run_id": "run_4a1b08b811",
    "findings": 19,
    "fingerprint": "a1acebbe05094eb9de9710d293ba70701271c45883bfe3909e06bbce009b67fd",
-   "coverage_id": "cov_58dcb84f26",
+   "coverage_id": "cov_d50b1f7851",
    "result_sha256": "5acb9d8890d90f8f4f638efea9e0ee586e093515fe4fd67c4f127b6abc4a81cd"
   },
   "lockfiles": {
-   "run_id": "run_e429baf914",
+   "run_id": "run_6769d482c6",
    "findings": 8,
    "fingerprint": "8f0b0ada6cdc607e2c344687248ab1430bcb1e8a32ef8298cacd2eaef0299fc0",
-   "coverage_id": "cov_4e9e925dc2",
+   "coverage_id": "cov_0d5d190eea",
    "result_sha256": "f53803801fc85f8456f373cd9c766b5a9ef1604b6fd7329d64ce847e89c844a9"
   }
  },
@@ -43,7 +43,7 @@
    "n": 2,
    "step": "Quatre adaptateurs réels sur fixtures réelles → runs + couverture",
    "ok": true,
-   "detail": "lockfiles: 8 trouvailles, 2 fichiers; source-code: 20 trouvailles, 2 fichiers; ssh-config: 19 trouvailles, 1 fichiers; tls-config: 7 trouvailles, 1 fichiers"
+   "detail": "lockfiles: 8 trouvailles, 2 fichiers; source-code: 22 trouvailles, 2 fichiers; ssh-config: 19 trouvailles, 1 fichiers; tls-config: 7 trouvailles, 1 fichiers"
   },
   {
    "n": 3,

@@ -98,6 +98,26 @@ MIGRATIONS = [
         org_id TEXT, actor TEXT, action TEXT NOT NULL, entity TEXT NOT NULL,
         detail TEXT
     )"""),
+    (9, """
+    CREATE TABLE cboms (
+        id TEXT NOT NULL, org_id TEXT NOT NULL, engagement_id TEXT,
+        doc TEXT NOT NULL, current INTEGER NOT NULL DEFAULT 1,
+        version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL,
+        PRIMARY KEY (org_id, id, version)
+    );
+    CREATE INDEX idx_cboms_org ON cboms(org_id, current);
+    CREATE INDEX idx_cboms_eng ON cboms(engagement_id)"""),
+    (10, """
+    CREATE TABLE evidence_v2 (
+        id TEXT NOT NULL, org_id TEXT NOT NULL, sha256 TEXT NOT NULL,
+        doc TEXT NOT NULL, bytes BLOB, created_at TEXT NOT NULL,
+        PRIMARY KEY (org_id, id)
+    );
+    INSERT INTO evidence_v2 (id, org_id, sha256, doc, bytes, created_at)
+        SELECT id, org_id, sha256, doc, bytes, created_at FROM evidence;
+    DROP TABLE evidence;
+    ALTER TABLE evidence_v2 RENAME TO evidence;
+    CREATE INDEX idx_evidence_org ON evidence(org_id)"""),
 ]
 
 TABLES = {
@@ -108,6 +128,7 @@ TABLES = {
     "dependency": ("dependencies", "id"),
     "evidence": ("evidence", "id"),
     "discovery-run": ("discovery_runs", "id"),
+    "cbom": ("cboms", "id"),
 }
 
 
@@ -265,6 +286,8 @@ class TenantSession:
             return (["engagement_id"], [doc.get("engagement_id")])
         if kind == "discovery-run":
             return (["engagement_id"], [doc.get("engagement_id", "")])
+        if kind == "cbom":
+            return (["engagement_id"], [doc.get("engagement_id")])
         return ([], [])
 
     def transition_observation(self, obs_id, to_state, validated_by=None,
@@ -327,12 +350,19 @@ class TenantSession:
             raise TSFError(
                 "organizations are global — read via Store.create_org records")
         if kind == "evidence":
+            # tenant-scoped since migration 10 (ADR-T005: same content
+            # ingested by two tenants = two physically separate records)
             row = self.store.conn.execute(
-                "SELECT * FROM evidence WHERE id = ?", (rid,)).fetchone()
+                "SELECT * FROM evidence WHERE id = ? AND org_id = ?",
+                (rid, self.org_id)).fetchone()
             if row is None:
+                other = self.store.conn.execute(
+                    "SELECT org_id FROM evidence WHERE id = ? AND org_id != ? "
+                    "LIMIT 1", (rid, self.org_id)).fetchone()
+                if other is not None:
+                    raise CrossTenantAccess(
+                        "evidence belongs to another tenant")
                 raise TSFError("evidence %s not found" % rid)
-            if row["org_id"] != self.org_id:
-                raise CrossTenantAccess("evidence belongs to another tenant")
             return row
         table, _ = TABLES[kind]
         # tenant-filtered lookup: another tenant's record with the same id

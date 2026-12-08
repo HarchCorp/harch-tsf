@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/dependency-1.1.0.json",
+  "title": "TSF Dependency Edge (v1.1 — chantier 78)",
+  "description": "Additive extension of dependency-1.0.0. Two root-cause fixes of the same measured defect class, found during chantier 78 preparation: (1) the frozen engine graph contract emits 'issued_by' edges (certificate issuance — 2 of the 43 lab edges) which dependency-1.0.0's enum did not carry; (2) the 74 ingestion stores records WITH an id ('dep:<hash>') which v1.0's additionalProperties:false rejected — every stored dependency failed validation on that field alone. v1.1 adds 'issued_by' and the optional 'id', and widens from/to to the measured engine node vocabulary (asset:*, algo:*, sys:*, '#'); every v1.0-valid document remains valid.",
+  "type": "object",
+  "required": ["from", "to", "type", "state", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^dep[:_][a-z0-9]{6,24}$",
+      "description": "v1.1: the stored record id (content-derived 'dep:<hash>'). v1.0 did not declare it — the 74 ingestion stored ids the contract then rejected (measured at 78: every stored dependency failed validation on this field alone). Optional: documents without it remain valid."
+    },
+    "from": {
+      "type": "string",
+      "pattern": "^(asset|algo|sys):[a-zA-Z0-9._:/#-]{1,200}$",
+      "description": "Node the relationship starts from. Engine id vocabulary wrapped VERBATIM: asset:*, algo:*, sys:* (business systems), '#' included (source-references)."
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^(asset|algo|sys):[a-zA-Z0-9._:/#-]{1,200}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "uses_algorithm", "serves", "key_match", "chains",
+        "issued_by", "protects", "depends-on", "migrates-to"
+      ],
+      "description": "v1.1: 'issued_by' joins the frozen engine vocabulary verbatim (certificate→issuer). 'depends-on' and 'migrates-to' remain TSF extensions; 'migrates-to' is reserved to the migration layer (chantier 80+) — the chantier 78 builder never emits it."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "confirmed", "declared", "inferred", "unknown", "invalidated",
+        "requires-human-validation", "simulated", "illustrative"
+      ]
+    },
+    "provenance": {
+      "$ref": "https://harchsecurity.tech/schemas/tsf/provenance-1.1.0.json",
+      "description": "provenance-1.1.0 is the additive superset: every v1.0 provenance validates; chantier 78 derivations may use source_type 'cbom-derivation'."
+    },
+    "notes": { "type": "string", "maxLength": 1024 }
+  }
+}

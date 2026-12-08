@@ -43,7 +43,7 @@ validation → continuous governance
 |---|---|---|---|---|
 | 1 | Discovery Infrastructure | Multi-source discovery: source code, certs, TLS, SSH, PKI, cloud, imports — extensible adapters with explicit scope limits | **Chantier 77 EXECUTED**: 4 TSF adapters (source-code/tls-config/ssh-config/lockfiles) with declared limits + coverage gate (ADR-T008); **Engine** certfile+SSH+TLS collectors (e2e-tested); **site scanner** (deployed on the generated KB since 75) | 77 |
 | 2 | Evidence & Cryptographic Inventory | Versioned, provenance-carrying inventory; evidence register; state ladder | **Engine** inventory + register (e2e-tested, lab dataset); **TSF contracts v1.0.0** (chantier 74) | 74 |
-| 3 | Cryptographic Intelligence | CBOM, dependency graph, dependency explainability | **Engine** graph (frozen contract 1.0, 10 chains); **CryptoMap** app (CI-verified, undeployed) | 78 |
+| 3 | Cryptographic Intelligence | CBOM, dependency graph, dependency explainability | **Chantier 78 EXECUTED**: TSF CBOM builder cbom-1.0.0 with inherited blind spots, state-honest relations and executable quality gates (ADR-T009); **Engine** graph (frozen contract 1.0, 10 chains); **CryptoMap** app (CI-verified, undeployed) | 78 |
 | 4 | Assessment & Risk Intelligence | Transparent scoring, readiness, prioritization, business context, CTI enrichment | **Engine** risk (e2e-tested, KB 37); **Sentinel** (CI-verified, 6 sources, 2135 records — not yet connected to crypto risk) | 79 |
 | 5 | Migration Architecture | Target-state design, crypto-agility analysis, sequencing, decision records | Designed (this blueprint) | 80 |
 | 6 | Migration Orchestration | Work packages, approvals, execution evidence, validation | Designed (this blueprint) | 81 |
@@ -132,8 +132,13 @@ redirection of 2026-12-08):
    layer 1 with the adapter interface + the coverage gate on 74's
    provenance model (ADR-T008). Brief (prepared as "76"):
    `qa/chantier75/BRIEF-76.md`; report: `qa/chantier77/RAPPORT.md`.
-4. **78 (Intelligence/CBOM)** — consumes discovery outputs through 74's
-   contracts; the graph contract is already frozen and tested.
+4. **78 (Intelligence/CBOM)** — EXECUTED (2026-12-08): consumes the
+   77 discovery outputs through 74's contracts with the coverage
+   statements as the inherited blind-spot contract; the graph contract
+   stays frozen — its vocabulary is wrapped additively
+   (dependency-1.1.0, asset-1.2.0 — measured fixes of the same defect
+   class). Report: `qa/chantier78/RAPPORT.md`; brief:
+   `qa/chantier78/BRIEF-78.md`.
 5. **79 (Assessment)** — needs 78's enriched assets; connects Sentinel
    (already CI-verified, waiting for this integration).
 6. **80 (Migration Architecture)** — needs assessed, prioritized assets.
@@ -156,29 +161,31 @@ model providers, or mark a chantier complete without the evidence trail in
 the registry. Where a decision has security/financial/legal/production
 consequences, the approval boundary is the founder.
 
-## 6. Current honest status (chantier 77 close — 2026-12-08)
+## 6. Current honest status (chantier 78 close — 2026-12-08)
 
-The data foundation is operational: 13 active contracts (v1.1 additive
-+ the chantier 77 set), a versioned tenant-scoped store, engine
-ingestion with zero-loss round-trip (machine-verified), ADAPTER
-ingestion with the three executable gates (perimeter, coverage,
-validation — ADR-T008), the CryptoMap export with semantic equivalence,
-the canonical KB sync with drift wall, and an executable registry (26
-components, all proofs passing — ADR-T007/T008). Both founder
-demonstrations pass by execution: 8/8 chantier 74
-(qa/chantier74/demo-reference.json) and 8/8 chantier 77
-(qa/chantier77/demo-discovery.json). Layer mapping: layers 1–2 are now
-implemented+tested (layer 1 gains the four TSF adapters with declared
-limits); layers 3–8 remain designed (their chantiers); the public site
-carries the honest manifest. Verified maturities live in
-`registry/transformation.json` — designed means designed, deployed
-means deployed.
+The intelligence layer is operational: 17 active contracts (13 + the
+additive 78 set: cbom-1.0.0, provenance-1.1.0, dependency-1.1.0,
+asset-1.2.0), the versioned tenant-scoped store (migrations 1–10 — the
+evidence table is now tenant-scoped), engine + adapter ingestion with
+the executable gates, and the CBOM layer with its nine quality gates
+(ADR-T009). Both founder demonstrations of 74/77 still pass 8/8, and
+the 78 CBOM demonstration passes 8/8 by execution
+(qa/chantier78/demo-cbom.json). Registry: 32 components, 31/31
+executable proofs passing (verify.py --self, registry-ops excluded by
+construction). Layer mapping: layers 1–2 implemented+tested (77),
+layer 3 implemented+tested locally (78 — TSF side; the engine graph
+and CryptoMap app were already there); layers 4–8 remain designed
+(their chantiers); the public site carries the honest manifest. Next:
+chantier 79 (Assessment) consumes the CBOM with its inherited blind
+spots and its never-confirmed relations — the assessment will know
+which angles are dark BEFORE it scores.
 
 Since the 74 close: the production scanner runs on the GENERATED KB
 (live-verified by chantier 75: `api/scan` reports
 `engine-v0.2.3+tls-ext`) — the old "production still on the old KB"
 limit is closed; the site itself passed the founder-mandated production
 VLM sweep (75) and the measured design-debt closure (76, commits
-`8b841dd` + `381b648`, Verified). Next: chantier 78 (Intelligence/CBOM)
-consumes the discovery outputs the 77 adapters now produce — with their
-coverage statements as the inherited blind-spot contract.
+`8b841dd` + `381b648`, Verified). Chantier 78 closed the first
+intelligence floor on the 77 discovery outputs — the CBOM with its
+inherited blind-spot contract is what chantier 79 (Assessment) will
+score against.

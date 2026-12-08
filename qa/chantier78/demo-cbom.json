@@ -1,0 +1,72 @@
+{
+ "chantier": 78,
+ "generated_at": "2026-12-08T00:29:40Z",
+ "title": "Démonstration de référence — Cryptographic Intelligence & CBOM",
+ "cbom": {
+  "id": "cbom_18d452eccd",
+  "assets": 87,
+  "relations": 44,
+  "relations_by_state": {
+   "confirmed": 43,
+   "inferred": 1
+  },
+  "functions": 189,
+  "blind_spots": 27,
+  "dangling_references": 4,
+  "unmapped_algorithms": 0,
+  "evidence_id": "ev_f015f9357a80",
+  "sha256": "860ce5d8efaf317b68cea24ef89cf8f49aac5472ca83ff283f7da2825ba86ce6",
+  "bytes": 115918
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": "L'état de découverte est construit dans le périmètre autorisé",
+   "ok": true,
+   "detail": "engine v0.2.3 : 19 actifs + 43 arêtes ; 4 adaptateurs : 38 trouvailles, 7 trouvailles, 19 trouvailles, 8 trouvailles"
+  },
+  {
+   "n": 2,
+   "step": "Normalisation versionnée : canonique + famille ; unmapped verbatim",
+   "ok": true,
+   "detail": "rsaEncryption→RSA/asym, id-ecPublicKey→EC, ml-kem→ML-KEM/kem, jwt rs256→RS256/signature ; «unmapped-probe-42» reste verbatim (famille unclassified, compté — jamais réécrit)"
+  },
+  {
+   "n": 3,
+   "step": "Les relations portent leurs états : confirmées=preuve, inférées=base",
+   "ok": true,
+   "detail": "43 confirmées (arêtes engine, evidence_ref vers le run) ; 1 inférée (jointure import↔manifeste, base : «module 'cryptography' used at /home/z/my-project/ecosystem/h…», confiance 0.60) ; zéro migrates-to (l'étage migration n'existe pas)"
+  },
+  {
+   "n": 4,
+   "step": "Le CBOM se construit et valide (contrat cbom-1.0.0, 9 portes)",
+   "ok": true,
+   "detail": "87 actifs, 44 relations, 189 fonctions projetées d'observations réelles ; exemple : asset:08b0914c8fae = CSPRNG/random, états ['inferred'], confiance 0.85…0.85, run source run_818fca0f68"
+  },
+  {
+   "n": 5,
+   "step": "Les angles morts sont hérités des énoncés de couverture des runs",
+   "ok": true,
+   "detail": "27 angles morts, origines : adapter-lockfiles, adapter-source-code, adapter-ssh-config, adapter-tls-config, cbom-builder-1.0.0 ; 4 références déclarées non résolues (certificat/clé nginx, HostKey sshd) — déclarées dangling, jamais muettes"
+  },
+  {
+   "n": 6,
+   "step": "Les portes de qualité refusent un CBOM malhonnête (3 refus)",
+   "ok": true,
+   "detail": "identité inventée → cbom cbom_18d452eccd REFUSED by the quality gates: i ; inférée→confirmée (preuve fabriquée) → cbom cbom_18d452eccd REFUSED by the quality gates: i ; angles morts supprimés → cbom document violates cbom-1.0.0.schema.json: blind"
+  },
+  {
+   "n": 7,
+   "step": "Export → ré-ingestion : les preuves restent immuables (axe #4)",
+   "ok": true,
+   "detail": "sha256 860ce5d8efaf… identique, preuve content-addressed ev_f015f9357a80 identique dans le second tenant, document revalidé verbatim (115918 octets)"
+  },
+  {
+   "n": 8,
+   "step": "Une organisation rivale ne voit rien des CBOM",
+   "ok": true,
+   "detail": "cbom listés : 0 ; lecture directe : refusée ; export : absent"
+  }
+ ],
+ "all_ok": true
+}
