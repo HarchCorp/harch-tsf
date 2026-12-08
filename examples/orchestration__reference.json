@@ -1,0 +1,1897 @@
+{
+ "assessment_id": "asm_f51612c783",
+ "cbom_id": "cbom_de8d814796",
+ "engagement_id": "eng_orc81",
+ "engine": "orchestration-1.0.0",
+ "generated_at": "2026-12-08T23:59:00Z",
+ "id": "orc_854174a340",
+ "migration_id": "mig_bd794531ef",
+ "notes": "chantier 81 governed transformation program over migration mig_bd794531ef: 37 package(s) — governance, scheduling, readiness and drift detection; nothing runs here",
+ "program": {
+  "packages": [
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement",
+     "c-key-below-published-minimum",
+     "c-not-assessable-dependents"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_79c7f8b631 constraints_activated (migration 80)",
+      "code": "b-not-assessable-dependents",
+      "detail": "impacted asset(s) carry no algorithm — not plannable until observed"
+     },
+     {
+      "basis": "schedule hard edges of gp_fbeab49964 (blast radius inherited from migration 80)",
+      "code": "b-upstream-unresolved",
+      "detail": "2 hard dependency predecessor(s) not settled: gp_71619e6517 (proposed), gp_f802c2ba88 (proposed)"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_fbeab49964",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_d2281377b3",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-key-size-below-published-minimum",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 60
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_79c7f8b631",
+    "scope_confirmed": [
+     "algo:rsa-1024",
+     "algo:rsa-2048",
+     "algo:rsa-3072",
+     "asset:127.0.0.1:18443",
+     "asset:lab://certs/ca_root_rsa3072.key",
+     "asset:lab://certs/ca_root_rsa3072.pem",
+     "asset:lab://certs/legacy_payment_rsa1024.key",
+     "asset:lab://certs/legacy_payment_rsa1024.pem",
+     "asset:lab://certs/portal_rsa2048.key",
+     "asset:lab://certs/portal_rsa2048.pem",
+     "asset:lab://pubkeys/portal_rsa2048.pub",
+     "sys:customer-portal-sessions",
+     "sys:lab-root-of-trust",
+     "sys:legacy-cardholder-data-flows"
+    ],
+    "scope_fingerprint": "e7c950c6cf5c1826",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:rsa-1024",
+    "title": "Transformation foundation for algo:rsa-1024 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_1f0428678b",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_82a9458aab",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window",
+      "f-business-criticality-high"
+     ],
+     "score": 60
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_63b31c2157",
+    "scope_confirmed": [
+     "asset:01f48c9f3106"
+    ],
+    "scope_fingerprint": "fdb955d7adfebdb6",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:01f48c9f3106",
+    "title": "Transformation foundation for asset:01f48c9f3106 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_82d1d21153",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_76a49fdf87",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window",
+      "f-business-criticality-high"
+     ],
+     "score": 60
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_97205d865c",
+    "scope_confirmed": [
+     "asset:222889e72605"
+    ],
+    "scope_fingerprint": "831d427eaeb4538c",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:222889e72605",
+    "title": "Transformation foundation for asset:222889e72605 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_198ccc3ec5",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_94bd0dcef5",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window",
+      "f-business-criticality-high"
+     ],
+     "score": 60
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_7ff27184e0",
+    "scope_confirmed": [
+     "asset:4f755192ce50"
+    ],
+    "scope_fingerprint": "426f421efc43ca53",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:4f755192ce50",
+    "title": "Transformation foundation for asset:4f755192ce50 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_755cdf557a",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_6b9116cc58",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window",
+      "f-business-criticality-high"
+     ],
+     "score": 60
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_9bcee27005",
+    "scope_confirmed": [
+     "asset:88e5e652bbba"
+    ],
+    "scope_fingerprint": "7619c1c55a2aa10b",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:88e5e652bbba",
+    "title": "Transformation foundation for asset:88e5e652bbba (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_d3f0dc409d",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_4661a1dd60",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window",
+      "f-business-criticality-high"
+     ],
+     "score": 60
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_08b30fece3",
+    "scope_confirmed": [
+     "asset:d66e8f6a3087"
+    ],
+    "scope_fingerprint": "e8e87253e0430695",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:d66e8f6a3087",
+    "title": "Transformation foundation for asset:d66e8f6a3087 (legacy-deprecated)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_3cb2edd9f8",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_c7e9468e64",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window",
+      "f-business-criticality-high"
+     ],
+     "score": 60
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_e07a9c89cf",
+    "scope_confirmed": [
+     "asset:e07a1e858030"
+    ],
+    "scope_fingerprint": "d1dc8b68cb6dfc15",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:e07a1e858030",
+    "title": "Transformation foundation for asset:e07a1e858030 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_34fba3dede",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_87dd68eb53",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window"
+     ],
+     "score": 50
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_e563625f35",
+    "scope_confirmed": [
+     "asset:454e086364f8"
+    ],
+    "scope_fingerprint": "267d935a1130d419",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:454e086364f8",
+    "title": "Transformation foundation for asset:454e086364f8 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window",
+     "c-standardization-pending"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_a9ad47bd8f constraints_activated (migration 80)",
+      "code": "b-standardization-pending",
+      "detail": "the JOSE/PQC standardization track is pending for this family — a proposed class needs composite usage"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_c6bd2b6620",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_497717206a",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window"
+     ],
+     "score": 50
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_a9ad47bd8f",
+    "scope_confirmed": [
+     "asset:6fa311e398a6"
+    ],
+    "scope_fingerprint": "a40e2bfe36229ea9",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:6fa311e398a6",
+    "title": "Transformation foundation for asset:6fa311e398a6 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-horizon-beyond-crqs-window"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_b015a40c5c",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_813cc7f52e",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confidentiality-horizon-beyond-crqs-window"
+     ],
+     "score": 50
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_240f40d467",
+    "scope_confirmed": [
+     "asset:a73744cc4551"
+    ],
+    "scope_fingerprint": "8d8fb3f793840cab",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:a73744cc4551",
+    "title": "Transformation foundation for asset:a73744cc4551 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-internals-unknown-no-compatibility-claim"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_5a4d208fca constraints_activated (migration 80)",
+      "code": "b-internals-unknown",
+      "detail": "family internals are a declared blind spot — no compatibility claim possible before verification"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_35b1d1a774",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_376dab036a",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-unclassified-family"
+     ],
+     "score": 45
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_5a4d208fca",
+    "scope_confirmed": [
+     "asset:4d7f26dafecd"
+    ],
+    "scope_fingerprint": "9c8b88c0eb9557e8",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:4d7f26dafecd",
+    "title": "Transformation foundation for asset:4d7f26dafecd (unclassified)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-internals-unknown-no-compatibility-claim"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_554d9b338c constraints_activated (migration 80)",
+      "code": "b-internals-unknown",
+      "detail": "family internals are a declared blind spot — no compatibility claim possible before verification"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_e4170acc71",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_a02859054c",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-unclassified-family"
+     ],
+     "score": 45
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_554d9b338c",
+    "scope_confirmed": [
+     "asset:59ec6c6516da"
+    ],
+    "scope_fingerprint": "243ad357612c8265",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:59ec6c6516da",
+    "title": "Transformation foundation for asset:59ec6c6516da (unclassified)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-internals-unknown-no-compatibility-claim",
+     "c-uncertain-relation-in-blast-radius"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "consumed work package wp_096656d22e scope_uncertain (migration 80)",
+      "code": "b-uncertain-scope",
+      "detail": "1 asset(s) on the uncertain scope — the potential impacts must be verified before readiness"
+     },
+     {
+      "basis": "scenario scn_39eab3f25e constraints_activated (migration 80)",
+      "code": "b-internals-unknown",
+      "detail": "family internals are a declared blind spot — no compatibility claim possible before verification"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_5955aba8b9",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_096656d22e",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-unclassified-family"
+     ],
+     "score": 45
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_39eab3f25e",
+    "scope_confirmed": [
+     "asset:6e51ff391d9e"
+    ],
+    "scope_fingerprint": "8534ccb5f57e59c8",
+    "scope_uncertain": [
+     "asset:865308247a97"
+    ],
+    "source_asset_id": "asset:6e51ff391d9e",
+    "title": "Transformation foundation for asset:6e51ff391d9e (unclassified)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-internals-unknown-no-compatibility-claim"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_404f08a711 constraints_activated (migration 80)",
+      "code": "b-internals-unknown",
+      "detail": "family internals are a declared blind spot — no compatibility claim possible before verification"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_fda75dde4b",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_167ef75d37",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-unclassified-family"
+     ],
+     "score": 45
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_404f08a711",
+    "scope_confirmed": [
+     "asset:c33ed389a9d3"
+    ],
+    "scope_fingerprint": "47e0534940b4b214",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:c33ed389a9d3",
+    "title": "Transformation foundation for asset:c33ed389a9d3 (unclassified)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement",
+     "c-not-assessable-dependents"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_75baafd63d constraints_activated (migration 80)",
+      "code": "b-not-assessable-dependents",
+      "detail": "impacted asset(s) carry no algorithm — not plannable until observed"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_e047a78b93",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_dec13d371a",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 35
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_75baafd63d",
+    "scope_confirmed": [
+     "algo:ec-256",
+     "asset:lab://certs/api_ecdsa_p256.key",
+     "asset:lab://certs/api_ecdsa_p256.pem",
+     "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
+     "sys:internal-api-authentication"
+    ],
+    "scope_fingerprint": "62da28e71ddbab09",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:ec-256",
+    "title": "Transformation foundation for algo:ec-256 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_03bde8379c",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_4a32635ca3",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 35
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_04e4b5d2b8",
+    "scope_confirmed": [
+     "algo:ec-null",
+     "asset:lab://tokens/keys_jwk.json"
+    ],
+    "scope_fingerprint": "1802cdee64c1407f",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:ec-null",
+    "title": "Transformation foundation for algo:ec-null (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement",
+     "c-not-assessable-dependents"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_a871830f0f constraints_activated (migration 80)",
+      "code": "b-not-assessable-dependents",
+      "detail": "impacted asset(s) carry no algorithm — not plannable until observed"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_6d0c13bd52",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_aa1a6b13ef",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 35
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_a871830f0f",
+    "scope_confirmed": [
+     "algo:ed25519-256",
+     "asset:lab://pubkeys/deploy_ed25519.pub",
+     "sys:deploy-pipeline-access"
+    ],
+    "scope_fingerprint": "55d723e191b96462",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:ed25519-256",
+    "title": "Transformation foundation for algo:ed25519-256 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement",
+     "c-key-below-published-minimum",
+     "c-not-assessable-dependents"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_f8258c64a4 constraints_activated (migration 80)",
+      "code": "b-not-assessable-dependents",
+      "detail": "impacted asset(s) carry no algorithm — not plannable until observed"
+     },
+     {
+      "basis": "schedule hard edges of gp_71619e6517 (blast radius inherited from migration 80)",
+      "code": "b-upstream-unresolved",
+      "detail": "2 hard dependency predecessor(s) not settled: gp_f802c2ba88 (proposed), gp_fbeab49964 (proposed)"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_71619e6517",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_7a27415c6a",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 35
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_f8258c64a4",
+    "scope_confirmed": [
+     "algo:rsa-1024",
+     "algo:rsa-2048",
+     "algo:rsa-3072",
+     "asset:127.0.0.1:18443",
+     "asset:lab://certs/ca_root_rsa3072.key",
+     "asset:lab://certs/ca_root_rsa3072.pem",
+     "asset:lab://certs/legacy_payment_rsa1024.key",
+     "asset:lab://certs/legacy_payment_rsa1024.pem",
+     "asset:lab://certs/portal_rsa2048.key",
+     "asset:lab://certs/portal_rsa2048.pem",
+     "asset:lab://pubkeys/portal_rsa2048.pub",
+     "sys:customer-portal-sessions",
+     "sys:lab-root-of-trust",
+     "sys:legacy-cardholder-data-flows"
+    ],
+    "scope_fingerprint": "e7c950c6cf5c1826",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:rsa-2048",
+    "title": "Transformation foundation for algo:rsa-2048 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement",
+     "c-key-below-published-minimum",
+     "c-not-assessable-dependents"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_5f63c749cc constraints_activated (migration 80)",
+      "code": "b-not-assessable-dependents",
+      "detail": "impacted asset(s) carry no algorithm — not plannable until observed"
+     },
+     {
+      "basis": "schedule hard edges of gp_f802c2ba88 (blast radius inherited from migration 80)",
+      "code": "b-upstream-unresolved",
+      "detail": "2 hard dependency predecessor(s) not settled: gp_71619e6517 (proposed), gp_fbeab49964 (proposed)"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_f802c2ba88",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_b0464b5abd",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 35
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_5f63c749cc",
+    "scope_confirmed": [
+     "algo:rsa-1024",
+     "algo:rsa-2048",
+     "algo:rsa-3072",
+     "asset:127.0.0.1:18443",
+     "asset:lab://certs/ca_root_rsa3072.key",
+     "asset:lab://certs/ca_root_rsa3072.pem",
+     "asset:lab://certs/legacy_payment_rsa1024.key",
+     "asset:lab://certs/legacy_payment_rsa1024.pem",
+     "asset:lab://certs/portal_rsa2048.key",
+     "asset:lab://certs/portal_rsa2048.pem",
+     "asset:lab://pubkeys/portal_rsa2048.pub",
+     "sys:customer-portal-sessions",
+     "sys:lab-root-of-trust",
+     "sys:legacy-cardholder-data-flows"
+    ],
+    "scope_fingerprint": "e7c950c6cf5c1826",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:rsa-3072",
+    "title": "Transformation foundation for algo:rsa-3072 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement",
+     "c-not-assessable-dependents"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_260b1f34ec constraints_activated (migration 80)",
+      "code": "b-not-assessable-dependents",
+      "detail": "impacted asset(s) carry no algorithm — not plannable until observed"
+     },
+     {
+      "basis": "schedule hard edges of gp_0e84e59ea0 (blast radius inherited from migration 80)",
+      "code": "b-upstream-unresolved",
+      "detail": "1 hard dependency predecessor(s) not settled: gp_106b919aa0 (proposed)"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_0e84e59ea0",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_8f6adadf16",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 35
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_260b1f34ec",
+    "scope_confirmed": [
+     "algo:rsa-null",
+     "algo:sha1-null",
+     "asset:lab://src/legacy_gateway.js",
+     "asset:lab://src/legacy_gateway.js#2",
+     "asset:lab://src/payments_service.py",
+     "asset:lab://tokens/session_rs256.json",
+     "sys:legacy-gateway-sessions",
+     "sys:payment-service-key-material",
+     "sys:portal-session-tokens"
+    ],
+    "scope_fingerprint": "a2593f9c929e836b",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:rsa-null",
+    "title": "Transformation foundation for algo:rsa-null (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-confirmed-coordination-breadth",
+     "c-exposure-requires-replacement",
+     "c-not-assessable-dependents"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_0362fd4ff6 constraints_activated (migration 80)",
+      "code": "b-not-assessable-dependents",
+      "detail": "impacted asset(s) carry no algorithm — not plannable until observed"
+     },
+     {
+      "basis": "schedule hard edges of gp_106b919aa0 (blast radius inherited from migration 80)",
+      "code": "b-upstream-unresolved",
+      "detail": "1 hard dependency predecessor(s) not settled: gp_0e84e59ea0 (proposed)"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_106b919aa0",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_3bd79bf301",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class",
+      "f-confirmed-dependency-breadth"
+     ],
+     "score": 35
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_0362fd4ff6",
+    "scope_confirmed": [
+     "algo:rsa-null",
+     "algo:sha1-null",
+     "asset:lab://src/legacy_gateway.js",
+     "asset:lab://src/legacy_gateway.js#2",
+     "sys:legacy-gateway-sessions"
+    ],
+    "scope_fingerprint": "76bf3de937bf1aca",
+    "scope_uncertain": [],
+    "source_asset_id": "algo:sha1-null",
+    "title": "Transformation foundation for algo:sha1-null (legacy-deprecated)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_5489be9859",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_8af939e191",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_0409a5c0c4",
+    "scope_confirmed": [
+     "asset:12ca9c6f80f9"
+    ],
+    "scope_fingerprint": "45fd9dbfb1dda81c",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:12ca9c6f80f9",
+    "title": "Transformation foundation for asset:12ca9c6f80f9 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_ec26747f1c",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_557b956600",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_e380bca005",
+    "scope_confirmed": [
+     "asset:37b449f58a92"
+    ],
+    "scope_fingerprint": "af90eafb77d2c770",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:37b449f58a92",
+    "title": "Transformation foundation for asset:37b449f58a92 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_12797281b0",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_1cb0502d75",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_e1c36c458d",
+    "scope_confirmed": [
+     "asset:5d270e1df1af"
+    ],
+    "scope_fingerprint": "1695846d0fc90f4a",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:5d270e1df1af",
+    "title": "Transformation foundation for asset:5d270e1df1af (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_02de9de693",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_d5bc6fb014",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_9f5ba49b2a",
+    "scope_confirmed": [
+     "asset:613a4f917727"
+    ],
+    "scope_fingerprint": "d38ad1ca412c05f5",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:613a4f917727",
+    "title": "Transformation foundation for asset:613a4f917727 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_1296a830df",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_8f47df9526",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_166d6159c1",
+    "scope_confirmed": [
+     "asset:6f0ab66c84d1"
+    ],
+    "scope_fingerprint": "a76f245d0a1a089f",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:6f0ab66c84d1",
+    "title": "Transformation foundation for asset:6f0ab66c84d1 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_5408c27352",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_29c6e1005b",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_05732007b1",
+    "scope_confirmed": [
+     "asset:796d0365260f"
+    ],
+    "scope_fingerprint": "3087e1e7b697cd62",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:796d0365260f",
+    "title": "Transformation foundation for asset:796d0365260f (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_18392f52cb",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_a0bf1b4d91",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_7217d60769",
+    "scope_confirmed": [
+     "asset:85165e14ff42"
+    ],
+    "scope_fingerprint": "c127070f6a97063e",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:85165e14ff42",
+    "title": "Transformation foundation for asset:85165e14ff42 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_7800f8b5f0",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_4f216bcc82",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_605ad5400e",
+    "scope_confirmed": [
+     "asset:911818cdbaad"
+    ],
+    "scope_fingerprint": "30827afb8d966cd0",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:911818cdbaad",
+    "title": "Transformation foundation for asset:911818cdbaad (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_cef48ac0e6",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_c2109313f3",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_92400280d9",
+    "scope_confirmed": [
+     "asset:bce5c3248756"
+    ],
+    "scope_fingerprint": "5af837f1b83d99d9",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:bce5c3248756",
+    "title": "Transformation foundation for asset:bce5c3248756 (legacy-deprecated)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_faa6f602b1",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_d505a264ce",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_55652a0032",
+    "scope_confirmed": [
+     "asset:d21eebf7edd7"
+    ],
+    "scope_fingerprint": "a35a74601e49f191",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:d21eebf7edd7",
+    "title": "Transformation foundation for asset:d21eebf7edd7 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_571d59576d",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_c00141aa95",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_203ba0f63a",
+    "scope_confirmed": [
+     "asset:dec10ad47aaf"
+    ],
+    "scope_fingerprint": "417b6599141e3979",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:dec10ad47aaf",
+    "title": "Transformation foundation for asset:dec10ad47aaf (legacy-deprecated)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-standardization-pending"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_82f1a7c223 constraints_activated (migration 80)",
+      "code": "b-standardization-pending",
+      "detail": "the JOSE/PQC standardization track is pending for this family — a proposed class needs composite usage"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_46953f20ed",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_543f3415d7",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_82f1a7c223",
+    "scope_confirmed": [
+     "asset:e1c14acdc5a9"
+    ],
+    "scope_fingerprint": "224b984aa17138ea",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:e1c14acdc5a9",
+    "title": "Transformation foundation for asset:e1c14acdc5a9 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-standardization-pending"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_6822eccede constraints_activated (migration 80)",
+      "code": "b-standardization-pending",
+      "detail": "the JOSE/PQC standardization track is pending for this family — a proposed class needs composite usage"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_214fa810bc",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_63267571be",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_6822eccede",
+    "scope_confirmed": [
+     "asset:e5d8ab2e91e1"
+    ],
+    "scope_fingerprint": "81debf1b35105a87",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:e5d8ab2e91e1",
+    "title": "Transformation foundation for asset:e5d8ab2e91e1 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_bd8eaaadc2",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_a4c778d1c0",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_911679426e",
+    "scope_confirmed": [
+     "asset:f83338e26a9a"
+    ],
+    "scope_fingerprint": "3e2862d2153dd9fc",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:f83338e26a9a",
+    "title": "Transformation foundation for asset:f83338e26a9a (legacy-deprecated)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement"
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_7974488dd8",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_ab27d00a3d",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "pending-approval",
+    "scenario_id": "scn_8709b27161",
+    "scope_confirmed": [
+     "asset:fb2e5d64fb49"
+    ],
+    "scope_fingerprint": "d5be2f14279eb8b1",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:fb2e5d64fb49",
+    "title": "Transformation foundation for asset:fb2e5d64fb49 (quantum-exposed)"
+   },
+   {
+    "activated_constraint_codes": [
+     "c-exposure-requires-replacement",
+     "c-standardization-pending"
+    ],
+    "blocking_reasons": [
+     {
+      "basis": "scenario scn_6053a583ac constraints_activated (migration 80)",
+      "code": "b-standardization-pending",
+      "detail": "the JOSE/PQC standardization track is pending for this family — a proposed class needs composite usage"
+     }
+    ],
+    "decision_log": [],
+    "decision_validity": "valid",
+    "governance_status": "proposed",
+    "id": "gp_ec40399ef5",
+    "inherited_status": "proposed",
+    "migration_wp_id": "wp_2e8185528a",
+    "priority_basis": {
+     "decision_status": "computed",
+     "justification": [
+      "f-exposure-class"
+     ],
+     "score": 30
+    },
+    "readiness": "blocked",
+    "scenario_id": "scn_6053a583ac",
+    "scope_confirmed": [
+     "asset:fe7f32192b76"
+    ],
+    "scope_fingerprint": "6d29d27c3ae025c1",
+    "scope_uncertain": [],
+    "source_asset_id": "asset:fe7f32192b76",
+    "title": "Transformation foundation for asset:fe7f32192b76 (quantum-exposed)"
+   }
+  ],
+  "preconditions": [
+   {
+    "checks": "the scope carries potential-impact assets — not ready until the underlying relations are verified",
+    "code": "b-uncertain-scope",
+    "reads": "consumed work package scope_uncertain (migration 80)"
+   },
+   {
+    "checks": "the scenario activates the pending-standardization constraint (JOSE/PQC) — no target usable as-is",
+    "code": "b-standardization-pending",
+    "reads": "scenario constraints_activated (migration 80)"
+   },
+   {
+    "checks": "the scenario activates the unknown-internals constraint — no compatibility claim possible before verification",
+    "code": "b-internals-unknown",
+    "reads": "scenario constraints_activated (migration 80)"
+   },
+   {
+    "checks": "impacted assets carry no algorithm — not plannable until observed",
+    "code": "b-not-assessable-dependents",
+    "reads": "scenario constraints_activated (migration 80)"
+   },
+   {
+    "checks": "the settled decision was recorded against a scope that has since drifted — re-approval required (human passage)",
+    "code": "b-approval-stale",
+    "reads": "the scope fingerprint vs the decision log (this layer)"
+   },
+   {
+    "checks": "a hard dependency predecessor is not settled — coordination unresolved upstream",
+    "code": "b-upstream-unresolved",
+    "reads": "the schedule hard edges (this layer)"
+   }
+  ],
+  "schedule": {
+   "coordination_conflicts": [],
+   "coordination_edges": [],
+   "cycles": [
+    {
+     "edges": [
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_71619e6517",
+       "to_gp": "gp_f802c2ba88"
+      },
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_71619e6517",
+       "to_gp": "gp_fbeab49964"
+      },
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_f802c2ba88",
+       "to_gp": "gp_71619e6517"
+      },
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_f802c2ba88",
+       "to_gp": "gp_fbeab49964"
+      },
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_fbeab49964",
+       "to_gp": "gp_71619e6517"
+      },
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_fbeab49964",
+       "to_gp": "gp_f802c2ba88"
+      }
+     ],
+     "members": [
+      "gp_fbeab49964",
+      "gp_71619e6517",
+      "gp_f802c2ba88"
+     ]
+    },
+    {
+     "edges": [
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_0e84e59ea0",
+       "to_gp": "gp_106b919aa0"
+      },
+      {
+       "edge_state": "confirmed",
+       "from_gp": "gp_106b919aa0",
+       "to_gp": "gp_0e84e59ea0"
+      }
+     ],
+     "members": [
+      "gp_0e84e59ea0",
+      "gp_106b919aa0"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "basis": "blast-radius entry algo:rsa-null→algo:sha1-null (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_0e84e59ea0",
+     "to_gp": "gp_106b919aa0"
+    },
+    {
+     "basis": "blast-radius entry algo:sha1-null→algo:rsa-null (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_106b919aa0",
+     "to_gp": "gp_0e84e59ea0"
+    },
+    {
+     "basis": "blast-radius entry algo:rsa-2048→algo:rsa-3072 (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_71619e6517",
+     "to_gp": "gp_f802c2ba88"
+    },
+    {
+     "basis": "blast-radius entry algo:rsa-2048→algo:rsa-1024 (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_71619e6517",
+     "to_gp": "gp_fbeab49964"
+    },
+    {
+     "basis": "blast-radius entry algo:rsa-3072→algo:rsa-2048 (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_f802c2ba88",
+     "to_gp": "gp_71619e6517"
+    },
+    {
+     "basis": "blast-radius entry algo:rsa-3072→algo:rsa-1024 (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_f802c2ba88",
+     "to_gp": "gp_fbeab49964"
+    },
+    {
+     "basis": "blast-radius entry algo:rsa-1024→algo:rsa-2048 (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_fbeab49964",
+     "to_gp": "gp_71619e6517"
+    },
+    {
+     "basis": "blast-radius entry algo:rsa-1024→algo:rsa-3072 (state confirmed) of migration mig_bd794531ef",
+     "edge_state": "confirmed",
+     "from_gp": "gp_fbeab49964",
+     "to_gp": "gp_f802c2ba88"
+    }
+   ],
+   "order": [
+    {
+     "coordinates_with": [],
+     "cycle_group": 1,
+     "depends_on": [
+      "gp_71619e6517",
+      "gp_f802c2ba88"
+     ],
+     "gp_id": "gp_fbeab49964",
+     "position": 1
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": 1,
+     "depends_on": [
+      "gp_f802c2ba88",
+      "gp_fbeab49964"
+     ],
+     "gp_id": "gp_71619e6517",
+     "position": 2
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": 1,
+     "depends_on": [
+      "gp_71619e6517",
+      "gp_fbeab49964"
+     ],
+     "gp_id": "gp_f802c2ba88",
+     "position": 3
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_1f0428678b",
+     "position": 4
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_82d1d21153",
+     "position": 5
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_198ccc3ec5",
+     "position": 6
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_755cdf557a",
+     "position": 7
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_d3f0dc409d",
+     "position": 8
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_3cb2edd9f8",
+     "position": 9
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_34fba3dede",
+     "position": 10
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_c6bd2b6620",
+     "position": 11
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_b015a40c5c",
+     "position": 12
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_35b1d1a774",
+     "position": 13
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_e4170acc71",
+     "position": 14
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_5955aba8b9",
+     "position": 15
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_fda75dde4b",
+     "position": 16
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_e047a78b93",
+     "position": 17
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_03bde8379c",
+     "position": 18
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_6d0c13bd52",
+     "position": 19
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": 2,
+     "depends_on": [
+      "gp_106b919aa0"
+     ],
+     "gp_id": "gp_0e84e59ea0",
+     "position": 20
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": 2,
+     "depends_on": [
+      "gp_0e84e59ea0"
+     ],
+     "gp_id": "gp_106b919aa0",
+     "position": 21
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_5489be9859",
+     "position": 22
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_ec26747f1c",
+     "position": 23
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_12797281b0",
+     "position": 24
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_02de9de693",
+     "position": 25
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_1296a830df",
+     "position": 26
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_5408c27352",
+     "position": 27
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_18392f52cb",
+     "position": 28
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_7800f8b5f0",
+     "position": 29
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_cef48ac0e6",
+     "position": 30
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_faa6f602b1",
+     "position": 31
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_571d59576d",
+     "position": 32
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_46953f20ed",
+     "position": 33
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_214fa810bc",
+     "position": 34
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_bd8eaaadc2",
+     "position": 35
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_7974488dd8",
+     "position": 36
+    },
+    {
+     "coordinates_with": [],
+     "cycle_group": null,
+     "depends_on": [],
+     "gp_id": "gp_ec40399ef5",
+     "position": 37
+    }
+   ]
+  }
+ },
+ "quality": {
+  "checks": [
+   {
+    "check": "consumed-inputs-exist",
+    "detail": "migration mig_bd794531ef + CBOM cbom_de8d814796 found in the tenant store",
+    "ok": true
+   },
+   {
+    "check": "never-auto-approved",
+    "detail": "37 package(s), all proposed at arrival — a package never becomes approved automatically; the human passage is the only way",
+    "ok": true
+   },
+   {
+    "check": "approval-is-not-execution",
+    "detail": "zero execution vocabulary, zero migrates-to — an approval is a decision, never a delivery",
+    "ok": true
+   },
+   {
+    "check": "blocked-not-ready",
+    "detail": "37 package(s) readiness recomputed from the preconditions — a blocked package is never presented as ready",
+    "ok": true
+   },
+   {
+    "check": "scope-drift-invalidates",
+    "detail": "every approval is bounded to its recorded scope fingerprint; drift stale-marks the decision with old and new cited",
+    "ok": true
+   },
+   {
+    "check": "decisions-complete",
+    "detail": "0 decision entr(ies) — author, date, motive and scope reference on every one",
+    "ok": true
+   },
+   {
+    "check": "no-execution-authority-declared",
+    "detail": "the document declares the no-execution-authority limit — a real run needs its own authorizations, distinct from plan approval (founder rule 6)",
+    "ok": true
+   },
+   {
+    "check": "limits-inherited",
+    "detail": "45 limitation(s): CBOM blind spots verbatim + 5 assessor limits + 6 migration engine limits + 7 orchestration engine limits — quadruple inheritance",
+    "ok": true
+   },
+   {
+    "check": "schedule-valid",
+    "detail": "37 position(s), 8 hard + 0 coordination edge(s), 2 coordination group(s) — dependencies first, priority orders the rest",
+    "ok": true
+   },
+   {
+    "check": "verification-independent",
+    "detail": "5 verification(s) recomputed independently of the declarations — a divergence is a refusal",
+    "ok": true
+   },
+   {
+    "check": "counts-consistent",
+    "detail": "packages 37, edges 8, cycles 2, decisions 0, stale 0 — all recounted from the arrays",
+    "ok": true
+   }
+  ],
+  "counts": {
+   "blocking_reasons": 21,
+   "decisions_logged": 0,
+   "packages": 37,
+   "packages_by_governance": {
+    "proposed": 37
+   },
+   "packages_by_readiness": {
+    "blocked": 15,
+    "pending-approval": 22
+   },
+   "packages_by_validity": {
+    "valid": 37
+   },
+   "recommendations": 3,
+   "schedule_coordination_conflicts": 0,
+   "schedule_coordination_edges": 0,
+   "schedule_cycle_members": 5,
+   "schedule_cycles": 2,
+   "schedule_edges": 8,
+   "schedule_positions": 37,
+   "stale_decisions": 0,
+   "verifications": 5
+  }
+ },
+ "report": {
+  "conclusions": [
+   "37 governed package(s) over migration mig_bd794531ef: 0 approved, the rest proposed — every approval passed the human passage with author, date, motive and scope reference.",
+   "the dependency-aware schedule orders 37 package(s) over 8 hard edge(s) and 0 coordination edge(s); 2 coordination group(s) declared (5 mutually entangled package(s)) — an ordering, never a calendar: nothing is booked, nothing runs.",
+   "execution readiness: 0 ready, 15 blocked (preconditions unmet, each blocker with its cited basis), 22 pending-approval, 0 declined — a blocked package is never presented as ready.",
+   "nothing here authorizes any run of anything: the layer confers no execution authority (declared limit), an approval is a governance decision over a recorded scope, and a scope drift stale-marks the decisions it invalidates."
+  ],
+  "evidence": [
+   "migration mig_bd794531ef (consumed — the program inherits, never re-observes)",
+   "assessment asm_f51612c783 / CBOM cbom_de8d814796 (the stratified chain)",
+   "scope fingerprint 1695846d… (approval boundary)",
+   "scope fingerprint 1802cdee… (approval boundary)",
+   "scope fingerprint 224b984a… (approval boundary)",
+   "blast-radius entry algo:rsa-null→algo:sha1-null (state confirmed) of migration mig_bd794531ef"
+  ],
+  "limitations": [
+   "inherited from CBOM cbom_de8d814796: adapter-lockfiles — pip / npm / go.mod only — poetry.lock, Cargo.lock, pom.xml, gradle, gemfile are NOT parsed (skipped with reason if in scope).",
+   "inherited from CBOM cbom_de8d814796: adapter-lockfiles — Which algorithms a dependency actually uses is NOT determined here — crypto relevance is at the package level only.",
+   "inherited from CBOM cbom_de8d814796: adapter-lockfiles — No registry lookups (PyPI/npm proxy metadata, CVE feeds) — offline, local files only.",
+   "inherited from CBOM cbom_de8d814796: adapter-lockfiles — Vendored code inside node_modules and checked-in third-party sources are other sources (source-code adapter scope).",
+   "inherited from CBOM cbom_de8d814796: adapter-lockfiles — Non-locked manifests (package.json without lock, loose requirements without lock) do not carry exact versions.",
+   "inherited from CBOM cbom_de8d814796: adapter-source-code — python, javascript, typescript, java, go only — the extension gate.",
+   "inherited from CBOM cbom_de8d814796: adapter-source-code — Binary files and files >2 MiB are skipped (declared in coverage with the reason); vendored/generated code is not filtered out separately.",
+   "inherited from CBOM cbom_de8d814796: adapter-source-code — Custom wrappers and aliased imports are not resolved to their primitives; a file's own names only.",
+   "inherited from CBOM cbom_de8d814796: adapter-source-code — No taint/data-flow analysis: whether the key generated reaches a long-term store is not determined here.",
+   "inherited from CBOM cbom_de8d814796: adapter-source-code — Code behind a false branch is indistinguishable from live code.",
+   "inherited from CBOM cbom_de8d814796: adapter-source-code — No semantic understanding of intent; this is a lexical-context detector, and its findings are 'inferred', never 'confirmed'.",
+   "inherited from CBOM cbom_de8d814796: adapter-ssh-config — This is the DECLARED sshd configuration. What the daemon actually offers on the wire is a live scan (engine ssh collector, ssh-keyscan SPKI fingerprints) — defaults apply for absent directives, and the running daemon may differ from the file.",
+   "inherited from CBOM cbom_de8d814796: adapter-ssh-config — Match/Per-connection conditional blocks are parsed as flat directives — context of the Match condition is not carried.",
+   "inherited from CBOM cbom_de8d814796: adapter-ssh-config — Include directives are not followed (sshd_config.d/* is invisible unless separately in scope).",
+   "inherited from CBOM cbom_de8d814796: adapter-ssh-config — OpenSSH directive vocabulary only; PuTTY/agent configs and SSH libraries in code are other sources.",
+   "inherited from CBOM cbom_de8d814796: adapter-ssh-config — HostKey paths are declarations; reading the key files is the certfile collector's job when separately authorized.",
+   "inherited from CBOM cbom_de8d814796: adapter-tls-config — This is the DECLARED configuration. What the server actually negotiates is a live handshake (engine tls collector) — the two may differ (versions, includes, overrides at runtime).",
+   "inherited from CBOM cbom_de8d814796: adapter-tls-config — nginx and Apache mod_ssl directives only — HAProxy, lighttpd, TLS libraries in code (OpenSSL config) and cloud-provider TLS policies are not parsed.",
+   "inherited from CBOM cbom_de8d814796: adapter-tls-config — nginx 'include' directives are not followed; a directive inside an included file is invisible to a run scoped on this file.",
+   "inherited from CBOM cbom_de8d814796: adapter-tls-config — Certificate/key files referenced by paths are recorded as references only — reading them is the certfile collector's job when separately authorized.",
+   "inherited from CBOM cbom_de8d814796: adapter-tls-config — Malformed lines (missing ';', macros, templating like {{var}}) are skipped and reported, not guessed.",
+   "inherited from CBOM cbom_de8d814796: cbom-builder-1.0.0 — declared path references (cert/key/hostkey) are joined by exact string equality with discovered asset locations; a same file under another path is not joined.",
+   "inherited from CBOM cbom_de8d814796: cbom-builder-1.0.0 — import↔manifest relations are joined by NAME equality (module name == package name): an aliased import or a package publishing under another name is NOT joined.",
+   "inherited from CBOM cbom_de8d814796: cbom-builder-1.0.0 — engine runs (chantier 74 contract) carry no coverage statement; their declared limits apply: local/authorized files only, TLS external view only.",
+   "inherited from CBOM cbom_de8d814796: cbom-builder-1.0.0 — the CBOM carries no risk scoring and no prioritization — assessment is chantier 79.",
+   "inherited from CBOM cbom_de8d814796: cbom-builder-1.0.0 — which algorithms a dependency package uses internally is NOT known here (lockfile adapter declared limit) — no library→algorithm relation is ever derived.",
+   "inherited from CBOM cbom_de8d814796: cbom-builder-1.0.0 — relation/observation states are carried verbatim from the store; the CBOM layer never promotes (no inferred -> confirmed, ever).",
+   "assessment method limit (79, inherited): exposure-map-bounded — exposure classes come from the versioned family map (assessment-engine-1.0.0); a family outside it stays 'unclassified' — never guessed.",
+   "assessment method limit (79, inherited): score-deterministic-bounded — the priority score is a pure function of the observed factors (weights versioned with the assessor); it ranks exposure, it does not measure business impact.",
+   "assessment method limit (79, inherited): no-client-environment — analysis runs over the laboratory CBOM fixtures and dataset — no real client estate is proven (founder's reserve on 78, conserved).",
+   "assessment method limit (79, inherited): impact-one-hop — impact propagation follows the CBOM relations one hop from each exposed asset; multi-hop blast radius is the risk-intelligence layer (chantier 80+).",
+   "assessment method limit (79, inherited): no-vulnerability-claims — an exposure class is a published algorithm-family property; NO field of this document claims a demonstrated vulnerability on the estate.",
+   "migration engine limit (80, inherited): multi-hop-depth-bounded — propagation walks are depth-bounded (default 4) — an impact beyond the bound is NOT seen and the bound is declared in the document.",
+   "migration engine limit (80, inherited): paths-truncated — at most 8 paths are kept per (source, reached) pair — the dropped ones are counted in quality.paths_truncated, never hidden.",
+   "migration engine limit (80, inherited): propagation-reading-not-discovery — the propagation reads the CBOM relations, it discovers nothing: an absent path is never proof of an absent dependency (the CBOM blind spots are inherited).",
+   "migration engine limit (80, inherited): foundations-not-execution — scenarios are drafted, work packages proposed — the 80 plans nothing, schedules nothing (chantier 81) and migrates nothing; an approval is a human decision, not a delivery.",
+   "migration engine limit (80, inherited): targets-are-classes — proposed targets stay at the published-class level of the versioned map — no algorithm version, parameter set or library is ever pinned by this layer.",
+   "migration engine limit (80, inherited): no-client-environment — analysis runs over the laboratory CBOM and assessment fixtures — no real enterprise architecture is proven (founder's reserve, conserved).",
+   "orchestration engine limit (81): ordering-not-execution — the schedule ORDERS governed packages (positions respect dependencies); it books no calendar, reserves no window and runs nothing — an approved, ordered, ready package still authorizes nothing here.",
+   "orchestration engine limit (81): readiness-is-not-authorization — readiness verifies PRECONDITIONS on the consumed data; it confers no right to run anything — a real run of any operation needs its own authorizations and controls, distinct from plan approval (founder rule 6), and this layer provides none of them.",
+   "orchestration engine limit (81): approval-bounded-to-recorded-scope — an approval is valid for the exact recorded scope fingerprint; any drift detected at revalidation marks the decision stale — never silently revalidated, and the re-approval is a fresh human passage.",
+   "orchestration engine limit (81): no-execution-authority — the layer confers no authority to run anything — an approved, ordered and ready package still authorizes nothing; a real run of any operation needs its own authorizations and controls, distinct from plan approval (founder rule 6), and none exist at this layer.",
+   "orchestration engine limit (81): no-live-estate — the drift detector compares two RECORDED migrations; the engine observes no live estate — a change nobody re-records is not detected (the stratified chain's reserve, conserved).",
+   "orchestration engine limit (81): scheduling-bounded-to-program — dependency edges derive from the consumed migration's blast radius and shared scopes only — coordination needs outside the recorded graph are not seen.",
+   "orchestration engine limit (81): no-client-environment — the reference program runs over the laboratory estate — no real enterprise governance workflow is proven (founder's reserve, conserved)."
+  ],
+  "recommendations": [
+   {
+    "status": "recommended",
+    "what": "Run the human decision passage on the governed package(s) before any readiness claim",
+    "why": "a proposed package never becomes approved automatically — and the engine never settles its own (founder rule 1)"
+   },
+   {
+    "status": "recommended",
+    "what": "Resolve the uncertain scopes before treating any readiness",
+    "why": "1 package(s) carry uncertain scope — potential impacts are not a coordination perimeter until verified"
+   },
+   {
+    "status": "recommended",
+    "what": "Re-evaluate the program after every recorded estate change",
+    "why": "an approval is bounded to its recorded scope fingerprint — a dependency that changes afterwards stale-marks the decisions it touches (the founder's own test case)"
+   }
+  ],
+  "uncertainties": [
+   "the drift detector compares RECORDED migrations only — a dependency that nobody re-records is not detected (no live estate at this layer)",
+   "1 impacted pair(s) rest on degraded chains in the consumed migration — the scopes that inherit them stay blocked until the inferred relations are verified",
+   "9 truncated path(s) in the consumed propagation — the blast radius the schedule reads is itself bounded"
+  ]
+ },
+ "verifications": [
+  {
+   "code": "v-scope-fidelity",
+   "declared": "37/37 scope(s) == the consumed packages",
+   "detail": "scope confirmed + uncertain verbatim from migration mig_bd794531ef",
+   "ok": true,
+   "recomputed": "37/37 scope(s) == the consumed packages",
+   "subject": "packages"
+  },
+  {
+   "code": "v-schedule-respects-edges",
+   "declared": "8 hard + 0 coordination edge(s) respected, 2 coordination group(s) declared (5 member(s))",
+   "detail": "every edge runs strictly forward or inside its declared coordination group",
+   "ok": true,
+   "recomputed": "8 hard + 0 coordination edge(s) respected, 2 coordination group(s) declared (5 member(s))",
+   "subject": "schedule"
+  },
+  {
+   "code": "v-readiness-recomputed",
+   "declared": "{\"blocked\": 15, \"pending-approval\": 22}",
+   "detail": "the declared readiness equals the one recomputed from the preconditions — a blocked package is never presented as ready",
+   "ok": true,
+   "recomputed": "{\"blocked\": 15, \"pending-approval\": 22}",
+   "subject": "packages"
+  },
+  {
+   "code": "v-decisions-complete",
+   "declared": "0 entr(ies), all complete, none machine-settled",
+   "detail": "every entry carries author, date, motive and scope reference",
+   "ok": true,
+   "recomputed": "0 entr(ies), all complete, none machine-settled",
+   "subject": "decision log"
+  },
+  {
+   "code": "v-fingerprints-consistent",
+   "declared": "37/37 fingerprint(s) recomputed from the scope arrays",
+   "detail": "an approval recorded against another scope is stale — never silently valid",
+   "ok": true,
+   "recomputed": "37/37 fingerprint(s) recomputed from the scope arrays",
+   "subject": "packages"
+  }
+ ]
+}

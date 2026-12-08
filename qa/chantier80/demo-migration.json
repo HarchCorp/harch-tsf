@@ -1,11 +1,11 @@
 {
  "chantier": 80,
- "generated_at": "2026-12-08T09:34:35Z",
+ "generated_at": "2026-12-08T11:15:47Z",
  "title": "Démonstration de référence — Multi-hop Dependency Intelligence & Migration Foundations",
  "migration": {
-  "id": "mig_e2cc2d6a56",
-  "assessment_id": "asm_e91f47261b",
-  "cbom_id": "cbom_8909c1565d",
+  "id": "mig_2e226f3c7e",
+  "assessment_id": "asm_a3f2f02f01",
+  "cbom_id": "cbom_ba3dddda36",
   "counts": {
    "sources": 37,
    "blast_radius_entries": 59,
@@ -29,8 +29,8 @@
    "recommendations": 4
   },
   "engine": "migration-intelligence-1.0.0",
-  "evidence_id": "ev_f2395ec66786",
-  "sha256": "3f922c5cc29da11c368a7c8f6a13a0203bb71928e4db1a0a3358ac41df906b47",
+  "evidence_id": "ev_1164cb6403de",
+  "sha256": "c757e1d8f7cb62c76ded8a89a909fb21398a342f1c5c4706679ea18e3390edc8",
   "bytes": 275087
  },
  "steps": [
@@ -38,7 +38,7 @@
    "n": 1,
    "step": "L'état de référence est construit (77 → 78 → 79 → 80)",
    "ok": true,
-   "detail": "CBOM cbom_8909c1565d (87 actifs, 44 relations) → assessment asm_e91f47261b → migration mig_e2cc2d6a56 — la couche 80 consomme l'assessment ENREGISTRÉ, elle ne ré-observe rien"
+   "detail": "CBOM cbom_ba3dddda36 (87 actifs, 44 relations) → assessment asm_a3f2f02f01 → migration mig_2e226f3c7e — la couche 80 consomme l'assessment ENREGISTRÉ, elle ne ré-observe rien"
   },
   {
    "n": 2,
@@ -56,7 +56,7 @@
    "n": 4,
    "step": "Une chaîne avec relation inférée reste explicitement incertaine",
    "ok": true,
-   "detail": "1 chemin dégradé (≥ 1 saut inféré) reste « potential » — l'état du chemin = l'état de son maillon le plus faible ; la tentative de promotion avec preuve fabriquée : migration mig_e2cc2d6a56 REFUSED by the anti-confusion gates: hops-carry-real-relations (5"
+   "detail": "1 chemin dégradé (≥ 1 saut inféré) reste « potential » — l'état du chemin = l'état de son maillon le plus faible ; la tentative de promotion avec preuve fabriquée : migration mig_2e226f3c7e REFUSED by the anti-confusion gates: hops-carry-real-relations (5"
   },
   {
    "n": 5,
@@ -68,19 +68,19 @@
    "n": 6,
    "step": "Les scénarios et work packages sont des FONDATIONS",
    "ok": true,
-   "detail": "37 scénarios « drafted » (chacun hérite priorité du 79, rayon, contraintes activées et incertitudes) + 37 packages « proposed » (cibles au niveau classe publiée, scope confirmé séparé du scope incertain) ; 33 avec cible proposée ; refus exécutés : work package « approved » d'office (mur c) → migration mig_e2cc2d6a56 REFUSED by the  ; migrates-to présent (mur c) → migration mig_e2cc2d6a56 REFUSED b"
+   "detail": "37 scénarios « drafted » (chacun hérite priorité du 79, rayon, contraintes activées et incertitudes) + 37 packages « proposed » (cibles au niveau classe publiée, scope confirmé séparé du scope incertain) ; 33 avec cible proposée ; refus exécutés : work package « approved » d'office (mur c) → migration mig_2e226f3c7e REFUSED by the  ; migrates-to présent (mur c) → migration mig_2e226f3c7e REFUSED b"
   },
   {
    "n": 7,
    "step": "Le passage humain d'un work package — le moteur ne décide pas",
    "ok": true,
-   "detail": "package wp_d92c942d50 : proposed → requires-human-decision (requested_by founder) → « approved » par Vitalcheffe — une approbation est une décision humaine, jamais une livraison ; le moteur migration-intelligence-1.0.0 qui tente de décider : REFUSÉ ; 3 versions en store"
+   "detail": "package wp_548684667b : proposed → requires-human-decision (requested_by founder) → « approved » par Vitalcheffe — une approbation est une décision humaine, jamais une livraison ; le moteur migration-intelligence-1.0.0 qui tente de décider : REFUSÉ ; 3 versions en store"
   },
   {
    "n": 8,
    "step": "Export → ré-ingestion immuable — l'organisation rivale ne voit rien",
    "ok": true,
-   "detail": "sha256 3f922c5cc29d… identique, preuve content-addressed ev_f2395ec66786 identique dans le second tenant ; rival : refusée, listés : 0"
+   "detail": "sha256 c757e1d8f7cb… identique, preuve content-addressed ev_1164cb6403de identique dans le second tenant ; rival : refusée, listés : 0"
   }
  ],
  "all_ok": true

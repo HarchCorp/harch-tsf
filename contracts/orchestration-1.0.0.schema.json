@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/orchestration-1.0.0.json",
+  "title": "TSF Orchestration contract v1.0.0 (chantier 81)",
+  "description": "The governed transformation program layer (ADR-T012). The founder's mandate made executable: 'transformer des packages de migration proposés en programmes de travail gouvernés, approuvables, ordonnés et vérifiables' — with the rule 'je ne voudrais pas que le 81 devienne un moteur d'exécution de migrations'. Eight machine-enforced anti-confusion walls: a package governed here is NEVER auto-approved (statuses 'proposed' at birth, approval only through the human passage with a COMPLETE decision record — author, date, motive, scope reference); an approval is not an execution (zero execution vocabulary, zero migrates-to — ever); a blocked package is never presented as ready (declared readiness must be the recomputed one); a scope modification invalidates the concerned validations (an approval is bounded to its recorded scope fingerprint; drift marks it 'stale' with old and new cited — a hidden staleness is REFUSED); every decision carries author+date+motive+scope reference; the layer confers NO execution authorization — and the document must DECLARE that limit; verifications are independent of declarations (recomputed values compared, a divergence refused); the limitations inherit the CBOM blind spots AND the assessor method limits AND the migration engine limits AND the orchestration engine's own, verbatim.",
+  "type": "object",
+  "required": ["id", "engagement_id", "migration_id", "assessment_id", "cbom_id", "generated_at", "engine", "program", "verifications", "report", "quality"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^orc_[a-z0-9]{10}$", "description": "Content-independent identity issued by the orchestration engine."},
+    "engagement_id": {"type": "string", "pattern": "^eng_[a-z0-9_]{4,64}$"},
+    "migration_id": {"type": "string", "pattern": "^mig_[a-z0-9]{10}$", "description": "The CONSUMED migration intelligence — the chain is stratified: discovery 77 → CBOM 78 → assessment 79 → migration intelligence 80 → orchestration 81; this layer inherits, it never re-observes."},
+    "assessment_id": {"type": "string", "pattern": "^asm_[a-z0-9]{10}$"},
+    "cbom_id": {"type": "string", "pattern": "^cbom_[a-z0-9]{10}$"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "engine": {"type": "string", "maxLength": 64, "description": "Producer identity, e.g. orchestration-1.0.0 — the reproducibility pin (the versioned precondition vocabulary and schedule rules are part of it)."},
+    "revalidated_against": {
+      "type": "object",
+      "required": ["migration_id", "at", "drifts", "stale_decisions"],
+      "additionalProperties": false,
+      "description": "Present after a re-evaluation: the program's scopes were re-aligned to a NEWER recorded migration and the settled decisions whose scope moved were marked stale. The drift gate reads this target when present.",
+      "properties": {
+        "migration_id": {"type": "string", "pattern": "^mig_[a-z0-9]{10}$"},
+        "at": {"type": "string", "format": "date-time"},
+        "drifts": {"type": "integer", "minimum": 0},
+        "stale_decisions": {"type": "integer", "minimum": 0}
+      }
+    },
+    "program": {
+      "type": "object",
+      "required": ["packages", "schedule", "preconditions"],
+      "additionalProperties": false,
+      "properties": {
+        "packages": {
+          "type": "array",
+          "description": "Livrables 1+2 — the governed work program, one governed package per consumed migration work package. Each carries the scope VERBATIM from the 80 package, the priority inherited VERBATIM from the 79 (via the scenario), the scope fingerprint (the drift detector's basis), the governance status, the readiness recomputed from the preconditions, and the decision log (every entry: author, date, motive, scope reference).",
+          "items": {
+            "type": "object",
+            "required": ["id", "migration_wp_id", "scenario_id", "source_asset_id", "title", "priority_basis", "scope_confirmed", "scope_uncertain", "scope_fingerprint", "inherited_status", "governance_status", "decision_validity", "readiness", "activated_constraint_codes", "decision_log"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+              "migration_wp_id": {"type": "string", "maxLength": 128, "description": "The consumed migration work package id — the citation back to the 80."},
+              "scenario_id": {"type": "string", "maxLength": 128},
+              "source_asset_id": {"type": "string", "maxLength": 200},
+              "title": {"type": "string", "maxLength": 256},
+              "priority_basis": {
+                "type": "object",
+                "required": ["score", "justification", "decision_status"],
+                "additionalProperties": false,
+                "description": "The priority of the consumed assessment, projected VERBATIM through the 80 scenario — the 81 does not re-score.",
+                "properties": {
+                  "score": {"type": "number", "minimum": 0, "maximum": 100},
+                  "justification": {"type": "array", "items": {"type": "string", "maxLength": 64}},
+                  "decision_status": {"type": "string", "enum": ["computed", "requires-human-validation", "validated"]}
+                }
+              },
+              "scope_confirmed": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 200}, "description": "VERBATIM from the consumed work package — the coordination scope; a divergence from the 80 package is REFUSED at the record gate."},
+              "scope_uncertain": {"type": "array", "items": {"type": "string", "maxLength": 200}, "description": "VERBATIM — kept separate from the confirmed scope, never merged."},
+              "scope_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{16}$", "description": "sha256 over the sorted scope — the boundary an approval is recorded against; drift against it is what marks a settled decision 'stale'."},
+              "inherited_status": {"type": "string", "enum": ["proposed", "requires-human-decision", "approved", "declined"], "description": "The consumed package's status at consumption time — transparency only: the 80's settlement settles the FOUNDATION, the program's governance starts fresh at 'proposed' (an approval never inherits automatically)."},
+              "governance_status": {"type": "string", "enum": ["proposed", "requires-human-decision", "approved", "declined"], "description": "ANTI-CONFUSION WALL — proposed at birth; approved/declined exist ONLY through the human passage with a complete decision record; nothing here means any operation was run."},
+              "decision_validity": {"type": "string", "enum": ["valid", "stale"], "description": "valid at birth and at settle time; 'stale' when a scope drift invalidated a settled decision — never silently revalidated."},
+              "readiness": {"type": "string", "enum": ["ready", "pending-approval", "blocked", "declined"], "description": "The RECOMPUTED precondition verification — ready is NOT an authorization to execute anything (this layer runs nothing)."},
+              "blocking_reasons": {
+                "type": "array",
+                "description": "REQUIRED when readiness is 'blocked' — each blocking precondition with its code and cited basis.",
+                "items": {
+                  "type": "object",
+                  "required": ["code", "detail", "basis"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {"type": "string", "enum": ["b-uncertain-scope", "b-standardization-pending", "b-internals-unknown", "b-not-assessable-dependents", "b-approval-stale", "b-upstream-unresolved"]},
+                    "detail": {"type": "string", "maxLength": 256},
+                    "basis": {"type": "string", "maxLength": 256, "description": "The consumed source the blocker leans on — never invented."}
+                  }
+                }
+              },
+              "activated_constraint_codes": {"type": "array", "items": {"type": "string", "maxLength": 64}, "description": "The codes of the scenario's activated migration constraints — the readiness preconditions read them, never invent them."},
+              "decision_log": {
+                "type": "array",
+                "description": "The traceable approval trail. Every entry carries author, date, motive and scope reference (founder rule 5). Kinds: decision-requested / decision-settled (humans) / scope-drift (the engine DETECTS and records — detection is not a decision).",
+                "items": {
+                  "type": "object",
+                  "required": ["kind", "by", "at", "motive", "scope_ref"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {"type": "string", "enum": ["decision-requested", "decision-settled", "scope-drift"]},
+                    "by": {"type": "string", "maxLength": 64, "description": "The author — a person for requests and settlements; the engine only appears on scope-drift detections."},
+                    "at": {"type": "string", "format": "date-time"},
+                    "motive": {"type": "string", "minLength": 1, "maxLength": 512, "description": "REQUIRED — a decision without a motive is REFUSED."},
+                    "scope_ref": {"type": "string", "pattern": "^[a-f0-9]{16}$", "description": "The scope fingerprint the entry was recorded against."},
+                    "decision": {"type": "string", "enum": ["approved", "declined"], "description": "REQUIRED on decision-settled entries."},
+                    "new_scope_ref": {"type": "string", "pattern": "^[a-f0-9]{16}$", "description": "REQUIRED on scope-drift entries — the scope moved to this."}
+                  },
+                  "allOf": [
+                    {"if": {"properties": {"kind": {"const": "decision-settled"}}, "required": ["kind"]}, "then": {"required": ["decision"]}},
+                    {"if": {"properties": {"kind": {"const": "scope-drift"}}, "required": ["kind"]}, "then": {"required": ["new_scope_ref"]}}
+                  ]
+                }
+              }
+            },
+            "allOf": [
+              {"if": {"properties": {"governance_status": {"const": "approved"}}, "required": ["governance_status"]}, "then": {"properties": {"decision_log": {"contains": {"properties": {"kind": {"const": "decision-settled"}}}}}}},
+              {"if": {"properties": {"governance_status": {"const": "declined"}}, "required": ["governance_status"]}, "then": {"properties": {"decision_log": {"contains": {"properties": {"kind": {"const": "decision-settled"}}}}}}},
+              {"if": {"properties": {"governance_status": {"const": "requires-human-decision"}}, "required": ["governance_status"]}, "then": {"properties": {"decision_log": {"contains": {"properties": {"kind": {"const": "decision-requested"}}}}}}},
+              {"if": {"properties": {"readiness": {"const": "blocked"}}, "required": ["readiness"]}, "then": {"required": ["blocking_reasons"], "properties": {"blocking_reasons": {"minItems": 1}}}},
+              {"if": {"properties": {"decision_validity": {"const": "stale"}}, "required": ["decision_validity"]}, "then": {"properties": {"decision_log": {"contains": {"properties": {"kind": {"const": "scope-drift"}}}}}}},
+              {"if": {"properties": {"readiness": {"const": "ready"}}, "required": ["readiness"]}, "then": {"properties": {"governance_status": {"const": "approved"}, "decision_validity": {"const": "valid"}}}}
+            ]
+          }
+        },
+        "schedule": {
+          "type": "object",
+          "required": ["edges", "coordination_edges", "coordination_conflicts", "order", "cycles"],
+          "additionalProperties": false,
+          "description": "Livrable 3 — dependency-aware ordering. Hard edges derive from the consumed migration's blast radius (the source of B inside the blast radius of the source of A — the edge carries the radius state); coordination edges from shared confirmed scope (oriented by the inherited priority). Positions respect dependencies FIRST, priority orders the rest; strongly-connected groups are DETECTED, counted and declared — never silently broken. An ordering, not a calendar: no dates, no windows, nothing booked.",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "description": "Hard dependency edges between governed packages — derived from the consumed migration's blast radius, never invented.",
+              "items": {
+                "type": "object",
+                "required": ["from_gp", "to_gp", "edge_state", "basis"],
+                "additionalProperties": false,
+                "properties": {
+                  "from_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                  "to_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                  "edge_state": {"type": "string", "enum": ["confirmed", "potential"], "description": "The blast-radius entry's state — an uncertain dependency stays visibly uncertain."},
+                  "basis": {"type": "string", "maxLength": 256, "description": "The consumed blast-radius entry the edge derives from."}
+                }
+              }
+            },
+            "coordination_edges": {
+              "type": "array",
+              "description": "Soft ordering between packages sharing confirmed scope — oriented by the inherited priority, added only when no hard edge exists between the pair.",
+              "items": {
+                "type": "object",
+                "required": ["from_gp", "to_gp", "shared_assets", "basis"],
+                "additionalProperties": false,
+                "properties": {
+                  "from_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                  "to_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                  "shared_assets": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 200}},
+                  "basis": {"type": "string", "maxLength": 256}
+                }
+              }
+            },
+            "coordination_conflicts": {
+              "type": "array",
+              "description": "Priority preferences contradicted by the dependency topology — DROPPED, counted and declared, never silently broken.",
+              "items": {
+                "type": "object",
+                "required": ["from_gp", "to_gp", "shared_assets", "basis"],
+                "additionalProperties": false,
+                "properties": {
+                  "from_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                  "to_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                  "shared_assets": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 200}},
+                  "basis": {"type": "string", "maxLength": 256}
+                }
+              }
+            },
+            "order": {
+              "type": "array",
+              "description": "The deterministic positions — a pure function of the consumed migration.",
+              "items": {
+                "type": "object",
+                "required": ["position", "gp_id", "depends_on", "coordinates_with", "cycle_group"],
+                "additionalProperties": false,
+                "properties": {
+                  "position": {"type": "integer", "minimum": 1},
+                  "gp_id": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                  "depends_on": {"type": "array", "items": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"}, "description": "Hard predecessors cited at this position."},
+                  "coordinates_with": {"type": "array", "items": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"}, "description": "Coordination predecessors (shared scope)."},
+                  "cycle_group": {"type": ["integer", "null"], "description": "The coordination group the package belongs to when its blast radius is mutually entangled with others — declared, never hidden."}
+                }
+              }
+            },
+            "cycles": {
+              "type": "array",
+              "description": "The declared coordination groups (strongly-connected components over the hard edges) — mutual blast entanglement, honestly counted.",
+              "items": {
+                "type": "object",
+                "required": ["members", "edges"],
+                "additionalProperties": false,
+                "properties": {
+                  "members": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"}},
+                  "edges": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["from_gp", "to_gp", "edge_state"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "from_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                        "to_gp": {"type": "string", "pattern": "^gp_[a-z0-9]{10}$"},
+                        "edge_state": {"type": "string", "enum": ["confirmed", "potential"]}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "description": "Livrable 4 — the versioned readiness precondition vocabulary: what each blocking code checks and where it reads from. The engine reads the consumed documents; it invents no precondition.",
+          "items": {
+            "type": "object",
+            "required": ["code", "checks", "reads"],
+            "additionalProperties": false,
+            "properties": {
+              "code": {"type": "string", "enum": ["b-uncertain-scope", "b-standardization-pending", "b-internals-unknown", "b-not-assessable-dependents", "b-approval-stale", "b-upstream-unresolved"]},
+              "checks": {"type": "string", "maxLength": 256},
+              "reads": {"type": "string", "maxLength": 256, "description": "The consumed source the precondition reads."}
+            }
+          }
+        }
+      }
+    },
+    "verifications": {
+      "type": "array",
+      "description": "Livrable 5 — the INDEPENDENT verification results: each recomputes from the consumed sources and compares to what the document declares — a divergence is a refusal, not a warning.",
+      "items": {
+        "type": "object",
+        "required": ["code", "subject", "ok", "recomputed", "declared", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string", "enum": ["v-scope-fidelity", "v-schedule-respects-edges", "v-readiness-recomputed", "v-decisions-complete", "v-fingerprints-consistent"]},
+          "subject": {"type": "string", "maxLength": 64},
+          "ok": {"type": "boolean"},
+          "recomputed": {"type": "string", "maxLength": 128, "description": "What the recomputation found — independent of any declaration."},
+          "declared": {"type": "string", "maxLength": 128},
+          "detail": {"type": "string", "maxLength": 256}
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": ["conclusions", "evidence", "limitations", "uncertainties", "recommendations"],
+      "additionalProperties": false,
+      "description": "The five mandatory sections. limitations inherit the CBOM blind spots verbatim AND the assessor method limits verbatim AND the migration engine limits verbatim PLUS the orchestration engine's own — the whole chain of what is not known, and it MUST carry the declared no-execution-authority limit.",
+      "properties": {
+        "conclusions": {"type": "array", "items": {"type": "string", "maxLength": 512}},
+        "evidence": {"type": "array", "items": {"type": "string", "maxLength": 256}},
+        "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 512}, "description": "CBOM blind spots (verbatim, cited) + assessment method limits (verbatim) + migration engine limits (verbatim) + orchestration engine limits — an emptied inheritance is REFUSED."},
+        "uncertainties": {"type": "array", "items": {"type": "string", "maxLength": 512}},
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["what", "why", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "what": {"type": "string", "maxLength": 256},
+              "why": {"type": "string", "maxLength": 512},
+              "status": {"type": "string", "enum": ["recommended"], "description": "A recommendation is 'recommended' — nothing here is run, booked or delivered."}
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["counts", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "counts": {"type": "object", "required": ["packages", "packages_by_governance", "packages_by_readiness", "packages_by_validity", "schedule_positions", "schedule_edges", "schedule_coordination_edges", "schedule_coordination_conflicts", "schedule_cycles", "schedule_cycle_members", "blocking_reasons", "decisions_logged", "stale_decisions", "verifications", "recommendations"], "additionalProperties": false, "properties": {"packages": {"type": "integer", "minimum": 0}, "packages_by_governance": {"type": "object"}, "packages_by_readiness": {"type": "object"}, "packages_by_validity": {"type": "object"}, "schedule_positions": {"type": "integer", "minimum": 0}, "schedule_edges": {"type": "integer", "minimum": 0}, "schedule_coordination_edges": {"type": "integer", "minimum": 0}, "schedule_coordination_conflicts": {"type": "integer", "minimum": 0}, "schedule_cycles": {"type": "integer", "minimum": 0}, "schedule_cycle_members": {"type": "integer", "minimum": 0}, "blocking_reasons": {"type": "integer", "minimum": 0}, "decisions_logged": {"type": "integer", "minimum": 0}, "stale_decisions": {"type": "integer", "minimum": 0}, "verifications": {"type": "integer", "minimum": 0}, "recommendations": {"type": "integer", "minimum": 0}}},
+        "checks": {"type": "array", "items": {"type": "object", "required": ["check", "ok", "detail"], "additionalProperties": false, "properties": {"check": {"type": "string", "maxLength": 48}, "ok": {"type": "boolean"}, "detail": {"type": "string", "maxLength": 256}}}}
+      }
+    },
+    "notes": {"type": "string", "maxLength": 2048}
+  }
+}

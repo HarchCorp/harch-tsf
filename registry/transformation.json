@@ -3,6 +3,29 @@
  "program": "Harch Quantum-Safe Transformation System",
  "components": [
   {
+   "id": "discovery-adapter-contract",
+   "name": "Discovery adapter + coverage contracts (the honesty gate)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "discovery-adapter-1.0.0 + coverage-statement-1.0.0 + discovery-run-1.1.0 (additive): an adapter without a declared limit is contract-INVALID; the store REFUSES an adapter run without coverage; asset-1.1.0 closes the 74 enum gap",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k 'contract or coverage_gate or asset_v11'",
+     "expect": "passed"
+    },
+    {
+     "claim": "All 11 example documents validate under check-all (incl. the 3 new chantier 77 contracts)",
+     "where": "cmd:python3 validator/tsfvalidate.py check-all examples/",
+     "expect": "VALID   discovery-adapter"
+    }
+   ],
+   "limits": [
+    "Coverage is declared per-run, enforced at the store — it does not yet flow to the public site (chantier 85) or an API (chantier 83)"
+   ],
+   "owner_chantier": 77
+  },
+  {
    "id": "discovery-certfile",
    "name": "Certificate & key file discovery (engine)",
    "layer": 1,
@@ -20,6 +43,89 @@
     "Local/authorized files only; no network-wide discovery"
    ],
    "owner_chantier": 75
+  },
+  {
+   "id": "discovery-lockfiles",
+   "name": "Dependency manifest adapter (pip / npm / go.mod)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "adapter-lockfiles-1.0.0: manifests FULLY parsed (no silent filtering), crypto-relevance from an explicit versioned map; non-crypto dependencies never invented as crypto assets",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k lockfile",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Package-level relevance only — which algorithms a dependency uses is NOT known here; no registry lookups; pip/npm/go.mod only"
+   ],
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-pipeline",
+   "name": "Reproducible per-source discovery pipeline + authorized perimeter",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Perimeter gate (out-of-scope refused BEFORE reading bytes), input fingerprint, content-addressed evidence, gated run record, validated ingestion — the founder's 8-step demo passes 8/8 by execution",
+     "where": "cmd:python3 qa/chantier77/demo-discovery.py",
+     "expect": "8/8 étapes passées"
+    },
+    {
+     "claim": "Same authorized inputs → same fingerprint + same result hash + evidence reuse (idempotent)",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k reproducible",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Ingestion ceases to be engine-only, but the pipeline is library-level — no HTTP API (chantier 83), no scheduling (chantier 82)"
+   ],
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-source-code",
+   "name": "Source-code cryptographic discovery (contextual adapter)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "adapter-source-code-1.1.0 (78 FP/FN fixes, version bumped): contextual analysis (comment/string/code classification, import tracking, key-size extraction, per-finding confidence) on real fixtures; comment mentions are never usage findings",
+     "where": "cmd:cd /home/z/my-project/ecosystem/harch-tsf && python3 -m pytest tests/test_discovery.py -q -k source_code",
+     "expect": "passed"
+    },
+    {
+     "claim": "The adapter's declared contract validates (sees + does_not_see, finding_state inferred)",
+     "where": "cmd:python3 validator/tsfvalidate.py check examples/discovery-adapter__source-code.json discovery-adapter",
+     "expect": "VALID"
+    }
+   ],
+   "limits": [
+    "No dataflow, no cross-file resolution, no dead-code elimination, no semantics — a lexical-context detector, findings 'inferred' never 'confirmed'",
+    "python, javascript, typescript, java, go only"
+   ],
+   "owner_chantier": 77
+  },
+  {
+   "id": "discovery-ssh-config",
+   "name": "Declared SSH configuration adapter (OpenSSH)",
+   "layer": 1,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "adapter-ssh-config-1.0.0: Ciphers / MACs / KexAlgorithms / HostKeyAlgorithms / HostKey directives parsed token by token, state 'declared'",
+     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k ssh_config",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Declared sshd configuration, not the running daemon's offer; Include not resolved; Match blocks flattened"
+   ],
+   "owner_chantier": 77
   },
   {
    "id": "discovery-tls",
@@ -48,30 +154,6 @@
    "owner_chantier": 75
   },
   {
-   "id": "discovery-source-code",
-   "name": "Source-code cryptographic discovery (contextual adapter)",
-   "layer": 1,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "adapter-source-code-1.1.0 (78 FP/FN fixes, version bumped): contextual analysis (comment/string/code classification, import tracking, key-size extraction, per-finding confidence) on real fixtures; comment mentions are never usage findings",
-     "where": "cmd:cd /home/z/my-project/ecosystem/harch-tsf && python3 -m pytest tests/test_discovery.py -q -k source_code",
-     "expect": "passed"
-    },
-    {
-     "claim": "The adapter's declared contract validates (sees + does_not_see, finding_state inferred)",
-     "where": "cmd:python3 validator/tsfvalidate.py check examples/discovery-adapter__source-code.json discovery-adapter",
-     "expect": "VALID"
-    }
-   ],
-   "limits": [
-    "No dataflow, no cross-file resolution, no dead-code elimination, no semantics — a lexical-context detector, findings 'inferred' never 'confirmed'",
-    "python, javascript, typescript, java, go only"
-   ],
-   "owner_chantier": 77
-  },
-  {
    "id": "discovery-tls-config",
    "name": "Declared TLS configuration adapter (nginx / Apache)",
    "layer": 1,
@@ -90,86 +172,55 @@
    "owner_chantier": 77
   },
   {
-   "id": "discovery-ssh-config",
-   "name": "Declared SSH configuration adapter (OpenSSH)",
+   "id": "fpfn-source-code",
+   "name": "Source-code adapter FP/FN wall (founder axis #2, adapter 1.1.0)",
    "layer": 1,
    "repo": "harch-tsf",
    "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "adapter-ssh-config-1.0.0: Ciphers / MACs / KexAlgorithms / HostKeyAlgorithms / HostKey directives parsed token by token, state 'declared'",
-     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k ssh_config",
+     "claim": "The tricky fixtures assert per line: comment mentions never findings, bare identifiers never findings, real usages always found; two measured false negatives fixed in adapter-source-code-1.1.0 (case-insensitive literals, sha384 references)",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'fpfn or same_inputs_same_findings or version_pinned'",
      "expect": "passed"
     }
    ],
    "limits": [
-    "Declared sshd configuration, not the running daemon's offer; Include not resolved; Match blocks flattened"
+    "python/javascript/typescript/java/go only; the fixture wall is bounded — real client codebases will exercise unknown cases"
    ],
-   "owner_chantier": 77
+   "owner_chantier": 78
   },
   {
-   "id": "discovery-lockfiles",
-   "name": "Dependency manifest adapter (pip / npm / go.mod)",
+   "id": "perimeter-hardening",
+   "name": "Authorized perimeter realpath gate (founder axis #1)",
    "layer": 1,
    "repo": "harch-tsf",
    "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "adapter-lockfiles-1.0.0: manifests FULLY parsed (no silent filtering), crypto-relevance from an explicit versioned map; non-crypto dependencies never invented as crypto assets",
-     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k lockfile",
+     "claim": "Symlink escapes (a link inside the granted scope pointing outside), traversal inside a matching glob, and absolute outside paths are refused BEFORE any byte is read; benign in-scope symlinks and relative forms still pass",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k perimeter",
      "expect": "passed"
     }
    ],
    "limits": [
-    "Package-level relevance only — which algorithms a dependency uses is NOT known here; no registry lookups; pip/npm/go.mod only"
+    "Library-level gate; hardening for future network sources is chantier 79+"
    ],
-   "owner_chantier": 77
+   "owner_chantier": 78
   },
   {
-   "id": "discovery-adapter-contract",
-   "name": "Discovery adapter + coverage contracts (the honesty gate)",
-   "layer": 1,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
+   "id": "evidence-register",
+   "name": "Business context register (engine)",
+   "layer": 2,
+   "repo": "harch-crypto-engine",
+   "maturity": "end-to-end-tested",
    "evidence": [
     {
-     "claim": "discovery-adapter-1.0.0 + coverage-statement-1.0.0 + discovery-run-1.1.0 (additive): an adapter without a declared limit is contract-INVALID; the store REFUSES an adapter run without coverage; asset-1.1.0 closes the 74 enum gap",
-     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k 'contract or coverage_gate or asset_v11'",
-     "expect": "passed"
-    },
-    {
-     "claim": "All 11 example documents validate under check-all (incl. the 3 new chantier 77 contracts)",
-     "where": "cmd:python3 validator/tsfvalidate.py check-all examples/",
-     "expect": "VALID   discovery-adapter"
+     "claim": "Business register (protects/sensitivity/horizon) preserved through TSF ingestion — 12 entries verified",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
     }
    ],
-   "limits": [
-    "Coverage is declared per-run, enforced at the store — it does not yet flow to the public site (chantier 85) or an API (chantier 83)"
-   ],
-   "owner_chantier": 77
-  },
-  {
-   "id": "discovery-pipeline",
-   "name": "Reproducible per-source discovery pipeline + authorized perimeter",
-   "layer": 1,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Perimeter gate (out-of-scope refused BEFORE reading bytes), input fingerprint, content-addressed evidence, gated run record, validated ingestion — the founder's 8-step demo passes 8/8 by execution",
-     "where": "cmd:python3 qa/chantier77/demo-discovery.py",
-     "expect": "8/8 étapes passées"
-    },
-    {
-     "claim": "Same authorized inputs → same fingerprint + same result hash + evidence reuse (idempotent)",
-     "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k reproducible",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Ingestion ceases to be engine-only, but the pipeline is library-level — no HTTP API (chantier 83), no scheduling (chantier 82)"
-   ],
-   "owner_chantier": 77
+   "owner_chantier": 74
   },
   {
    "id": "inventory-engine",
@@ -195,19 +246,28 @@
    "owner_chantier": 74
   },
   {
-   "id": "evidence-register",
-   "name": "Business context register (engine)",
+   "id": "kb-sync",
+   "name": "Canonical KB synchronization (engine → public scanner)",
    "layer": 2,
-   "repo": "harch-crypto-engine",
-   "maturity": "end-to-end-tested",
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "Business register (protects/sensitivity/horizon) preserved through TSF ingestion — 12 entries verified",
-     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
-     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
+     "claim": "Site scanner KB regenerated from engine v0.2.3 canonical source (37 entries + 7 declared TLS extensions); drift detector + atomic apply",
+     "where": "cmd:python3 scripts/sync_kb.py --check",
+     "expect": "KB in sync"
+    },
+    {
+     "claim": "Regression wall: parity, v0.2.3 classifications, simulated drift detected, atomic write guard — 10/10",
+     "where": "cmd:python3 /home/z/my-project/harch-security/scripts/test_kb_sync.py",
+     "expect": "10/10"
     }
    ],
-   "owner_chantier": 74
+   "public_site_claim": "Scanner KB now matches the engine (site page unchanged; production deployment founder-gated)",
+   "limits": [
+    "Production Vercel function still runs the old KB until deployment (chantier 82/founder)"
+   ],
+   "owner_chantier": 82
   },
   {
    "id": "tsf-contracts",
@@ -228,20 +288,126 @@
    "owner_chantier": 74
   },
   {
-   "id": "dependency-graph",
-   "name": "Cryptographic dependency graph (frozen contract 1.0)",
-   "layer": 3,
-   "repo": "harch-crypto-engine",
-   "maturity": "end-to-end-tested",
+   "id": "tsf-store",
+   "name": "TSF versioned store (SQLite, tenant-scoped)",
+   "layer": 2,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "Frozen-contract graph (43 edges, 39 nodes, 10 chains) — TSF export equivalent, CryptoMap parser invariants hold",
-     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
-     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
+     "claim": "Versioned persistence: supersession never overwrites (history() reconstructs every version), evidence content-addressed + immutable, audit trail on every write, migrations forward-only",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q",
+     "expect": "passed"
+    },
+    {
+     "claim": "SQLite 3.54 baseline chosen by ADR-T004 (PostgreSQL absent from sandbox; migration path defined)",
+     "where": "file:docs/adr/ADR-T004-persistence.md"
     }
    ],
-   "public_site_claim": "Dependency mapping named in the assessment offer",
-   "owner_chantier": 76
+   "public_site_claim": "Not yet presented publicly (module 'Harch Inventory' covers the layer)",
+   "limits": [
+    "Single-writer SQLite; no concurrent access story yet",
+    "No PostgreSQL deployment (sandbox absence documented in ADR-T004)"
+   ],
+   "owner_chantier": 82
+  },
+  {
+   "id": "tsf-tenancy",
+   "name": "Multi-tenant isolation (session-scoped API)",
+   "layer": 2,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Adversarial cross-tenant tests: direct ids, listing, export, history, ingestion attribution — all fail closed (CrossTenantAccess)",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k cross_tenant",
+     "expect": "passed"
+    },
+    {
+     "claim": "Tenant-scoped primary keys (org_id, id, version) — same engine data ingested by two tenants stays physically separate",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py::test_cross_tenant_ingestion_attributed -q",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Isolation is enforced at the store layer; no HTTP API yet (chantier 83)",
+    "Row-level security is a database concern documented for the PostgreSQL migration"
+   ],
+   "owner_chantier": 81
+  },
+  {
+   "id": "cbom-builder",
+   "name": "CBOM builder (normalization + relations + inherited blind spots)",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Builds the CBOM from consumed runs: canonical algorithms + family (versioned map, unmapped counted), functions projected from real observations, engine edges verbatim, derived joins inferred with a basis, blind spots inherited from coverage statements",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'build_cbom_full or states_and_functions or inherited or dangling or library_to_algorithm or carried_verbatim or canonical_map or unmapped_verbatim'",
+     "expect": "passed"
+    },
+    {
+     "claim": "The founder's 8-step CBOM demonstration passes 8/8 by execution",
+     "where": "cmd:python3 qa/chantier78/demo-cbom.py",
+     "expect": "8/8"
+    }
+   ],
+   "limits": [
+    "Derived relations are name-based joins with declared limits; no risk scoring (79); no migrates-to ever emitted by 78"
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "cbom-contract",
+   "name": "CBOM contract + the measured vocabulary root-cause fixes",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "cbom-1.0.0: blind spots REQUIRED (no blind spot = INVALID CBOM), inferred relations need a basis, confirmed need evidence; provenance-1.1.0 (cbom-derivation); dependency-1.1.0 + asset-1.2.0 close the measured engine-vocabulary gaps",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'example_validates or blind_spots_is_invalid or without_basis or without_evidence or closes_measured or provenance_v11'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Contract + gates; the CBOM layer is library-level — no HTTP API (83), no site exposure (85)"
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "cbom-quality-gates",
+   "name": "CBOM quality gates (executable data quality)",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Invented identities, inferred-promoted-to-confirmed (even with a fabricated evidence_ref), stripped blind spots and count lies are all REFUSED at record/verify time",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'refuses'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Gates run at build/record/verify; they do not yet run in CI (chantier 82)"
+   ],
+   "owner_chantier": 78
+  },
+  {
+   "id": "cbom-roundtrip",
+   "name": "CBOM export / re-ingestion immutability + tenancy",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Founder axis #4: export -> verify -> re-ingest in a SECOND tenant lands the SAME content-addressed evidence id; the contract revalidates; the document survives verbatim; a rival tenant sees nothing (store migration 10 makes evidence tenant-scoped)",
+     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'roundtrip or tenant_isolation or versioned_and_deterministic'",
+     "expect": "passed"
+    }
+   ],
+   "owner_chantier": 78
   },
   {
    "id": "cryptomap-app",
@@ -265,6 +431,87 @@
     "Not deployed — app.harchsecurity.tech Vercel project founder-gated"
    ],
    "owner_chantier": 82
+  },
+  {
+   "id": "dependency-graph",
+   "name": "Cryptographic dependency graph (frozen contract 1.0)",
+   "layer": 3,
+   "repo": "harch-crypto-engine",
+   "maturity": "end-to-end-tested",
+   "evidence": [
+    {
+     "claim": "Frozen-contract graph (43 edges, 39 nodes, 10 chains) — TSF export equivalent, CryptoMap parser invariants hold",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
+    }
+   ],
+   "public_site_claim": "Dependency mapping named in the assessment offer",
+   "owner_chantier": 76
+  },
+  {
+   "id": "tsf-ingest",
+   "name": "Engine → TSF ingestion + CryptoMap export",
+   "layer": 3,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "Real engine outputs → TSF documents with provenance; unsupported fields reported, never dropped; version gate refuses unknown engines",
+     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k ingest",
+     "expect": "passed"
+    },
+    {
+     "claim": "TSF → engine-format export: semantic equivalence machine-verified (19 assets, 12 register entries, 43 edges, 39 nodes, 10 chains)",
+     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
+     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
+    },
+    {
+     "claim": "Downstream proof: harch-cryptomap 44/44 vitest pass on a scratch copy fed with the TSF export (repo untouched)",
+     "where": "file:qa/chantier74/export-cryptomap/graph.json"
+    }
+   ],
+   "limits": [
+    "Export covers inventory/register/graph; report.md and PROVENANCE.md still engine-authored",
+    "CryptoMap still reads its committed dataset — switching to TSF export is chantier 82"
+   ],
+   "owner_chantier": 76
+  },
+  {
+   "id": "assessment-contract",
+   "name": "Assessment contract (the five anti-confusion walls)",
+   "layer": 4,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "assessment-1.0.0: unknown-exposure zone REQUIRED (empty = INVALID), impact conditionals (confirmed => evidence_ref, potential => basis), decision_status enum, recommendation 'recommended' only — the five confusions are contract-level refusals",
+     "where": "cmd:python3 -m pytest tests/test_assessment.py -q -k 'example_validates or unknown_zone_is_invalid or evidence_is_invalid or basis_is_invalid or outside_enum or accomplished'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Contract + gates; the assessment layer is library-level — no HTTP API (83), no site exposure (85)"
+   ],
+   "owner_chantier": 79
+  },
+  {
+   "id": "assessment-layer",
+   "name": "Assessment engine (six livrables + human passage + immutability)",
+   "layer": 4,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "consumes a RECORDED CBOM: versioned exposure classes + unknown zone inherited, traceable risk factors, impact states inherited from edge states, PQC readiness, computed priorities + the human passage, five-section report, immutability + tenant isolation",
+     "where": "cmd:python3 qa/chantier79/demo-assessment.py",
+     "expect": "8/8"
+    }
+   ],
+   "limits": [
+    "Bounded to fixtures + the laboratory dataset — no real-client operation proven (founder's reserve on 78, conserved)",
+    "Impact propagation is one-hop; multi-hop blast radius is chantier 80+"
+   ],
+   "owner_chantier": 79
   },
   {
    "id": "risk-engine",
@@ -323,21 +570,98 @@
    "owner_chantier": 80
   },
   {
-   "id": "migration-orchestration",
-   "name": "Migration orchestration layer",
-   "layer": 6,
+   "id": "migration-contract",
+   "name": "Migration intelligence contract (the six anti-confusion walls)",
+   "layer": 5,
    "repo": "harch-tsf",
-   "maturity": "designed",
+   "maturity": "locally-tested",
    "evidence": [
     {
-     "claim": "Blueprint layer 6 defined: work packages, approvals, execution evidence",
-     "where": "file:docs/blueprint.md"
+     "claim": "migration-1.0.0: hop conditionals (confirmed => evidence_ref, inferred => basis), scenario status ['drafted'], work-package status enum with the decided_by conditional, scenario uncertainties minItems 1 — the confusions are contract-level refusals",
+     "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'example_validates or evidence_is_invalid or basis_is_invalid or not_drafted or decided_by or outside_enum'",
+     "expect": "passed"
     }
    ],
    "limits": [
-    "Nothing implemented"
+    "Contract + gates; library-level — no HTTP API (83), no site exposure (85)"
    ],
-   "owner_chantier": 79
+   "owner_chantier": 80
+  },
+  {
+   "id": "migration-foundations",
+   "name": "Migration foundations (scenarios + work packages + the human decision passage)",
+   "layer": 5,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "one drafted scenario per source (priorities inherited, inherited uncertainties REQUIRED), one proposed package per scenario (published-class targets, confirmed scope separate), approval ONLY via the human passage, triple verbatim limit inheritance",
+     "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'scenarios or work_packages or human_passage or limitations_inherit or promoted or fabricated or migrates_to or emptied'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Foundations only: nothing is run, scheduled or delivered here — orchestration is chantier 81",
+    "Proposed targets stay at the published-class level (no algorithm version, parameter set or library pin)"
+   ],
+   "owner_chantier": 80
+  },
+  {
+   "id": "migration-orchestration",
+   "name": "Governed transformation orchestration engine (governance + ordering + readiness + drift)",
+   "layer": 6,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "the governed work program over the 80 migration: 37 packages proposed at birth, human approval passage with author/date/motive/scope, dependency-aware schedule (hard edges from the blast radius, coordination groups DETECTED and declared), readiness recompu",
+     "where": "cmd:python3 qa/chantier81/demo-orchestration.py",
+     "expect": "9/9"
+    }
+   ],
+   "limits": [
+    "Bounded to fixtures + the laboratory dataset — no real enterprise governance workflow proven (founder's reserve, conserved)",
+    "The ordering orders packages; it books no calendar and confers no right to run anything — the layer provides no execution authority (declared limit)",
+    "The drift detector compares RECORDED migrations only — a dependency nobody re-records is not detected (no live estate at this layer)"
+   ],
+   "owner_chantier": 81
+  },
+  {
+   "id": "orchestration-contract",
+   "name": "Orchestration contract (the eight anti-confusion walls)",
+   "layer": 6,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "orchestration-1.0.0: settled statuses require the decision-log entry (contains conditionals), motive minLength 1, scope-drift requires new_scope_ref, ready requires approved+valid, blocked requires blocking_reasons — the confusions are contract-level re...",
+     "where": "cmd:python3 -m pytest tests/test_orchestration.py -q -k 'invalid'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Contract + gates; library-level — no HTTP API (83), no UI (85)"
+   ],
+   "owner_chantier": 81
+  },
+  {
+   "id": "orchestration-governance",
+   "name": "Orchestration governance (approvals + drift invalidation + independent verification)",
+   "layer": 6,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "the human passage (request -> settle with author/date/motive/scope — the engine never settles its own), the drift detector stale-marking settled decisions whose scope moved (old and new cited), re-approval as a fresh passage, five independent verificati...",
+     "where": "cmd:python3 -m pytest tests/test_orchestration.py -q -k 'passage or stale or drift or roundtrip or hidden or tenant'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Approvals are governance decisions over recorded scopes — never deliveries; nothing is ever run at this layer",
+    "Readiness verifies preconditions on consumed data; it confers no authorization (founder rule 6, declared limit)"
+   ],
+   "owner_chantier": 81
   },
   {
    "id": "continuous-governance",
@@ -412,106 +736,6 @@
    "owner_chantier": 84
   },
   {
-   "id": "tsf-store",
-   "name": "TSF versioned store (SQLite, tenant-scoped)",
-   "layer": 2,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Versioned persistence: supersession never overwrites (history() reconstructs every version), evidence content-addressed + immutable, audit trail on every write, migrations forward-only",
-     "where": "cmd:python3 -m pytest tests/test_foundation.py -q",
-     "expect": "passed"
-    },
-    {
-     "claim": "SQLite 3.54 baseline chosen by ADR-T004 (PostgreSQL absent from sandbox; migration path defined)",
-     "where": "file:docs/adr/ADR-T004-persistence.md"
-    }
-   ],
-   "public_site_claim": "Not yet presented publicly (module 'Harch Inventory' covers the layer)",
-   "limits": [
-    "Single-writer SQLite; no concurrent access story yet",
-    "No PostgreSQL deployment (sandbox absence documented in ADR-T004)"
-   ],
-   "owner_chantier": 82
-  },
-  {
-   "id": "tsf-tenancy",
-   "name": "Multi-tenant isolation (session-scoped API)",
-   "layer": 2,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Adversarial cross-tenant tests: direct ids, listing, export, history, ingestion attribution — all fail closed (CrossTenantAccess)",
-     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k cross_tenant",
-     "expect": "passed"
-    },
-    {
-     "claim": "Tenant-scoped primary keys (org_id, id, version) — same engine data ingested by two tenants stays physically separate",
-     "where": "cmd:python3 -m pytest tests/test_foundation.py::test_cross_tenant_ingestion_attributed -q",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Isolation is enforced at the store layer; no HTTP API yet (chantier 81)",
-    "Row-level security is a database concern documented for the PostgreSQL migration"
-   ],
-   "owner_chantier": 81
-  },
-  {
-   "id": "kb-sync",
-   "name": "Canonical KB synchronization (engine → public scanner)",
-   "layer": 2,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Site scanner KB regenerated from engine v0.2.3 canonical source (37 entries + 7 declared TLS extensions); drift detector + atomic apply",
-     "where": "cmd:python3 scripts/sync_kb.py --check",
-     "expect": "KB in sync"
-    },
-    {
-     "claim": "Regression wall: parity, v0.2.3 classifications, simulated drift detected, atomic write guard — 10/10",
-     "where": "cmd:python3 /home/z/my-project/harch-security/scripts/test_kb_sync.py",
-     "expect": "10/10"
-    }
-   ],
-   "public_site_claim": "Scanner KB now matches the engine (site page unchanged; production deployment founder-gated)",
-   "limits": [
-    "Production Vercel function still runs the old KB until deployment (chantier 82/founder)"
-   ],
-   "owner_chantier": 82
-  },
-  {
-   "id": "tsf-ingest",
-   "name": "Engine → TSF ingestion + CryptoMap export",
-   "layer": 3,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Real engine outputs → TSF documents with provenance; unsupported fields reported, never dropped; version gate refuses unknown engines",
-     "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k ingest",
-     "expect": "passed"
-    },
-    {
-     "claim": "TSF → engine-format export: semantic equivalence machine-verified (19 assets, 12 register entries, 43 edges, 39 nodes, 10 chains)",
-     "where": "cmd:python3 scripts/export_cryptomap.py \"$PWD/qa/chantier74/reference.db\" \"$PWD/qa/chantier74/export-cryptomap\" --check /home/z/my-project/ecosystem/harch-cryptomap/data/lab",
-     "expect": "ÉQUIVALENCE SÉMANTIQUE OK"
-    },
-    {
-     "claim": "Downstream proof: harch-cryptomap 44/44 vitest pass on a scratch copy fed with the TSF export (repo untouched)",
-     "where": "file:qa/chantier74/export-cryptomap/graph.json"
-    }
-   ],
-   "limits": [
-    "Export covers inventory/register/graph; report.md and PROVENANCE.md still engine-authored",
-    "CryptoMap still reads its committed dataset — switching to TSF export is chantier 82"
-   ],
-   "owner_chantier": 76
-  },
-  {
    "id": "tsf-registry-ops",
    "name": "Operational transformation registry (executable proofs)",
    "layer": 8,
@@ -528,190 +752,6 @@
     "Proofs run on demand, not yet in CI (chantier 82 wires CI)"
    ],
    "owner_chantier": 82
-  },
-  {
-   "id": "cbom-contract",
-   "name": "CBOM contract + the measured vocabulary root-cause fixes",
-   "layer": 3,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "cbom-1.0.0: blind spots REQUIRED (no blind spot = INVALID CBOM), inferred relations need a basis, confirmed need evidence; provenance-1.1.0 (cbom-derivation); dependency-1.1.0 + asset-1.2.0 close the measured engine-vocabulary gaps",
-     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'example_validates or blind_spots_is_invalid or without_basis or without_evidence or closes_measured or provenance_v11'",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Contract + gates; the CBOM layer is library-level — no HTTP API (83), no site exposure (85)"
-   ],
-   "owner_chantier": 78
-  },
-  {
-   "id": "cbom-builder",
-   "name": "CBOM builder (normalization + relations + inherited blind spots)",
-   "layer": 3,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Builds the CBOM from consumed runs: canonical algorithms + family (versioned map, unmapped counted), functions projected from real observations, engine edges verbatim, derived joins inferred with a basis, blind spots inherited from coverage statements",
-     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'build_cbom_full or states_and_functions or inherited or dangling or library_to_algorithm or carried_verbatim or canonical_map or unmapped_verbatim'",
-     "expect": "passed"
-    },
-    {
-     "claim": "The founder's 8-step CBOM demonstration passes 8/8 by execution",
-     "where": "cmd:python3 qa/chantier78/demo-cbom.py",
-     "expect": "8/8"
-    }
-   ],
-   "limits": [
-    "Derived relations are name-based joins with declared limits; no risk scoring (79); no migrates-to ever emitted by 78"
-   ],
-   "owner_chantier": 78
-  },
-  {
-   "id": "cbom-quality-gates",
-   "name": "CBOM quality gates (executable data quality)",
-   "layer": 3,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Invented identities, inferred-promoted-to-confirmed (even with a fabricated evidence_ref), stripped blind spots and count lies are all REFUSED at record/verify time",
-     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'refuses'",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Gates run at build/record/verify; they do not yet run in CI (chantier 82)"
-   ],
-   "owner_chantier": 78
-  },
-  {
-   "id": "cbom-roundtrip",
-   "name": "CBOM export / re-ingestion immutability + tenancy",
-   "layer": 3,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Founder axis #4: export -> verify -> re-ingest in a SECOND tenant lands the SAME content-addressed evidence id; the contract revalidates; the document survives verbatim; a rival tenant sees nothing (store migration 10 makes evidence tenant-scoped)",
-     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'roundtrip or tenant_isolation or versioned_and_deterministic'",
-     "expect": "passed"
-    }
-   ],
-   "owner_chantier": 78
-  },
-  {
-   "id": "perimeter-hardening",
-   "name": "Authorized perimeter realpath gate (founder axis #1)",
-   "layer": 1,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "Symlink escapes (a link inside the granted scope pointing outside), traversal inside a matching glob, and absolute outside paths are refused BEFORE any byte is read; benign in-scope symlinks and relative forms still pass",
-     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k perimeter",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Library-level gate; hardening for future network sources is chantier 79+"
-   ],
-   "owner_chantier": 78
-  },
-  {
-   "id": "fpfn-source-code",
-   "name": "Source-code adapter FP/FN wall (founder axis #2, adapter 1.1.0)",
-   "layer": 1,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "The tricky fixtures assert per line: comment mentions never findings, bare identifiers never findings, real usages always found; two measured false negatives fixed in adapter-source-code-1.1.0 (case-insensitive literals, sha384 references)",
-     "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'fpfn or same_inputs_same_findings or version_pinned'",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "python/javascript/typescript/java/go only; the fixture wall is bounded — real client codebases will exercise unknown cases"
-   ],
-   "owner_chantier": 78
-  },
-  {
-   "id": "assessment-contract",
-   "name": "Assessment contract (the five anti-confusion walls)",
-   "layer": 4,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "assessment-1.0.0: unknown-exposure zone REQUIRED (empty = INVALID), impact conditionals (confirmed => evidence_ref, potential => basis), decision_status enum, recommendation 'recommended' only — the five confusions are contract-level refusals",
-     "where": "cmd:python3 -m pytest tests/test_assessment.py -q -k 'example_validates or unknown_zone_is_invalid or evidence_is_invalid or basis_is_invalid or outside_enum or accomplished'",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Contract + gates; the assessment layer is library-level — no HTTP API (83), no site exposure (85)"
-   ],
-   "owner_chantier": 79
-  },
-  {
-   "id": "assessment-layer",
-   "name": "Assessment engine (six livrables + human passage + immutability)",
-   "layer": 4,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "consumes a RECORDED CBOM: versioned exposure classes + unknown zone inherited, traceable risk factors, impact states inherited from edge states, PQC readiness, computed priorities + the human passage, five-section report, immutability + tenant isolation",
-     "where": "cmd:python3 qa/chantier79/demo-assessment.py",
-     "expect": "8/8"
-    }
-   ],
-   "limits": [
-    "Bounded to fixtures + the laboratory dataset — no real-client operation proven (founder's reserve on 78, conserved)",
-    "Impact propagation is one-hop; multi-hop blast radius is chantier 80+"
-   ],
-   "owner_chantier": 79
-  },
-  {
-   "id": "migration-contract",
-   "name": "Migration intelligence contract (the six anti-confusion walls)",
-   "layer": 5,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "migration-1.0.0: hop conditionals (confirmed => evidence_ref, inferred => basis), scenario status ['drafted'], work-package status enum with the decided_by conditional, scenario uncertainties minItems 1 — the confusions are contract-level refusals",
-     "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'example_validates or evidence_is_invalid or basis_is_invalid or not_drafted or decided_by or outside_enum'",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Contract + gates; library-level — no HTTP API (83), no site exposure (85)"
-   ],
-   "owner_chantier": 80
-  },
-  {
-   "id": "migration-foundations",
-   "name": "Migration foundations (scenarios + work packages + the human decision passage)",
-   "layer": 5,
-   "repo": "harch-tsf",
-   "maturity": "locally-tested",
-   "evidence": [
-    {
-     "claim": "one drafted scenario per source (priorities inherited, inherited uncertainties REQUIRED), one proposed package per scenario (published-class targets, confirmed scope separate), approval ONLY via the human passage, triple verbatim limit inheritance",
-     "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'scenarios or work_packages or human_passage or limitations_inherit or promoted or fabricated or migrates_to or emptied'",
-     "expect": "passed"
-    }
-   ],
-   "limits": [
-    "Foundations only: nothing is run, scheduled or delivered here — orchestration is chantier 81",
-    "Proposed targets stay at the published-class level (no algorithm version, parameter set or library pin)"
-   ],
-   "owner_chantier": 80
   }
  ]
 }
