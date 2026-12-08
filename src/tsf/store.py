@@ -147,6 +147,14 @@ MIGRATIONS = [
     );
     CREATE INDEX idx_orchestrations_org ON orchestrations(org_id, current);
     CREATE INDEX idx_orchestrations_mig ON orchestrations(migration_id)"""),
+    (14, """
+    CREATE TABLE releases (
+        id TEXT NOT NULL, org_id TEXT NOT NULL, engagement_id TEXT,
+        doc TEXT NOT NULL, current INTEGER NOT NULL DEFAULT 1,
+        version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL,
+        PRIMARY KEY (org_id, id, version)
+    );
+    CREATE INDEX idx_releases_org ON releases(org_id, current)"""),
 ]
 
 TABLES = {
@@ -161,6 +169,7 @@ TABLES = {
     "assessment": ("assessments", "id"),
     "migration": ("migrations", "id"),
     "orchestration": ("orchestrations", "id"),
+    "release": ("releases", "id"),
 }
 
 
@@ -332,6 +341,8 @@ class TenantSession:
                      "cbom_id"],
                     [doc.get("engagement_id"), doc.get("migration_id"),
                      doc.get("assessment_id"), doc.get("cbom_id")])
+        if kind == "release":
+            return (["engagement_id"], [doc.get("engagement_id")])
         return ([], [])
 
     def transition_observation(self, obs_id, to_state, validated_by=None,

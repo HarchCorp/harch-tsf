@@ -664,23 +664,6 @@
    "owner_chantier": 81
   },
   {
-   "id": "continuous-governance",
-   "name": "Continuous governance layer",
-   "layer": 7,
-   "repo": "harch-tsf",
-   "maturity": "designed",
-   "evidence": [
-    {
-     "claim": "Blueprint layer 7 defined: drift, exceptions, risk evolution",
-     "where": "file:docs/blueprint.md"
-    }
-   ],
-   "limits": [
-    "Nothing implemented"
-   ],
-   "owner_chantier": 80
-  },
-  {
    "id": "client-workspace",
    "name": "Client operating workspace",
    "layer": 8,
@@ -749,7 +732,71 @@
     }
    ],
    "limits": [
-    "Proofs run on demand, not yet in CI (chantier 82 wires CI)"
+    "Proofs run on demand; the chantier 82 battery pins the registry file by sha256 and verifies it at every gate run (a silent edit to a maturity or a claim is detected); the full cmd-proof execution remains the on-demand verifier — hosted CI wiring is the declared next step"
+   ],
+   "owner_chantier": 82
+  },
+  {
+   "id": "integrity-battery",
+   "name": "Continuous integrity battery (the seven mandatory gates executed for real at every run)",
+   "layer": 7,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "the battery re-plays the stratified chain 77->81 on the fixtures and re-attacks the walls (probes refused) at every invocation",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'battery or replay'",
+     "expect": "passed"
+    },
+    {
+     "claim": "the contract files are FROZEN by their sha256 manifest — a CBOM contract byte change is DETECTED (founder test 1)",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'compat'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Laboratory battery over the reference dataset — no production claim; hosted CI not wired (declared)"
+   ],
+   "owner_chantier": 82
+  },
+  {
+   "id": "integrity-contract",
+   "name": "Release attestation contract (the anti-confusion walls of the 82)",
+   "layer": 7,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "release-1.0.0: every gate mandatory+executed with its digest over stable facts; verdict 'conform' only over all-ok gates; the no-production-claim limit REQUIRED; quintuple inheritance — the confusions are contract-level refusals",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'wall or verdict_lie'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Contract + gates; library-level — no hosted CI (declared limit), no API (83)"
+   ],
+   "owner_chantier": 82
+  },
+  {
+   "id": "integrity-release",
+   "name": "Release attestations (reproducible + traceable validation state, recorded by re-execution)",
+   "layer": 7,
+   "repo": "harch-tsf",
+   "maturity": "locally-tested",
+   "evidence": [
+    {
+     "claim": "record_release RE-EXECUTES the battery and compares gate by gate — a fabricated attestation (lying facts, missing gate, verdict lie) is REFUSED (founder test 6)",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'founder6'",
+     "expect": "passed"
+    },
+    {
+     "claim": "export -> verify -> re-ingest immutability in two tenants (same bytes, same content-addressed evidence id)",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'reingest or record_release or byte_for_byte'",
+     "expect": "passed"
+    }
+   ],
+   "limits": [
+    "Point-in-time laboratory state — re-execution proves the run, nothing about production"
    ],
    "owner_chantier": 82
   }

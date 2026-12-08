@@ -1,0 +1,90 @@
+{
+ "chantier": 82,
+ "generated_at": "2026-12-08T23:59:00Z",
+ "title": "Démonstration de référence — Governance, CI & Continuous Integrity",
+ "release": {
+  "id": "rel_b9952f9992",
+  "verdict": "conform",
+  "battery": "integrity-battery-1.0.0",
+  "gates": {
+   "gates": 7,
+   "executed": 7,
+   "passed": 7,
+   "failed": 0
+  },
+  "replay": {
+   "engagement_id": "eng_integrity82",
+   "counts": {
+    "replayed": 1,
+    "cbom_assets": 87,
+    "cbom_relations": 44,
+    "cbom_blind_spots": 27,
+    "assessment_priorities": 37,
+    "migration_scenarios": 37,
+    "migration_work_packages": 37,
+    "orchestration_packages": 37,
+    "orchestration_positions": 37,
+    "orchestration_hard_edges": 8
+   },
+   "cbom_id": "cbom_08f9695c0b",
+   "assessment_id": "asm_9e2d59a318",
+   "migration_id": "mig_84a58ff2d9",
+   "orchestration_id": "orc_c438019424"
+  },
+  "evidence_id": "ev_cd4562bc7144",
+  "sha256": "8002044c3eff7a0a6e6923210011ef607c0a1e83e389b8c5ffdbd89b129be99e"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": "La batterie obligatoire s'exécute pour de vrai",
+   "ok": true,
+   "detail": "7 portes toutes mandatory+executed+ok en 1.7s par exécution — contrats bien formés (22), 16/16 exemples témoins, manifeste gelé (0 changement), chaîne rejouée 77→81 (87 actifs, 37 packages sur 8 arêtes dures), 8/8 sondes refusées, 8 preuves re-hachées, registre 40/40 épinglé ; DEUX exécutions → mêmes faits, mêmes empreintes, même id (rel_b9952f9992) — le déterminisme qui rend la ré-exécution compa"
+  },
+  {
+   "n": 2,
+   "step": "Contract enforcement — la casse détectée",
+   "ok": true,
+   "detail": "le contrat CBOM muté (relations minItems 1000) invalide le document de référence : DÉTECTÉ par les témoins ; et le manifeste gelé signale le fichier changé (['cbom-1.0.0.schema.json']) — tout changement d'octet d'un contrat, cassant ou pas, est détecté"
+  },
+  {
+   "n": 3,
+   "step": "Regression protection — 8 sondes refusées, sabotage détecté",
+   "ok": true,
+   "detail": "8/8 sondes REFUSÉES (promotion inférée au store, dérivation promue, impact promu, chaîne promue, approbation automatique, vocabulaire d'exécution, péremption cachée, mensonge de sha) ; le 80 sabordé (limitations vidées) → la batterie « non-conform », la porte g-chain-replay cite « the stratified chain could NOT be replayed — layer migration… », la panne déclarée dans les limites ; restauré → « con"
+  },
+  {
+   "n": 4,
+   "step": "Provenance integrity — l'altération DÉTECTÉE",
+   "ok": [
+    "ev_10d7ac808146: bytes hash c90a090615d6 != recorded 05bfe24384ef"
+   ],
+   "detail": "8 preuve(s) re-hachées depuis leurs octets, 4 document(s) de couche revalidés contre leurs contrats, 0 écart ; la preuve altérée par SQL direct : DÉTECTÉE (ev_10d7ac808146: bytes hash c90a090615d6 != recorded 05bfe24384ef)"
+  },
+  {
+   "n": 5,
+   "step": "Governance integrity — péremption, promotion, vocabulaire",
+   "ok": true,
+   "detail": "l'approbation périmée cachée (bornée à l'ancienne empreinte, déclarée valide) : REFUSÉE depuis les octets ; le package réglé à l'arrivée : REFUSÉ au record gate ; le vocabulaire d'exécution : REFUSÉ ; le mensonge de sha à l'écriture : REFUSÉ — les murs du 81 sont des propriétés permanentes de la batterie"
+  },
+  {
+   "n": 6,
+   "step": "Release integrity — l'enregistrement ré-exécute la batterie",
+   "ok": true,
+   "detail": "l'attestation vraie enregistrée PAR ré-exécution (les 7 portes re-comparées : codes, verdicts, faits, empreintes) ; les quatre fabrications REFUSÉES : verdict « conform » sur une porte en échec → release attestation violates release-1.0.0 ; porte absente du set versionné → release attestation rel_b9952f9992 REFUSED ; empreinte de porte incohérente → release attestation rel_b9952f9992 REFUSED ; men"
+  },
+  {
+   "n": 7,
+   "step": "Immuabilité et isolation — deux tenants, même preuve",
+   "ok": true,
+   "detail": "export → verify → ré-ingestion dans DEUX tenants : mêmes octets → même sha256 8002044c3eff… → même preuve content-addressed ev_cd4562bc7144 ; la version enregistrée se ré-exporte à l'octet près ; rivale : aveugle"
+  },
+  {
+   "n": 8,
+   "step": "Le rapport de record — l'héritage quintuple",
+   "ok": true,
+   "detail": "cinq sections ; 50 limitations héritées VERBATIM (27 angles morts CBOM + 5 assesseur 79 + 6 moteur 80 + 7 moteur 81 + 5 moteur 82 dont no-production-claim et hosted-ci-not-wired) ; verdict « conform » : la batterie de LABORATOIRE, jamais une revendication de production"
+  }
+ ],
+ "all_ok": true
+}

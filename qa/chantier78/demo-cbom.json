@@ -1,9 +1,9 @@
 {
  "chantier": 78,
- "generated_at": "2026-12-08T11:15:15Z",
+ "generated_at": "2026-12-08T12:40:27Z",
  "title": "Démonstration de référence — Cryptographic Intelligence & CBOM",
  "cbom": {
-  "id": "cbom_aa0204326f",
+  "id": "cbom_321583021a",
   "assets": 87,
   "relations": 44,
   "relations_by_state": {
@@ -14,8 +14,8 @@
   "blind_spots": 27,
   "dangling_references": 4,
   "unmapped_algorithms": 0,
-  "evidence_id": "ev_dc151062ec08",
-  "sha256": "fa544afd15fd6dde165968352cd9d4619c383154e8dc0af324a98b9ff9333322",
+  "evidence_id": "ev_c3494c137f81",
+  "sha256": "3cf99153acbba128ec26decf3331e263440ab77c0d427f3e577fde8ed2754822",
   "bytes": 115918
  },
  "steps": [
@@ -41,7 +41,7 @@
    "n": 4,
    "step": "Le CBOM se construit et valide (contrat cbom-1.0.0, 9 portes)",
    "ok": true,
-   "detail": "87 actifs, 44 relations, 189 fonctions projetées d'observations réelles ; exemple : asset:08b0914c8fae = CSPRNG/random, états ['inferred'], confiance 0.85…0.85, run source run_0e4f5f6b8b"
+   "detail": "87 actifs, 44 relations, 189 fonctions projetées d'observations réelles ; exemple : asset:08b0914c8fae = CSPRNG/random, états ['inferred'], confiance 0.85…0.85, run source run_7e3900f6f5"
   },
   {
    "n": 5,
@@ -53,13 +53,13 @@
    "n": 6,
    "step": "Les portes de qualité refusent un CBOM malhonnête (3 refus)",
    "ok": true,
-   "detail": "identité inventée → cbom cbom_aa0204326f REFUSED by the quality gates: i ; inférée→confirmée (preuve fabriquée) → cbom cbom_aa0204326f REFUSED by the quality gates: i ; angles morts supprimés → cbom document violates cbom-1.0.0.schema.json: blind"
+   "detail": "identité inventée → cbom cbom_321583021a REFUSED by the quality gates: i ; inférée→confirmée (preuve fabriquée) → cbom cbom_321583021a REFUSED by the quality gates: i ; angles morts supprimés → cbom document violates cbom-1.0.0.schema.json: blind"
   },
   {
    "n": 7,
    "step": "Export → ré-ingestion : les preuves restent immuables (axe #4)",
    "ok": true,
-   "detail": "sha256 fa544afd15fd… identique, preuve content-addressed ev_dc151062ec08 identique dans le second tenant, document revalidé verbatim (115918 octets)"
+   "detail": "sha256 3cf99153acbb… identique, preuve content-addressed ev_c3494c137f81 identique dans le second tenant, document revalidé verbatim (115918 octets)"
   },
   {
    "n": 8,

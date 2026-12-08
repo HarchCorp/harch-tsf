@@ -45,6 +45,7 @@ SCHEMAS = {
     "assessment": "assessment-1.0.0.schema.json",
     "migration": "migration-1.0.0.schema.json",
     "orchestration": "orchestration-1.0.0.schema.json",
+    "release": "release-1.0.0.schema.json",
     "component-registry": "component-registry.schema.json",
 }
 
@@ -94,6 +95,8 @@ REMOTE_MAP = {
         "migration-1.0.0.schema.json",
     "https://harchsecurity.tech/schemas/tsf/orchestration-1.0.0.json":
         "orchestration-1.0.0.schema.json",
+    "https://harchsecurity.tech/schemas/tsf/release-1.0.0.json":
+        "release-1.0.0.schema.json",
 }
 
 

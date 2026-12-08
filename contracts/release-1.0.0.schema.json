@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harchsecurity.tech/schemas/tsf/release-1.0.0.json",
+  "title": "TSF Release attestation contract v1.0.0 (chantier 82)",
+  "description": "The Continuous Integrity layer (ADR-T013). The founder's mandate made executable: 'rendre les garanties des chantiers 77 à 81 systématiquement vérifiables et empêcher leur régression' — with the limit 'ce chantier ne doit pas devenir une nouvelle couche abstraite de gouvernance'. A release attestation is the recorded, reproducible, traceable validation state of one battery run: the verdict 'conform' exists ONLY over gates that were all MANDATORY, EXECUTED and PASSED (the record gate RE-EXECUTES the battery and compares codes, outcomes, facts and digests gate by gate — a fabricated attestation is REFUSED); the contract files are pinned by their sha256 manifest (FROZEN — any byte change since the attestation is DETECTED at verification); the attestation carries NO production claim (a laboratory battery over the reference dataset — the no-production-claim limit is REQUIRED and production vocabulary is REFUSED); the limitations inherit QUINTUPLE verbatim (CBOM blind spots + 79 assessor limits + 80 engine limits + 81 engine limits + 82 engine limits — an emptied inheritance is REFUSED).",
+  "type": "object",
+  "required": ["id", "generated_at", "engine", "battery", "replay", "contract_manifest", "verdict", "report", "quality"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^rel_[a-z0-9]{10}$", "description": "Identity issued by the integrity engine."},
+    "engagement_id": {"type": "string", "pattern": "^eng_[a-z0-9_]{4,64}$", "description": "The scratch laboratory engagement the battery replayed the stratified chain over — context of the run, not a claim about any client."},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "engine": {"type": "string", "maxLength": 64, "description": "Producer identity, e.g. integrity-1.0.0 — the reproducibility pin (the battery definition and gate set are part of it)."},
+    "battery": {
+      "type": "object",
+      "required": ["version", "gates", "counts"],
+      "additionalProperties": false,
+      "description": "The executed battery. The gates array carries EXACTLY the engine's versioned gate set — a missing, extra or renamed gate is REFUSED. Every gate is mandatory and executed (a gate result that was not actually executed cannot appear in an attestation at all — contract-level), carries its recomputed facts and the sha256 digest over {code, ok, facts} — the re-execution at record time compares them to the real world.",
+      "properties": {
+        "version": {"type": "string", "maxLength": 64, "description": "The battery definition version — gates, probes and frozen pins are part of it."},
+        "gates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["code", "mandatory", "executed", "ok", "detail", "duration_ms", "facts", "digest"],
+            "additionalProperties": false,
+            "properties": {
+              "code": {"type": "string", "enum": ["g-contracts-wellformed", "g-examples-valid", "g-contract-manifest", "g-chain-replay", "g-regression-probes", "g-provenance-integrity", "g-registry-integrity"], "description": "The versioned gate vocabulary — what each gate executes and reads."},
+              "mandatory": {"type": "boolean", "const": true, "description": "ANTI-CONFUSION WALL — every gate of the battery is mandatory; 'conform' with an optional gate is a confusion."},
+              "executed": {"type": "boolean", "const": true, "description": "ANTI-CONFUSION WALL — the gate result carries an actual execution; a release declared conform over a battery that did not really run is REFUSED (founder test 6 — the record gate re-executes)."},
+              "ok": {"type": "boolean"},
+              "detail": {"type": "string", "maxLength": 256},
+              "duration_ms": {"type": "integer", "minimum": 0, "description": "Context only — never part of the digest: re-execution compares facts, not wall-clock."},
+              "facts": {"type": "object", "description": "The STABLE recomputed facts the digest covers (counts, outcomes, pins) — deterministic across runs by design.", "additionalProperties": true},
+              "digest": {"type": "string", "pattern": "^[a-f0-9]{16}$", "description": "sha256 over the canonical {code, ok, facts} — recomputable from the declared facts alone; the re-execution compares it to the real battery's own digest."}
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "required": ["gates", "executed", "passed", "failed"],
+          "additionalProperties": false,
+          "properties": {"gates": {"type": "integer", "minimum": 1}, "executed": {"type": "integer", "minimum": 0}, "passed": {"type": "integer", "minimum": 0}, "failed": {"type": "integer", "minimum": 0}}
+        }
+      }
+    },
+    "replay": {
+      "type": "object",
+      "required": ["engagement_id", "counts"],
+      "additionalProperties": false,
+      "description": "The stratified chain the battery replayed on the laboratory fixtures (77→78→79→80→81, every layer's record gate passing) — the regression-protection core: a change in an earlier chantier that breaks a later capability makes this replay fail. On a conform verdict the four chain ids are REQUIRED (traceability); on a failed replay they are absent and the failure travels in the gate.",
+      "properties": {
+        "engagement_id": {"type": "string", "pattern": "^eng_[a-z0-9_]{4,64}$"},
+        "cbom_id": {"type": "string", "pattern": "^cbom_[a-z0-9]{10}$"},
+        "assessment_id": {"type": "string", "pattern": "^asm_[a-z0-9]{10}$"},
+        "migration_id": {"type": "string", "pattern": "^mig_[a-z0-9]{10}$"},
+        "orchestration_id": {"type": "string", "pattern": "^orc_[a-z0-9]{10}$"},
+        "counts": {"type": "object", "description": "The chain's stable counts (assets, relations, priorities, packages, positions…) — deterministic across runs.", "additionalProperties": true}
+      }
+    },
+    "contract_manifest": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "The FROZEN sha256 manifest of every contract file — pinned in the engine AND in this attestation; any byte change to a contract since this attestation is DETECTED at verification (founder test 1)."
+    },
+    "verdict": {"type": "string", "enum": ["conform", "non-conform"], "description": "conform ⇔ every mandatory gate executed and passed — enforced by contract conditional, by the engine walls, and by the re-execution at record time."},
+    "report": {
+      "type": "object",
+      "required": ["conclusions", "evidence", "limitations", "uncertainties", "recommendations"],
+      "additionalProperties": false,
+      "description": "The five mandatory sections. limitations inherit the QUINTUPLE verbatim: CBOM blind spots + assessor method limits (79) + migration engine limits (80) + orchestration engine limits (81) + integrity engine limits (82, incl. the REQUIRED declared no-production-claim limit).",
+      "properties": {
+        "conclusions": {"type": "array", "items": {"type": "string", "maxLength": 512}},
+        "evidence": {"type": "array", "items": {"type": "string", "maxLength": 256}},
+        "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 512}, "description": "The whole chain of what is not known and not claimed — an emptied inheritance is REFUSED."},
+        "uncertainties": {"type": "array", "items": {"type": "string", "maxLength": 512}},
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["what", "why", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "what": {"type": "string", "maxLength": 256},
+              "why": {"type": "string", "maxLength": 512},
+              "status": {"type": "string", "enum": ["recommended"], "description": "A recommendation is 'recommended' — nothing here is deployed, released to production or claimed live."}
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["counts", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "counts": {"type": "object", "required": ["gates", "probes", "probes_refused", "evidence_rows_verified", "limitations", "checks"], "additionalProperties": false, "properties": {"gates": {"type": "integer", "minimum": 0}, "probes": {"type": "integer", "minimum": 0}, "probes_refused": {"type": "integer", "minimum": 0}, "evidence_rows_verified": {"type": "integer", "minimum": 0}, "limitations": {"type": "integer", "minimum": 0}, "checks": {"type": "integer", "minimum": 0}}},
+        "checks": {"type": "array", "items": {"type": "object", "required": ["check", "ok", "detail"], "additionalProperties": false, "properties": {"check": {"type": "string", "maxLength": 48}, "ok": {"type": "boolean"}, "detail": {"type": "string", "maxLength": 256}}}}
+      }
+    },
+    "notes": {"type": "string", "maxLength": 2048}
+  },
+  "allOf": [
+    {"if": {"properties": {"verdict": {"const": "conform"}}, "required": ["verdict"]}, "then": {"properties": {"battery": {"properties": {"gates": {"not": {"contains": {"properties": {"ok": {"const": false}}, "required": ["ok"]}}}}}, "replay": {"required": ["cbom_id", "assessment_id", "migration_id", "orchestration_id"]}}}}
+  ]
+}

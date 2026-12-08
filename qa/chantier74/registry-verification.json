@@ -10,7 +10,7 @@
      "claim": "discovery-adapter-1.0.0 + coverage-statement-1.0.0 + discovery-run-1.1.0 (additive): an adapter without a declared limit is contract-INVALID; the store REFUSES an adapter run without coverage; asset-1.1.0 closes the 74 enum gap",
      "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k 'contract or coverage_gate or asset_v11'",
      "ok": true,
-     "detail": "....                                                                     [100%]\n4 passed, 25 deselected in 1.44s"
+     "detail": "....                                                                     [100%]\n4 passed, 25 deselected in 2.17s"
     },
     {
      "claim": "All 11 example documents validate under check-all (incl. the 3 new chantier 77 contracts)",
@@ -44,7 +44,7 @@
      "claim": "adapter-lockfiles-1.0.0: manifests FULLY parsed (no silent filtering), crypto-relevance from an explicit versioned map; non-crypto dependencies never invented as crypto assets",
      "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k lockfile",
      "ok": true,
-     "detail": "...                                                                      [100%]\n3 passed, 26 deselected in 1.41s"
+     "detail": "...                                                                      [100%]\n3 passed, 26 deselected in 1.84s"
     }
    ]
   },
@@ -64,7 +64,7 @@
      "claim": "Same authorized inputs → same fingerprint + same result hash + evidence reuse (idempotent)",
      "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k reproducible",
      "ok": true,
-     "detail": ".                                                                        [100%]\n1 passed, 28 deselected in 1.42s"
+     "detail": ".                                                                        [100%]\n1 passed, 28 deselected in 1.93s"
     }
    ]
   },
@@ -78,7 +78,7 @@
      "claim": "adapter-source-code-1.1.0 (78 FP/FN fixes, version bumped): contextual analysis (comment/string/code classification, import tracking, key-size extraction, per-finding confidence) on real fixtures; comment mentions are never usage findings",
      "where": "cmd:cd /home/z/my-project/ecosystem/harch-tsf && python3 -m pytest tests/test_discovery.py -q -k source_code",
      "ok": true,
-     "detail": "..                                                                       [100%]\n2 passed, 27 deselected in 1.39s"
+     "detail": "..                                                                       [100%]\n2 passed, 27 deselected in 1.88s"
     },
     {
      "claim": "The adapter's declared contract validates (sees + does_not_see, finding_state inferred)",
@@ -98,7 +98,7 @@
      "claim": "adapter-ssh-config-1.0.0: Ciphers / MACs / KexAlgorithms / HostKeyAlgorithms / HostKey directives parsed token by token, state 'declared'",
      "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k ssh_config",
      "ok": true,
-     "detail": ".                                                                        [100%]\n1 passed, 28 deselected in 1.42s"
+     "detail": ".                                                                        [100%]\n1 passed, 28 deselected in 1.84s"
     }
    ]
   },
@@ -132,7 +132,7 @@
      "claim": "adapter-tls-config-1.0.0: ssl_protocols / ssl_ciphers / certificate references parsed verbatim, state 'declared' (distinct from the engine's live handshake)",
      "where": "cmd:python3 -m pytest tests/test_discovery.py -q -k tls_config",
      "ok": true,
-     "detail": ".                                                                        [100%]\n1 passed, 28 deselected in 1.42s"
+     "detail": ".                                                                        [100%]\n1 passed, 28 deselected in 1.91s"
     }
    ]
   },
@@ -146,7 +146,7 @@
      "claim": "The tricky fixtures assert per line: comment mentions never findings, bare identifiers never findings, real usages always found; two measured false negatives fixed in adapter-source-code-1.1.0 (case-insensitive literals, sha384 references)",
      "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'fpfn or same_inputs_same_findings or version_pinned'",
      "ok": true,
-     "detail": "....                                                                     [100%]\n4 passed, 29 deselected in 1.41s"
+     "detail": "....                                                                     [100%]\n4 passed, 29 deselected in 1.95s"
     }
    ]
   },
@@ -160,7 +160,7 @@
      "claim": "Symlink escapes (a link inside the granted scope pointing outside), traversal inside a matching glob, and absolute outside paths are refused BEFORE any byte is read; benign in-scope symlinks and relative forms still pass",
      "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k perimeter",
      "ok": true,
-     "detail": ".....                                                                    [100%]\n5 passed, 28 deselected in 1.44s"
+     "detail": ".....                                                                    [100%]\n5 passed, 28 deselected in 1.98s"
     }
    ]
   },
@@ -194,7 +194,7 @@
      "claim": "Ingested into TSF with zero semantic loss (round-trip machine-verified)",
      "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k real",
      "ok": true,
-     "detail": "..                                                                       [100%]\n2 passed, 30 deselected in 0.11s"
+     "detail": "..                                                                       [100%]\n2 passed, 30 deselected in 0.13s"
     }
    ]
   },
@@ -228,7 +228,7 @@
      "claim": "9 active JSON Schemas (7 v1.0 + organization/evidence/discovery-run v1.1 + engagement v1.1.0 additive, v1.0 archived) validated by 17+49 pytest cases",
      "where": "cmd:python3 -m pytest tests/ -q",
      "ok": true,
-     "detail": "........................................................................ [ 32%]\n........................................"
+     "detail": "........................................................................ [ 28%]\n........................................"
     }
    ]
   },
@@ -242,7 +242,7 @@
      "claim": "Versioned persistence: supersession never overwrites (history() reconstructs every version), evidence content-addressed + immutable, audit trail on every write, migrations forward-only",
      "where": "cmd:python3 -m pytest tests/test_foundation.py -q",
      "ok": true,
-     "detail": "................................                                         [100%]\n32 passed in 1.54s"
+     "detail": "................................                                         [100%]\n32 passed in 1.55s"
     },
     {
      "claim": "SQLite 3.54 baseline chosen by ADR-T004 (PostgreSQL absent from sandbox; migration path defined)",
@@ -262,7 +262,7 @@
      "claim": "Adversarial cross-tenant tests: direct ids, listing, export, history, ingestion attribution — all fail closed (CrossTenantAccess)",
      "where": "cmd:python3 -m pytest tests/test_foundation.py -q -k cross_tenant",
      "ok": true,
-     "detail": "......                                                                   [100%]\n6 passed, 26 deselected in 0.14s"
+     "detail": "......                                                                   [100%]\n6 passed, 26 deselected in 0.12s"
     },
     {
      "claim": "Tenant-scoped primary keys (org_id, id, version) — same engine data ingested by two tenants stays physically separate",
@@ -282,7 +282,7 @@
      "claim": "Builds the CBOM from consumed runs: canonical algorithms + family (versioned map, unmapped counted), functions projected from real observations, engine edges verbatim, derived joins inferred with a basis, blind spots inherited from coverage statements",
      "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'build_cbom_full or states_and_functions or inherited or dangling or library_to_algorithm or carried_verbatim or canonical_map or unmapped_verbatim'",
      "ok": true,
-     "detail": "........                                                                 [100%]\n8 passed, 25 deselected in 1.69s"
+     "detail": "........                                                                 [100%]\n8 passed, 25 deselected in 1.67s"
     },
     {
      "claim": "The founder's 8-step CBOM demonstration passes 8/8 by execution",
@@ -302,7 +302,7 @@
      "claim": "cbom-1.0.0: blind spots REQUIRED (no blind spot = INVALID CBOM), inferred relations need a basis, confirmed need evidence; provenance-1.1.0 (cbom-derivation); dependency-1.1.0 + asset-1.2.0 close the measured engine-vocabulary gaps",
      "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'example_validates or blind_spots_is_invalid or without_basis or without_evidence or closes_measured or provenance_v11'",
      "ok": true,
-     "detail": ".......                                                                  [100%]\n7 passed, 26 deselected in 1.81s"
+     "detail": ".......                                                                  [100%]\n7 passed, 26 deselected in 1.89s"
     }
    ]
   },
@@ -316,7 +316,7 @@
      "claim": "Invented identities, inferred-promoted-to-confirmed (even with a fabricated evidence_ref), stripped blind spots and count lies are all REFUSED at record/verify time",
      "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'refuses'",
      "ok": true,
-     "detail": "......                                                                   [100%]\n6 passed, 27 deselected in 2.10s"
+     "detail": "......                                                                   [100%]\n6 passed, 27 deselected in 1.91s"
     }
    ]
   },
@@ -330,7 +330,7 @@
      "claim": "Founder axis #4: export -> verify -> re-ingest in a SECOND tenant lands the SAME content-addressed evidence id; the contract revalidates; the document survives verbatim; a rival tenant sees nothing (store migration 10 makes evidence tenant-scoped)",
      "where": "cmd:python3 -m pytest tests/test_cbom.py -q -k 'roundtrip or tenant_isolation or versioned_and_deterministic'",
      "ok": true,
-     "detail": "...                                                                      [100%]\n3 passed, 30 deselected in 2.06s"
+     "detail": "...                                                                      [100%]\n3 passed, 30 deselected in 1.90s"
     }
    ]
   },
@@ -344,7 +344,7 @@
      "claim": "44/44 vitest on the ORIGINAL committed dataset (parity, graph parser, scoring)",
      "where": "cmd:cd /home/z/my-project/ecosystem/harch-cryptomap && bun run test",
      "ok": true,
-     "detail": "RUN  v5.1.2 /home/z/my-project/ecosystem/harch-cryptomap\n\n ✓ src/tests/graph.test.ts (17 tests) 15ms\n ✓ src/tests/risk-s"
+     "detail": "RUN  v5.1.2 /home/z/my-project/ecosystem/harch-cryptomap\n\n ✓ src/tests/graph.test.ts (17 tests) 14ms\n ✓ src/tests/risk-s"
     },
     {
      "claim": "44/44 vitest ALSO pass on the TSF EXPORT dataset (downstream proof, scratch copy)",
@@ -404,7 +404,7 @@
      "claim": "assessment-1.0.0: unknown-exposure zone REQUIRED (empty = INVALID), impact conditionals (confirmed => evidence_ref, potential => basis), decision_status enum, recommendation 'recommended' only — the five confusions are contract-level refusals",
      "where": "cmd:python3 -m pytest tests/test_assessment.py -q -k 'example_validates or unknown_zone_is_invalid or evidence_is_invalid or basis_is_invalid or outside_enum or accomplished'",
      "ok": true,
-     "detail": "......                                                                   [100%]\n6 passed, 28 deselected in 1.53s"
+     "detail": "......                                                                   [100%]\n6 passed, 28 deselected in 1.46s"
     }
    ]
   },
@@ -474,7 +474,7 @@
      "claim": "migration-1.0.0: hop conditionals (confirmed => evidence_ref, inferred => basis), scenario status ['drafted'], work-package status enum with the decided_by conditional, scenario uncertainties minItems 1 — the confusions are contract-level refusals",
      "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'example_validates or evidence_is_invalid or basis_is_invalid or not_drafted or decided_by or outside_enum'",
      "ok": true,
-     "detail": "......                                                                   [100%]\n6 passed, 26 deselected in 1.88s"
+     "detail": "......                                                                   [100%]\n6 passed, 26 deselected in 1.83s"
     }
    ]
   },
@@ -488,7 +488,7 @@
      "claim": "one drafted scenario per source (priorities inherited, inherited uncertainties REQUIRED), one proposed package per scenario (published-class targets, confirmed scope separate), approval ONLY via the human passage, triple verbatim limit inheritance",
      "where": "cmd:python3 -m pytest tests/test_migration.py -q -k 'scenarios or work_packages or human_passage or limitations_inherit or promoted or fabricated or migrates_to or emptied'",
      "ok": true,
-     "detail": "..........                                                               [100%]\n10 passed, 22 deselected in 2.35s"
+     "detail": "..........                                                               [100%]\n10 passed, 22 deselected in 2.12s"
     }
    ]
   },
@@ -516,7 +516,7 @@
      "claim": "orchestration-1.0.0: settled statuses require the decision-log entry (contains conditionals), motive minLength 1, scope-drift requires new_scope_ref, ready requires approved+valid, blocked requires blocking_reasons — the confusions are contract-level re...",
      "where": "cmd:python3 -m pytest tests/test_orchestration.py -q -k 'invalid'",
      "ok": true,
-     "detail": "......                                                                   [100%]\n6 passed, 40 deselected in 1.54s"
+     "detail": "......                                                                   [100%]\n6 passed, 40 deselected in 1.59s"
     }
    ]
   },
@@ -530,21 +530,7 @@
      "claim": "the human passage (request -> settle with author/date/motive/scope — the engine never settles its own), the drift detector stale-marking settled decisions whose scope moved (old and new cited), re-approval as a fresh passage, five independent verificati...",
      "where": "cmd:python3 -m pytest tests/test_orchestration.py -q -k 'passage or stale or drift or roundtrip or hidden or tenant'",
      "ok": true,
-     "detail": ".........                                                                [100%]\n9 passed, 37 deselected in 2.31s"
-    }
-   ]
-  },
-  {
-   "id": "continuous-governance",
-   "name": "Continuous governance layer",
-   "maturity": "designed",
-   "proofs_pass": true,
-   "results": [
-    {
-     "claim": "Blueprint layer 7 defined: drift, exceptions, risk evolution",
-     "where": "file:docs/blueprint.md",
-     "ok": true,
-     "detail": "11400 bytes"
+     "detail": ".........                                                                [100%]\n9 passed, 37 deselected in 2.32s"
     }
    ]
   },
@@ -592,7 +578,7 @@
      "claim": "Registry machine-readable, contract-validated (21 components), executable proofs",
      "where": "cmd:python3 -c \"import json,sys; sys.path.insert(0,'validator'); from tsfvalidate import validate; d=json.load(open('registry/transformation.json')); assert all(validate(x,'component-registry')[0] for x in d['components']); print('%d composants valides' % len(d['components']))\"",
      "ok": true,
-     "detail": "38 composants valides"
+     "detail": "40 composants valides"
     }
    ]
   },
@@ -606,7 +592,61 @@
      "claim": "Registry entries carry EXECUTABLE proofs (cmd:/file:/url:) — verify.py runs them; a maturity claim without a passing proof is not credible",
      "where": "cmd:python3 registry/verify.py --self",
      "ok": true,
-     "detail": "37/37 composants (self-proof, registry-ops exclu)"
+     "detail": "39/39 composants (self-proof, registry-ops exclu)"
+    }
+   ]
+  },
+  {
+   "id": "integrity-battery",
+   "name": "Continuous integrity battery (the seven mandatory gates executed for real at every run)",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "the battery re-plays the stratified chain 77->81 on the fixtures and re-attacks the walls (probes refused) at every invocation",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'battery or replay'",
+     "ok": true,
+     "detail": ".....                                                                    [100%]\n5 passed, 22 deselected in 4.42s"
+    },
+    {
+     "claim": "the contract files are FROZEN by their sha256 manifest — a CBOM contract byte change is DETECTED (founder test 1)",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'compat'",
+     "ok": true,
+     "detail": ".                                                                        [100%]\n1 passed, 26 deselected in 1.63s"
+    }
+   ]
+  },
+  {
+   "id": "integrity-contract",
+   "name": "Release attestation contract (the anti-confusion walls of the 82)",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "release-1.0.0: every gate mandatory+executed with its digest over stable facts; verdict 'conform' only over all-ok gates; the no-production-claim limit REQUIRED; quintuple inheritance — the confusions are contract-level refusals",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'wall or verdict_lie'",
+     "ok": true,
+     "detail": "......                                                                   [100%]\n6 passed, 21 deselected in 2.28s"
+    }
+   ]
+  },
+  {
+   "id": "integrity-release",
+   "name": "Release attestations (reproducible + traceable validation state, recorded by re-execution)",
+   "maturity": "locally-tested",
+   "proofs_pass": true,
+   "results": [
+    {
+     "claim": "record_release RE-EXECUTES the battery and compares gate by gate — a fabricated attestation (lying facts, missing gate, verdict lie) is REFUSED (founder test 6)",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'founder6'",
+     "ok": true,
+     "detail": "....                                                                     [100%]\n4 passed, 23 deselected in 3.22s"
+    },
+    {
+     "claim": "export -> verify -> re-ingest immutability in two tenants (same bytes, same content-addressed evidence id)",
+     "where": "cmd:python3 -m pytest tests/test_integrity.py -q -k 'reingest or record_release or byte_for_byte'",
+     "ok": true,
+     "detail": "...                                                                      [100%]\n3 passed, 24 deselected in 3.15s"
     }
    ]
   }

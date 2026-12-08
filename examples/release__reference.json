@@ -1,0 +1,303 @@
+{
+ "battery": {
+  "counts": {
+   "executed": 7,
+   "failed": 0,
+   "gates": 7,
+   "passed": 7
+  },
+  "gates": [
+   {
+    "code": "g-contracts-wellformed",
+    "detail": "22 contract file(s) well-formed (draft 2020-12, $id + title)",
+    "digest": "a52bc803176dbce5",
+    "duration_ms": 1,
+    "executed": true,
+    "facts": {
+     "files": 22,
+     "malformed": 0
+    },
+    "mandatory": true,
+    "ok": true
+   },
+   {
+    "code": "g-examples-valid",
+    "detail": "16/16 witness example(s) VALID against their contracts",
+    "digest": "43bdc3f64ecca6f3",
+    "duration_ms": 105,
+    "executed": true,
+    "facts": {
+     "examples": 16,
+     "valid": 16
+    },
+    "mandatory": true,
+    "ok": true
+   },
+   {
+    "code": "g-contract-manifest",
+    "detail": "22 contract file(s) match the FROZEN pin",
+    "digest": "7493eba325411e4e",
+    "duration_ms": 0,
+    "executed": true,
+    "facts": {
+     "changes": 0,
+     "files": 22
+    },
+    "mandatory": true,
+    "ok": true
+   },
+   {
+    "code": "g-chain-replay",
+    "detail": "chain replayed 77→78→79→80→81 and RECORDED: 87 assets, 44 relations, 37 priorities, 37 scenarios + 37 work packages, 37 governed packages over 8 hard edge(s) — every layer's record gate passed",
+    "digest": "a60abda026de035b",
+    "duration_ms": 381,
+    "executed": true,
+    "facts": {
+     "assessment_priorities": 37,
+     "cbom_assets": 87,
+     "cbom_blind_spots": 27,
+     "cbom_relations": 44,
+     "migration_scenarios": 37,
+     "migration_work_packages": 37,
+     "orchestration_hard_edges": 8,
+     "orchestration_packages": 37,
+     "orchestration_positions": 37,
+     "replayed": 1
+    },
+    "mandatory": true,
+    "ok": true
+   },
+   {
+    "code": "g-regression-probes",
+    "detail": "8/8 regression probe(s) REFUSED (inferred promotion, promoted derivation/impact/chain, auto-approval, execution vocabulary, hidden staleness, evidence sha lie)",
+    "digest": "674211f98022daea",
+    "duration_ms": 205,
+    "executed": true,
+    "facts": {
+     "probes": 8,
+     "refused": 8
+    },
+    "mandatory": true,
+    "ok": true
+   },
+   {
+    "code": "g-provenance-integrity",
+    "detail": "8 evidence row(s) re-hashed from their bytes (0 declared-only), 4 layer document(s) revalidated against their contracts",
+    "digest": "66891aba211afc69",
+    "duration_ms": 119,
+    "executed": true,
+    "facts": {
+     "declared_only": 0,
+     "docs_revalidated": 4,
+     "evidence_rows": 8,
+     "hash_verified": 8,
+     "mismatches": 0
+    },
+    "mandatory": true,
+    "ok": true
+   },
+   {
+    "code": "g-registry-integrity",
+    "detail": "40 component(s), contract-valid, every evidence well-formed, file sha256 pinned (826a1a332d03…)",
+    "digest": "7d624924cc9dceb5",
+    "duration_ms": 6,
+    "executed": true,
+    "facts": {
+     "components": 40,
+     "file_sha16": "826a1a332d032553",
+     "pinned": 1
+    },
+    "mandatory": true,
+    "ok": true
+   }
+  ],
+  "version": "integrity-battery-1.0.0"
+ },
+ "contract_manifest": {
+  "assessment-1.0.0.schema.json": "4573f2871d78ab96d4149b3e08981d7f7983383e031f3b05e70baf820b3f9437",
+  "asset-1.1.0.schema.json": "4c3af0d1fa633c14170ce68aed29b9e9d7b517f06d67d91206782e5f3b903564",
+  "asset-1.2.0.schema.json": "df3b0e6555550db8a0013765c6182ecb06f3339e2a3d526747ed7484a9262e94",
+  "asset.schema.json": "48c7e80c2539b458ff296e4bc4934acc1716872424acaaaa8a855aae06c8b7da",
+  "cbom-1.0.0.schema.json": "1f0da6f53dd7a5fd70ffc6229957c377817a8cadbc7ca9fdc3f1947edd5f9fc0",
+  "component-registry.schema.json": "f940c5e233ac02354286022ad7658e2d53a63745d7fbce948148ddec98f0c693",
+  "coverage-statement-1.0.0.schema.json": "e3616ed37b36462d21f952ceb7fb440cba842ffb71d98efa062fd8310ceac682",
+  "dependency-1.1.0.schema.json": "ee51f0343abd68a53c25b48cf1747685b4b0a825a69a79adf15658b4093c453a",
+  "dependency.schema.json": "797fd1090b58e98ee187893804dddbf71f6db972beeab1fd02fc03546be2526d",
+  "discovery-adapter-1.0.0.schema.json": "97286bb7c338e1febecaba84b9ba1fc8f696f063c80557e0a0eadda2bf2dd2e4",
+  "discovery-run-1.1.0.schema.json": "0c770708073234118af1d45dcc16cc96f628f6d00335f2a52219233fe0364bef",
+  "discovery-run.schema.json": "f7552d34358e7acc5815daa15e96448d2666851557d1f9241ce8641a36fc3eec",
+  "engagement-1.0.0.schema.json": "db0722422f875d441c3ed160678d175a51e5ebea7fadf3b995cded014aada946",
+  "engagement.schema.json": "50d3bc443138621f1b3e7b9aeef297b576a1665519d31729ff35a017abe0e268",
+  "evidence.schema.json": "d9d9a3e8f15980419b1e951d99e494d75f6216b73f806442a2162504cff733ca",
+  "migration-1.0.0.schema.json": "0e49c13b0f178242682a5b86001d5c8822a0af46afa9ef3eed0f9cb53e74209d",
+  "observation.schema.json": "4fcaa2d125e0c7d28e527835e0a429df19cc24beaebaf3619f78639fc710407d",
+  "orchestration-1.0.0.schema.json": "8ed64ef028e1fbb4c2af6fcfcfc5287247fbb8904513ad29c44e7d06a9336cb7",
+  "organization.schema.json": "82320e40a2206157efd3c879d34143a9ce1132b142ab57f6e110b08b1e7525eb",
+  "provenance-1.1.0.schema.json": "d9d02155b30dd1133bb85b8298da1cb670b3858ec8e74b99fd62ae8d36d883e8",
+  "provenance.schema.json": "86a9e7d06c9f48f2c453510c6d053650e5a28005a1043aac05e89534d8aa659b",
+  "release-1.0.0.schema.json": "ec42228e45832ee936402b63d0599b903c116cfa7304b3792e0fb49cb0513af0"
+ },
+ "engagement_id": "eng_integrity82",
+ "engine": "integrity-1.0.0",
+ "generated_at": "2026-12-08T23:59:00Z",
+ "id": "rel_b9952f9992",
+ "notes": "chantier 82 release attestation — battery integrity-battery-1.0.0 over the laboratory reference estate: 7 gates executed for real (8 probes refused), contract files frozen by manifest, registry pinned by sha256; verdict 'conform' certifies the LABORATORY battery only — no production claim",
+ "quality": {
+  "checks": [
+   {
+    "check": "battery-set-exact",
+    "detail": "7 gate(s) declared, the engine's versioned set is 7",
+    "ok": true
+   },
+   {
+    "check": "battery-executed-consistent",
+    "detail": "every gate mandatory + executed + digest recomputed from its declared facts",
+    "ok": true
+   },
+   {
+    "check": "verdict-honest",
+    "detail": "verdict 'conform' ⇔ every mandatory gate ok (7/7 passing)",
+    "ok": true
+   },
+   {
+    "check": "contracts-frozen",
+    "detail": "22 contract file(s) pinned — matching the engine's FROZEN pin",
+    "ok": true
+   },
+   {
+    "check": "no-production-claim",
+    "detail": "a laboratory battery — zero production vocabulary, the no-production-claim limit declared",
+    "ok": true
+   },
+   {
+    "check": "limits-quintuple-inherited",
+    "detail": "50 limitation(s): 27 CBOM blind spot(s) verbatim + 5 assessor + 6 migration engine + 7 orchestration engine + 5 integrity engine — quintuple inheritance",
+    "ok": true
+   },
+   {
+    "check": "counts-consistent",
+    "detail": "gates 7, probes 8/8 refused, limitations 50 — recounted from the arrays",
+    "ok": true
+   }
+  ],
+  "counts": {
+   "checks": 7,
+   "evidence_rows_verified": 8,
+   "gates": 7,
+   "limitations": 50,
+   "probes": 8,
+   "probes_refused": 8
+  }
+ },
+ "replay": {
+  "assessment_id": "asm_16b4bdffe3",
+  "cbom_id": "cbom_21b9615b82",
+  "counts": {
+   "assessment_priorities": 37,
+   "cbom_assets": 87,
+   "cbom_blind_spots": 27,
+   "cbom_relations": 44,
+   "migration_scenarios": 37,
+   "migration_work_packages": 37,
+   "orchestration_hard_edges": 8,
+   "orchestration_packages": 37,
+   "orchestration_positions": 37,
+   "replayed": 1
+  },
+  "engagement_id": "eng_integrity82",
+  "migration_id": "mig_a20928514b",
+  "orchestration_id": "orc_ccdb310f98"
+ },
+ "report": {
+  "conclusions": [
+   "the mandatory battery integrity-battery-1.0.0 executed 7/7 gate(s) with 7 passing — the guarantees of 77→81 verified by execution, not by declaration.",
+   "the stratified chain replayed end-to-end on the laboratory estate: 87 assets, 37 governed packages over 8 hard edges — a change in an earlier chantier that breaks a later capability fails the next battery run.",
+   "the verdict is 'conform': it certifies the LABORATORY battery over the reference dataset at 2026-12-08T23:59:00Z — nothing about production, deployment or any customer environment (declared limit).",
+   "the contract files are frozen by their sha256 manifest and the registry by its own — any silent change to a contract, a maturity or a claim is detected at the next run."
+  ],
+  "evidence": [
+   "battery integrity-battery-1.0.0 over the scratch estate eng_integrity82 (fixtures + laboratory dataset)",
+   "chain replayed: CBOM cbom_21b9615b82 → assessment asm_16b4bdffe3 → migration mig_a20928514b → orchestration orc_ccdb310f98 (all recorded, gates passing)",
+   "frozen contract manifest: 22 file(s) pinned in the engine and in this attestation",
+   "gate g-contracts-wellformed: 22 contract file(s) well-formed (draft 2020-12, $id + title)",
+   "gate g-examples-valid: 16/16 witness example(s) VALID against their contracts",
+   "gate g-contract-manifest: 22 contract file(s) match the FROZEN pin",
+   "gate g-chain-replay: chain replayed 77→78→79→80→81 and RECORDED: 87 assets, 44 re"
+  ],
+  "limitations": [
+   "inherited from CBOM cbom_21b9615b82: adapter-lockfiles — pip / npm / go.mod only — poetry.lock, Cargo.lock, pom.xml, gradle, gemfile are NOT parsed (skipped with reason if in scope).",
+   "inherited from CBOM cbom_21b9615b82: adapter-lockfiles — Which algorithms a dependency actually uses is NOT determined here — crypto relevance is at the package level only.",
+   "inherited from CBOM cbom_21b9615b82: adapter-lockfiles — No registry lookups (PyPI/npm proxy metadata, CVE feeds) — offline, local files only.",
+   "inherited from CBOM cbom_21b9615b82: adapter-lockfiles — Vendored code inside node_modules and checked-in third-party sources are other sources (source-code adapter scope).",
+   "inherited from CBOM cbom_21b9615b82: adapter-lockfiles — Non-locked manifests (package.json without lock, loose requirements without lock) do not carry exact versions.",
+   "inherited from CBOM cbom_21b9615b82: adapter-source-code — python, javascript, typescript, java, go only — the extension gate.",
+   "inherited from CBOM cbom_21b9615b82: adapter-source-code — Binary files and files >2 MiB are skipped (declared in coverage with the reason); vendored/generated code is not filtered out separately.",
+   "inherited from CBOM cbom_21b9615b82: adapter-source-code — Custom wrappers and aliased imports are not resolved to their primitives; a file's own names only.",
+   "inherited from CBOM cbom_21b9615b82: adapter-source-code — No taint/data-flow analysis: whether the key generated reaches a long-term store is not determined here.",
+   "inherited from CBOM cbom_21b9615b82: adapter-source-code — Code behind a false branch is indistinguishable from live code.",
+   "inherited from CBOM cbom_21b9615b82: adapter-source-code — No semantic understanding of intent; this is a lexical-context detector, and its findings are 'inferred', never 'confirmed'.",
+   "inherited from CBOM cbom_21b9615b82: adapter-ssh-config — This is the DECLARED sshd configuration. What the daemon actually offers on the wire is a live scan (engine ssh collector, ssh-keyscan SPKI fingerprints) — defaults apply for absent directives, and the running daemon may differ from the file.",
+   "inherited from CBOM cbom_21b9615b82: adapter-ssh-config — Match/Per-connection conditional blocks are parsed as flat directives — context of the Match condition is not carried.",
+   "inherited from CBOM cbom_21b9615b82: adapter-ssh-config — Include directives are not followed (sshd_config.d/* is invisible unless separately in scope).",
+   "inherited from CBOM cbom_21b9615b82: adapter-ssh-config — OpenSSH directive vocabulary only; PuTTY/agent configs and SSH libraries in code are other sources.",
+   "inherited from CBOM cbom_21b9615b82: adapter-ssh-config — HostKey paths are declarations; reading the key files is the certfile collector's job when separately authorized.",
+   "inherited from CBOM cbom_21b9615b82: adapter-tls-config — This is the DECLARED configuration. What the server actually negotiates is a live handshake (engine tls collector) — the two may differ (versions, includes, overrides at runtime).",
+   "inherited from CBOM cbom_21b9615b82: adapter-tls-config — nginx and Apache mod_ssl directives only — HAProxy, lighttpd, TLS libraries in code (OpenSSL config) and cloud-provider TLS policies are not parsed.",
+   "inherited from CBOM cbom_21b9615b82: adapter-tls-config — nginx 'include' directives are not followed; a directive inside an included file is invisible to a run scoped on this file.",
+   "inherited from CBOM cbom_21b9615b82: adapter-tls-config — Certificate/key files referenced by paths are recorded as references only — reading them is the certfile collector's job when separately authorized.",
+   "inherited from CBOM cbom_21b9615b82: adapter-tls-config — Malformed lines (missing ';', macros, templating like {{var}}) are skipped and reported, not guessed.",
+   "inherited from CBOM cbom_21b9615b82: cbom-builder-1.0.0 — declared path references (cert/key/hostkey) are joined by exact string equality with discovered asset locations; a same file under another path is not joined.",
+   "inherited from CBOM cbom_21b9615b82: cbom-builder-1.0.0 — import↔manifest relations are joined by NAME equality (module name == package name): an aliased import or a package publishing under another name is NOT joined.",
+   "inherited from CBOM cbom_21b9615b82: cbom-builder-1.0.0 — engine runs (chantier 74 contract) carry no coverage statement; their declared limits apply: local/authorized files only, TLS external view only.",
+   "inherited from CBOM cbom_21b9615b82: cbom-builder-1.0.0 — the CBOM carries no risk scoring and no prioritization — assessment is chantier 79.",
+   "inherited from CBOM cbom_21b9615b82: cbom-builder-1.0.0 — which algorithms a dependency package uses internally is NOT known here (lockfile adapter declared limit) — no library→algorithm relation is ever derived.",
+   "inherited from CBOM cbom_21b9615b82: cbom-builder-1.0.0 — relation/observation states are carried verbatim from the store; the CBOM layer never promotes (no inferred -> confirmed, ever).",
+   "assessment method limit (79, inherited): exposure-map-bounded — exposure classes come from the versioned family map (assessment-engine-1.0.0); a family outside it stays 'unclassified' — never guessed.",
+   "assessment method limit (79, inherited): score-deterministic-bounded — the priority score is a pure function of the observed factors (weights versioned with the assessor); it ranks exposure, it does not measure business impact.",
+   "assessment method limit (79, inherited): no-client-environment — analysis runs over the laboratory CBOM fixtures and dataset — no real client estate is proven (founder's reserve on 78, conserved).",
+   "assessment method limit (79, inherited): impact-one-hop — impact propagation follows the CBOM relations one hop from each exposed asset; multi-hop blast radius is the risk-intelligence layer (chantier 80+).",
+   "assessment method limit (79, inherited): no-vulnerability-claims — an exposure class is a published algorithm-family property; NO field of this document claims a demonstrated vulnerability on the estate.",
+   "migration engine limit (80, inherited): multi-hop-depth-bounded — propagation walks are depth-bounded (default 4) — an impact beyond the bound is NOT seen and the bound is declared in the document.",
+   "migration engine limit (80, inherited): paths-truncated — at most 8 paths are kept per (source, reached) pair — the dropped ones are counted in quality.paths_truncated, never hidden.",
+   "migration engine limit (80, inherited): propagation-reading-not-discovery — the propagation reads the CBOM relations, it discovers nothing: an absent path is never proof of an absent dependency (the CBOM blind spots are inherited).",
+   "migration engine limit (80, inherited): foundations-not-execution — scenarios are drafted, work packages proposed — the 80 plans nothing, schedules nothing (chantier 81) and migrates nothing; an approval is a human decision, not a delivery.",
+   "migration engine limit (80, inherited): targets-are-classes — proposed targets stay at the published-class level of the versioned map — no algorithm version, parameter set or library is ever pinned by this layer.",
+   "migration engine limit (80, inherited): no-client-environment — analysis runs over the laboratory CBOM and assessment fixtures — no real enterprise architecture is proven (founder's reserve, conserved).",
+   "orchestration engine limit (81, inherited): ordering-not-execution — the schedule ORDERS governed packages (positions respect dependencies); it books no calendar, reserves no window and runs nothing — an approved, ordered, ready package still authorizes nothing here.",
+   "orchestration engine limit (81, inherited): readiness-is-not-authorization — readiness verifies PRECONDITIONS on the consumed data; it confers no right to run anything — a real run of any operation needs its own authorizations and controls, distinct from plan approval (founder rule 6), and this layer provides none of them.",
+   "orchestration engine limit (81, inherited): approval-bounded-to-recorded-scope — an approval is valid for the exact recorded scope fingerprint; any drift detected at revalidation marks the decision stale — never silently revalidated, and the re-approval is a fresh human passage.",
+   "orchestration engine limit (81, inherited): no-execution-authority — the layer confers no authority to run anything — an approved, ordered and ready package still authorizes nothing; a real run of any operation needs its own authorizations and controls, distinct from plan approval (founder rule 6), and none exist at this layer.",
+   "orchestration engine limit (81, inherited): no-live-estate — the drift detector compares two RECORDED migrations; the engine observes no live estate — a change nobody re-records is not detected (the stratified chain's reserve, conserved).",
+   "orchestration engine limit (81, inherited): scheduling-bounded-to-program — dependency edges derive from the consumed migration's blast radius and shared scopes only — coordination needs outside the recorded graph are not seen.",
+   "orchestration engine limit (81, inherited): no-client-environment — the reference program runs over the laboratory estate — no real enterprise governance workflow is proven (founder's reserve, conserved).",
+   "integrity engine limit (82): no-production-claim — the attestation proves the LABORATORY battery over the reference dataset and fixtures — it claims nothing about any production, deployment or customer environment; a green attestation is not an availability metric, a service-level property or a client-facing claim.",
+   "integrity engine limit (82): point-in-time — the attestation is a snapshot at generated_at — a change introduced after that moment is caught by the NEXT battery run, not by this document.",
+   "integrity engine limit (82): battery-bounded-to-harch-tsf — the gates cover harch-tsf's contracts, engines, store and walls on the laboratory fixtures; the multi-repo suites (engine, cryptomap, sentinel, the site) run as separate steps of the chantier reports and are never claimed by this attestation.",
+   "integrity engine limit (82): hosted-ci-not-wired — the battery is the single CI-ready entry point; hosted continuous integration (scheduled runs, PR blocking) is not wired — declared, not implied.",
+   "integrity engine limit (82): digest-stability — the gate digests cover stable facts (counts, outcomes, pins); run-varying values (durations, timestamps, scratch identifiers) are excluded by design so re-execution compares facts, never wall-clock."
+  ],
+  "recommendations": [
+   {
+    "status": "recommended",
+    "what": "Run the battery at every change that touches a contract, an engine or the registry",
+    "why": "the gates re-execute the guarantees by construction — a silent regression fails the battery instead of reaching a release"
+   },
+   {
+    "status": "recommended",
+    "what": "Record a release attestation per released version",
+    "why": "the attestation is the reproducible, traceable validation state — its verdict exists only over a battery that really ran (re-executed at record time)"
+   },
+   {
+    "status": "recommended",
+    "what": "Wire the hosted CI (scheduled battery runs) before any client-facing claim",
+    "why": "the battery is the single entry point; the hosted wiring is the declared missing piece (limit hosted-ci-not-wired)"
+   }
+  ],
+  "uncertainties": [
+   "the attestation is point-in-time — a regression introduced after 2026-12-08T23:59:00Z is caught by the NEXT battery run, not by this document",
+   "the multi-repo suites (engine, cryptomap, sentinel, the site) run as separate battery steps of the chantier reports — they are not claims of this attestation",
+   "hosted continuous integration (scheduled runs, PR blocking) is not wired — the battery is the CI-ready entry point, declared as a limit"
+  ]
+ },
+ "verdict": "conform"
+}

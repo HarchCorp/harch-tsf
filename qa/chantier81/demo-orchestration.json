@@ -1,12 +1,12 @@
 {
  "chantier": 81,
- "generated_at": "2026-12-08T11:15:58Z",
+ "generated_at": "2026-12-08T12:41:10Z",
  "title": "Démonstration de référence — Orchestration (gouvernance de transformation)",
  "orchestration": {
-  "id": "orc_ab610ec0fb",
-  "migration_id": "mig_a9a4a26156",
-  "assessment_id": "asm_0edeb34cf1",
-  "cbom_id": "cbom_d2ce4c1c02",
+  "id": "orc_796ace4e81",
+  "migration_id": "mig_68e892fa0d",
+  "assessment_id": "asm_9467fb2c2d",
+  "cbom_id": "cbom_9dd3f398bd",
   "counts": {
    "packages": 37,
    "packages_by_governance": {
@@ -35,16 +35,16 @@
    "recommendations": 3
   },
   "engine": "orchestration-1.0.0",
-  "evidence_id": "ev_611999333a2a",
-  "sha256": "7221e44fe55296f5a65ab7819fefaa09e9eeca9311aa4fac4ca6a6b1e4fc912b",
-  "bytes": 71914
+  "evidence_id": "ev_fd13d838901b",
+  "sha256": "cd4bfa3bd7a161b977a3503b015d334fc527f2f42a51fb6d4e347c4a68f2701d",
+  "bytes": 71915
  },
  "steps": [
   {
    "n": 1,
    "step": "Le programme de travail gouverné est construit (80 → 81)",
    "ok": true,
-   "detail": "37 packages gouvernés sur la migration mig_a9a4a26156 — périmètres VERBATIM du 80, priorités héritées VERBATIM du 79 (via le 80), statuts « proposed », journaux vides, empreintes de périmètre enregistrées (la matière du détecteur de dérive)"
+   "detail": "37 packages gouvernés sur la migration mig_68e892fa0d — périmètres VERBATIM du 80, priorités héritées VERBATIM du 79 (via le 80), statuts « proposed », journaux vides, empreintes de périmètre enregistrées (la matière du détecteur de dérive)"
   },
   {
    "n": 2,
@@ -56,19 +56,19 @@
    "n": 3,
    "step": "La disponibilité d'exécution est vérifiée par préconditions",
    "ok": true,
-   "detail": "15 bloqués (b-internals-unknown ×4, b-not-assessable-dependents ×7, b-standardization-pending ×4, b-uncertain-scope ×1, b-upstream-unresolved ×5 — chaque blocage avec sa base citée), 22 en attente d'approbation, 0 prêt (rien n'est approuvé) ; le package bloqué déclaré prêt : orchestration orc_ab610ec0fb REFUSED by the anti-confusion gates: neve"
+   "detail": "15 bloqués (b-internals-unknown ×4, b-not-assessable-dependents ×7, b-standardization-pending ×4, b-uncertain-scope ×1, b-upstream-unresolved ×5 — chaque blocage avec sa base citée), 22 en attente d'approbation, 0 prêt (rien n'est approuvé) ; le package bloqué déclaré prêt : orchestration orc_796ace4e81 REFUSED by the anti-confusion gates: neve"
   },
   {
    "n": 4,
    "step": "Le passage humain d'approbation — le moteur ne décide pas",
    "ok": true,
-   "detail": "package gp_8ffff55128 : proposed → requires-human-decision (demande consignée avec motif) → « approved » par Vitalcheffe (auteur, date, motif, référence de périmètre) → disponibilité « ready » ; le moteur qui règle : REFUSÉ ; le règlement sans motif : REFUSÉ ; une approbation n'est pas une exécution — 4 versions en store"
+   "detail": "package gp_108e3fd1ec : proposed → requires-human-decision (demande consignée avec motif) → « approved » par Vitalcheffe (auteur, date, motif, référence de périmètre) → disponibilité « ready » ; le moteur qui règle : REFUSÉ ; le règlement sans motif : REFUSÉ ; une approbation n'est pas une exécution — 4 versions en store"
   },
   {
    "n": 5,
    "step": "LE CAS FONDATEUR : la dépendance change ensuite",
    "ok": true,
-   "detail": "ec-null approuvé (« ready », empreinte 1802cdee…) → un service est découvert utilisant ec-null → nouvelle relation confirmée → nouveau CBOM cbom_929ee020b6 → nouvel assessment → nouvelle migration mig_1711bc3360 → réévaluation : DÉRIVE détectée (périmètre 2→13 actifs, 1802cdee → c561c41d), l'approbation initiale marquée « stale » — elle ne suffit plus ; disponibilité retombe à « blocked » (b-appro"
+   "detail": "ec-null approuvé (« ready », empreinte 1802cdee…) → un service est découvert utilisant ec-null → nouvelle relation confirmée → nouveau CBOM cbom_a3e78fcd2e → nouvel assessment → nouvelle migration mig_6082ea82ba → réévaluation : DÉRIVE détectée (périmètre 2→13 actifs, 1802cdee → c561c41d), l'approbation initiale marquée « stale » — elle ne suffit plus ; disponibilité retombe à « blocked » (b-appro"
   },
   {
    "n": "5b",
@@ -80,13 +80,13 @@
    "n": 6,
    "step": "Vérification et preuves indépendantes — immuabilité, isolation",
    "ok": true,
-   "detail": "les 5 vérifications recomptent (périmètre, ordre, disponibilité, journaux, empreintes) indépendamment des déclarations ; une empreinte falsifiée : REFUSÉE ; export → verify → ré-ingestion dans DEUX tenants : mêmes octets → même sha256 b7fbfaaba2ba… → même preuve content-addressed ev_a14abba0ab10 ; la version enregistrée à la construction se re-exporte à l'octet près (sha 7221e44fe552…) ; rival : r"
+   "detail": "les 5 vérifications recomptent (périmètre, ordre, disponibilité, journaux, empreintes) indépendamment des déclarations ; une empreinte falsifiée : REFUSÉE ; export → verify → ré-ingestion dans DEUX tenants : mêmes octets → même sha256 4ac59501b65f… → même preuve content-addressed ev_fb0468f9d2ed ; la version enregistrée à la construction se re-exporte à l'octet près (sha cd4bfa3bd7a1…) ; rival : r"
   },
   {
    "n": 7,
    "step": "Les huit murs anti-confusion — refus consolidés",
    "ok": true,
-   "detail": "les sept refus exécutés des étapes 3/5/6 (bloqué-prêt, péremption cachée, empreinte falsifiée) plus : package arrivant « approved » (mur a) → orchestration orc_ab610ec0fb REFUSED b ; vocabulaire d'exécution / migrates-to (mur b) → orchestration orc_ab610ec0fb REFUSED b ; limites vidées de l'héritage (mur h) → orchestration orc_ab610ec0fb REFUSED b ; journal de décision incomplet (mur e) → REFUSED:"
+   "detail": "les sept refus exécutés des étapes 3/5/6 (bloqué-prêt, péremption cachée, empreinte falsifiée) plus : package arrivant « approved » (mur a) → orchestration orc_796ace4e81 REFUSED b ; vocabulaire d'exécution / migrates-to (mur b) → orchestration orc_796ace4e81 REFUSED b ; limites vidées de l'héritage (mur h) → orchestration orc_796ace4e81 REFUSED b ; journal de décision incomplet (mur e) → REFUSED:"
   },
   {
    "n": 8,
